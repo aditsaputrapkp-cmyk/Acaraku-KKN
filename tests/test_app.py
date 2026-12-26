@@ -73,6 +73,39 @@ class ApplicationTest(unittest.TestCase):
         restored = create_app({"DATABASE": str(destination), "TESTING": True}).test_client()
         self.assertEqual(self.request(restored, "POST", "login", username=username, password=password).status_code, 200)
 
+    def test_configured_temporary_password(self):
+        database = Path(self.temp.name) / "configured-password.sqlite3"
+        previous = "Previous-demo-71"
+        configured = "Configured-demo-83"
+        personal = "Personal-demo-94"
+        with patch.dict("os.environ", {"ACARAKU_TEMP_PASSWORD": previous}):
+            self.assertEqual({password for _, password, _ in seed_database(database, demo=True)}, {previous})
+        with patch.dict("os.environ", {"ACARAKU_TEMP_PASSWORD": configured}):
+            app = create_app({"DATABASE": str(database), "TESTING": True})
+        admin = app.test_client()
+        member = app.test_client()
+        self.assertEqual(self.request(admin, "POST", "login", username="admin.demo", password=previous).status_code, 200)
+        self.assertEqual(self.request(admin, "POST", "password", current=previous, password=personal,
+                                      confirmation=personal).status_code, 200)
+        self.assertEqual(self.request(member, "POST", "login", username="acara.demo", password=previous).status_code, 200)
+        self.assertEqual(self.request(member, "POST", "accounts/reset-temporary").status_code, 403)
+        self.assertEqual(self.request(admin, "POST", "accounts/reset-temporary").json, {"count": 1})
+        self.assertEqual(self.request(admin, "POST", "accounts/reset-temporary").json, {"count": 0})
+        self.assertEqual(member.get("/api/me").status_code, 401)
+        self.assertEqual(self.request(member, "POST", "login", username="acara.demo", password=previous).status_code, 401)
+        response = self.request(member, "POST", "login", username="acara.demo", password=configured)
+        self.assertTrue(response.json["user"]["temporary"])
+        self.assertEqual(member.get("/api/overview").status_code, 403)
+        self.assertEqual(self.request(member, "POST", "password", current=configured, password=personal,
+                                      confirmation=personal).status_code, 200)
+        created = self.request(admin, "POST", "accounts", name="PJ Tes", username="pj.tes", role="pj")
+        self.assertEqual(created.status_code, 201)
+        self.assertTrue(self.request(app.test_client(), "POST", "login", username="pj.tes",
+                                     password=configured).json["user"]["temporary"])
+        self.assertEqual(self.request(admin, "POST", "accounts/reset-temporary").json, {"count": 0})
+        self.assertEqual(self.request(app.test_client(), "POST", "login", username="admin.demo",
+                                      password=personal).status_code, 200)
+
     def test_full_workflow_and_audit(self):
         guest = self.app.test_client()
         self.assertEqual(guest.get("/api/overview").status_code, 401)
