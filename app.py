@@ -492,7 +492,7 @@ def create_app(config=None, *, database_connector=None):
 
     @app.post("/api/logout")
     def logout():
-        with g.db:
+        with transaction(g.db):
             g.db.execute("DELETE FROM sessions WHERE digest=?", (digest(g.token),))
         response = jsonify(ok=True)
         response.delete_cookie(COOKIE, path="/", httponly=True, samesite="Lax",
