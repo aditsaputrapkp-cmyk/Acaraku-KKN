@@ -10,7 +10,8 @@ from pathlib import Path
 from unittest.mock import patch
 from zoneinfo import ZoneInfo
 
-from app import backup_database, create_app, seed_database
+from app import COOKIE, backup_database, create_app, seed_database
+from turso_db import connect_libsql
 
 HEADERS = {"X-Acaraku-Request": "1"}
 
@@ -105,6 +106,21 @@ class ApplicationTest(unittest.TestCase):
         self.assertEqual(self.request(admin, "POST", "accounts/reset-temporary").json, {"count": 0})
         self.assertEqual(self.request(app.test_client(), "POST", "login", username="admin.demo",
                                       password=personal).status_code, 200)
+
+    def test_logout_with_libsql_connector(self):
+        database = Path(self.temp.name) / "libsql-logout.sqlite3"
+        username, password, _ = seed_database(database, admin_name="Admin LibSQL", username="admin.libsql")[0]
+        app = create_app({"TESTING": True, "COOKIE_SECURE": True},
+                         database_connector=lambda: connect_libsql(str(database), ""))
+        client = app.test_client()
+        self.assertEqual(self.request(client, "POST", "login", username=username, password=password).status_code, 200)
+        session = client.get_cookie(COOKIE)
+        response = self.request(client, "POST", "logout")
+        self.assertEqual(response.json, {"ok": True})
+        self.assertIsNone(client.get_cookie(COOKIE))
+        self.assertIsNotNone(session)
+        client.set_cookie(session.key, session.value)
+        self.assertEqual(client.get("/api/me").status_code, 401)
 
     def test_full_workflow_and_audit(self):
         guest = self.app.test_client()
