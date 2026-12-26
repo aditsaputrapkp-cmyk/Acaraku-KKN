@@ -1,0 +1,160 @@
+# AcaraKu KKN
+
+Website divisi acara KKN Desa Merak Belantung, 11–24 Januari 2027. Flask menjalankan aplikasi, dengan SQLite lokal untuk pengembangan dan Turso untuk penyimpanan saat deploy di Vercel. Antarmuka, font, ikon, dan foto kelompok tersedia di `static/`.
+
+## Jalankan di Windows PowerShell
+
+Jalankan dari folder yang berisi `manage.py`. Gunakan Python 3.13, atau Python 3.11–3.12 untuk pengembangan lokal. Contoh berikut membuat database demo tersendiri.
+
+```powershell
+py -3 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+$env:ACARAKU_DB = ".\instance\demo.sqlite3"
+.\.venv\Scripts\python.exe manage.py seed --demo
+.\.venv\Scripts\python.exe manage.py serve
+```
+
+Buka [http://127.0.0.1:8000](http://127.0.0.1:8000). Untuk membuka database tim yang sudah ada, pilih `instance/acarakukkn.sqlite3` melalui `ACARAKU_DB` dan langsung jalankan `manage.py serve`.
+
+## Jalankan di macOS atau Linux
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+export ACARAKU_DB=instance/demo.sqlite3
+.venv/bin/python manage.py seed --demo
+.venv/bin/python manage.py serve
+```
+
+## Akun demo
+
+| Username | Peran |
+| --- | --- |
+| `admin.demo` | Admin |
+| `acara.demo` | Anak Acara |
+
+Perintah seed membuat password acak untuk tiap akun dan menampilkannya **sekali di terminal** saat akun dibuat. Gunakan password itu untuk login pertama, lalu ganti password saat diminta. Menjalankan seed lagi tidak menimpa akun lama. Admin bisa mereset password melalui **Kelola Akun**. Untuk demo bersih, arahkan `ACARAKU_DB` ke file baru dan jalankan seed lagi.
+
+Peran akun yang tersedia adalah **Admin**, **Anak Acara**, dan **PJ Proker**. Pengunjung memilih **Lihat Jadwal** di halaman masuk untuk membaca timeline, rundown, dan checklist tanpa akun. Akses baca ini tersedia bagi siapa pun yang bisa membuka situs. Catatan internal, riwayat perubahan, dan Kelola Akun memerlukan login.
+
+## Siapkan repositori
+
+Root repo adalah folder yang berisi `manage.py`. Git memakai `.gitignore` untuk mengecualikan database operasional, backup, `.env`, dan virtual environment. Data awal jadwal dan foto kelompok ikut dalam repo dan tersedia melalui situs. [Repositori AcaraKu KKN](https://github.com/aditsaputrapkp-cmyk/Acaraku-KKN)
+
+```sh
+git add -- README.md
+git commit -m "Perbarui panduan AcaraKu"
+git push origin main
+```
+
+Gunakan pola ini untuk satu file per commit. Ganti nama file dan pesan commit sesuai perubahan.
+
+## Deploy di Vercel
+
+1. Buat backup terbaru dari database tim dengan `manage.py backup --output backups/vercel-acarakukkn.sqlite3`. Gunakan `ACARAKU_DB` yang menunjuk ke database tim. Backup membawa akun dan jadwal tanpa sesi login lama.
+2. Buat database **libSQL** di Turso dari file backup dengan perintah berikut. Jalankan Turso CLI yang sudah login, misalnya dari WSL jika proyek ada di Windows. Sesuaikan nama database jika perlu. [Panduan impor SQLite Turso](https://docs.turso.tech/cli/db/create)
+
+```sh
+turso db create acaraku-kkn --from-file ./backups/vercel-acarakukkn.sqlite3
+turso db show acaraku-kkn --url
+turso db tokens create acaraku-kkn
+```
+
+3. Impor repo dari GitHub di Vercel. Pilih root repo dan preset **Flask**. Gunakan pengaturan build default. `wsgi.py` adalah entrypoint aplikasi Vercel dan `.python-version` memilih Python 3.13. [Panduan Flask di Vercel](https://vercel.com/docs/frameworks/backend/flask)
+4. Di **Settings → Environment Variables**, masukkan URL dari Turso sebagai `TURSO_DATABASE_URL` dan token sebagai `TURSO_AUTH_TOKEN` untuk **Production**. Simpan token di pengaturan Vercel. Untuk Preview, gunakan database uji tersendiri bila diperlukan.
+5. Klik **Deploy**. Buka `<domain>/healthz` dan pastikan status `ok`, lalu uji **Lihat Jadwal**, login akun tim, dan unduhan PDF. Pengguna login kembali setelah migrasi.
+
+## Jalankan dengan Docker Compose
+
+1. Jalankan `docker compose build` dari root repo.
+2. Untuk database baru, buat akun admin pertama dengan perintah di bawah. Simpan password sementara dari terminal dan ganti saat login pertama. Untuk membawa akun dan perubahan dari database tim, ikuti langkah **Pindahkan database tim** sebagai gantinya.
+3. Jalankan `docker compose up -d`. Cek `docker compose ps` dan buka [http://127.0.0.1:8000/healthz](http://127.0.0.1:8000/healthz). Jadwal awal dimuat otomatis pada database baru.
+
+```sh
+docker compose run --rm acaraku python manage.py seed --nama "Nama koordinator" --username koordinator.acara
+```
+
+Compose menyimpan SQLite di volume `acaraku-data`. Gunakan satu instans dan pasang reverse proxy HTTPS di depan port lokal. Salin `.env.example` menjadi `.env`, lalu setel `ACARAKU_HTTPS=1` saat URL tim sudah memakai HTTPS. Jika port 8000 sedang digunakan, atur `ACARAKU_WEB_PORT` ke port lain dan arahkan reverse proxy ke port itu.
+
+Untuk platform yang menjalankan Dockerfile langsung, pasang penyimpanan persisten di `/data` yang dapat ditulis oleh UID `10001`, lalu jalankan satu replika. Container mendengarkan `0.0.0.0` pada `PORT`, dengan default `8000`. Gunakan `/healthz` untuk pengecekan kesehatan. Jika platform menjalankan Python langsung, instal `requirements.txt`, arahkan `ACARAKU_DB` ke volume persisten, lalu pakai `python manage.py serve --host 0.0.0.0` sebagai perintah start.
+
+### Pindahkan database tim
+
+Jalankan dari proyek lokal. Jika `ACARAKU_DB` sedang menunjuk ke demo, arahkan dulu ke database tim. Simpan dan pindahkan hasil backup lewat jalur privat. Backup mempertahankan akun, PJ, jadwal, dan perubahan tim. Pengguna login kembali setelah migrasi.
+
+```powershell
+$env:ACARAKU_DB = ".\instance\acarakukkn.sqlite3"
+.\.venv\Scripts\python.exe manage.py backup --output .\backups\acarakukkn.sqlite3
+```
+
+Pada server, simpan backup di folder `backups/` yang berada di root repo. Jalankan perintah Bash berikut setelah build untuk mengisi volume baru sebelum menjalankan `docker compose up -d`.
+
+```sh
+docker compose run --rm -T acaraku sh -c '
+  set -eu
+  umask 077
+  snapshot=$(mktemp)
+  trap "rm -f \"$snapshot\"" EXIT
+  cat > "$snapshot"
+  ACARAKU_DB="$snapshot" python manage.py backup --output /data/acarakukkn.sqlite3
+' < backups/acarakukkn.sqlite3
+```
+
+Perintah backup menolak tujuan yang sudah berisi file. Untuk pemulihan, arahkan proses ke volume baru agar database sebelumnya tersedia sebagai cadangan.
+
+## Pengaturan
+
+| Pengaturan | Nilai |
+| --- | --- |
+| `ACARAKU_DB` | Lokasi file SQLite. Default `instance/acarakukkn.sqlite3`. |
+| `ACARAKU_HTTPS` | Setel `1` saat memakai HTTPS agar cookie hanya dikirim lewat HTTPS. |
+| `PORT` | Port proses Waitress. Default `8000`. Opsi `--port` dapat menentukan port lain. |
+| `ACARAKU_WEB_PORT` | Port lokal yang dipetakan Compose ke port `8000` di dalam container. |
+
+Password di-hash dengan bcrypt. Database menyimpan hash token sesi, sedangkan browser menyimpan token di cookie HttpOnly. Reset password dan perubahan status/peran akun menutup sesi aktif akun terkait. API memeriksa hak akses setiap operasi. Kegagalan login dibatasi selama 15 menit. Riwayat mencatat aksi, data yang diubah, akun pengubah dan waktu, termasuk tindakan penghapusan.
+
+## Alur demo
+
+1. Masuk sebagai Admin. Ganti password sementara dan buka **Akun → Kelola Akun**. Tambah akun Anak Acara atau PJ Proker sesuai kebutuhan.
+2. Masuk sebagai Anak Acara. Buka **Timeline Besar**, pilih hari, dan tambah kegiatan terkait Rocket Stove. Dari kartu kegiatan, buka **Rundown Detail** dan pilih **Buat Rundown**. Urutan sesi mengikuti jamnya. Untuk mengurutkan ulang, ubah jam sesi. Bila ada tumpang tindih, formulir meminta konfirmasi sebelum menyimpan.
+3. Buat dua sesi. Geser kegiatan ke hari atau jam lain dari **Edit kegiatan**. Tanggal rundown mengikuti tanggal kegiatan, dan perubahan jam mulai menggeser semua jam sesi dengan selisih yang sama.
+4. Tambahkan barang lewat **Checklist**, tentukan PJ bila tersedia, dan centang barang. Pilih akun pada kolom **Akun penanggung jawab** agar tugas muncul di **Akun → Tugas saya**.
+5. Tambah **Catatan & Kendala** dari Rundown Detail. Buka **Lihat Jadwal** dari halaman masuk untuk mencoba tampilan anggota dengan akses baca.
+
+Setelah login, buka lonceng **Notifikasi** untuk melihat perubahan jadwal dan pengingat kegiatan dalam 24 jam. Status baca disimpan di browser yang dipakai. Pilih **Unduh Timeline** atau **Unduh Rundown** untuk menyimpan PDF atau CSV. Unduhan bisa dipakai tanpa login dan mengikuti filter Timeline atau kegiatan yang sedang dibuka.
+
+Suara diputar untuk notifikasi jadwal dan rundown baru serta pengingat yang muncul saat tab AcaraKu aktif. Browser mengizinkan suara setelah pengguna pertama kali berinteraksi dengan halaman. Checklist memakai notifikasi visual. Pengaturan **Suara notifikasi** tersedia di halaman Notifikasi dan disimpan di browser.
+
+## Data awal dan keputusan yang masih terbuka
+
+Timeline Besar memakai sheet **Timeline Baru (Rapi)** dari `Time Line.xlsx`. Rincian sesi memakai sheet **RundDown**. Data awal tersimpan di `data/jadwal.json` dan perubahan lewat aplikasi tersimpan di SQLite.
+
+- **DAGUSIBU** mengikuti Timeline Besar pada **14 Januari 2027, 13.00–17.00** di balai pertemuan. Tujuh sesi rinci tetap pukul **16.15–17.00**. Header rundown mencantumkan 13 Januari dan perbedaan tanggalnya dicatat di detail kegiatan.
+- **Hair Oil (VCO)** ditautkan ke **Pemaparan seluruh program kerja** pada **21 Januari 2027, 14.00–17.00** sambil menunggu konfirmasi tim. Tiga sesi memakai jam pada baris rundown, **14.00–16.00**. Catatan perbedaan jam header ada di detail kegiatan.
+- **22 Januari** memuat dua shift dan satu uraian. Uji coba tampil di shift pagi, dengan shift sore menunggu rincian. **24 Januari** memakai urutan sumber untuk membagi empat uraian menjadi dua per shift. Durasi 15 dan 19 Januari dihitung dari rentang jam. Edukasi 20 Januari ditautkan ke proker Narkoba berdasarkan uraian kegiatannya.
+- **Rocket Stove dan Narkoba** belum mempunyai rundown. PJ, target penyusunan, dan tempat yang belum pasti tetap kosong. Checklist diisi tim per kegiatan sesuai daftar barang yang dikonfirmasi.
+- Label seperti MC atau Pemateri dari workbook dipertahankan sebagai teks PJ. Penugasan akun tim tersimpan di database operasional.
+
+## Struktur proyek dan desain
+
+- `app.py` dan `schema.sql` memuat API, validasi, autentikasi, data dan audit.
+- `exports.py` menangani unduhan PDF dan CSV.
+- `manage.py` menangani seed akun, backup, dan startup server.
+- `data/jadwal.json` memuat data awal dari workbook.
+- `static/` memuat antarmuka, font lokal, ikon dan token **Papan Rundown Posko**. Pertahankan garis waktu vertikal, label warna proker, Fraunces untuk judul, dan Plus Jakarta Sans untuk antarmuka.
+- `tests/` memuat pengujian alur API dan browser.
+- `wsgi.py`, `turso_db.py`, dan `vercel.json` menghubungkan Vercel ke database Turso.
+- `Dockerfile` dan `compose.yaml` memuat konfigurasi Docker untuk penggunaan lokal atau server sendiri.
+
+## Jalankan pengujian
+
+Jalankan dari direktori proyek setelah dependensi dipasang.
+
+```bash
+python -m unittest discover -s tests -v
+python -m pip install playwright
+python -m playwright install chromium
+python tests/browser_smoke.py
+```
+
+Tes memakai database sementara yang terpisah dari database operasional. Uji API meliputi akses akun dan pengunjung, rotasi password, akun nonaktif, validasi, audit, pergeseran rundown, dan checklist. Uji browser meliputi pengelolaan akun, alur Anak Acara, akses tanpa login, serta pengecekan lebar 320, 390, 768, dan 1440 px.
