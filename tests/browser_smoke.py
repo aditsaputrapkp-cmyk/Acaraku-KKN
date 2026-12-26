@@ -212,6 +212,10 @@ def browser_test(url, credentials):
             editor.goto(rundown_url)
             expect(editor.get_by_role("heading",name="Rundown Detail")).to_be_visible()
             editor.screenshot(path=directory/"rundown-hp.png")
+        page.goto(url+"/#akun")
+        page.get_by_role("button", name="Keluar", exact=True).click()
+        expect(page.get_by_role("heading", name="Masuk ke AcaraKu KKN")).to_be_visible()
+        assert page.request.get(url+"/api/me").status==401
         assert not errors, errors
         browser.close()
 
