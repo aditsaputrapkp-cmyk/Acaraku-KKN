@@ -474,7 +474,14 @@ function checklist(id) {
   const prepared=records.filter(item=>item.ready).length;
   return `${touchTitle('Checklist Persiapan',
     chosen?chosen.name:'Perlengkapan dan penanggung jawab tiap kegiatan.',canEdit()&&list.length?editButton('Tambah barang','items','',chosen?.id):'')}
-  <div class="panel filters">${field('event','Kegiatan',chosen?.id||'','select',{options:[['','Semua kegiatan'],...list.map(event=>[event.id,`${formatDay(event.day)} · ${event.name}`])],custom:'data-checklist'})}
+  <div class="panel filters"><div class="field">
+    <span id="checklist-event-label">Kegiatan</span>
+    <button type="button" class="button secondary checklist-trigger" data-action="pick-checklist-event"
+      aria-haspopup="dialog" aria-controls="editor" aria-labelledby="checklist-event-label checklist-event-value">
+      <span id="checklist-event-value">${chosen ? escape(formatDay(chosen.day)+' · '+chosen.name) : 'Semua kegiatan'}</span>
+      ${icon('ChevronDown',17)}
+    </button>
+  </div>
   <div class="progress-group"><strong>${prepared} dari ${records.length} siap</strong>${progress(prepared,records.length)}</div></div>
   <div class="stack">${htmlList(chosen?[chosen]:list.filter(event=>items(event.id).length),event=>`<section class="panel section">
     <div class="section-head"><div><h2>${escape(event.name)}</h2><p>${escape(formatDay(event.day))} · ${range(event)} WIB</p></div>${prokerChip(event)}</div>
@@ -656,6 +663,19 @@ function downloadPanel(eventId) {
     <div class="row-actions download-options">
       ${['PDF','CSV'].map(format=>`<a class="button ${format==='PDF'?'primary':'secondary'}" download href="/api/public/export/${format.toLowerCase()}/${target}${escape(query)}">${icon('Download',17)} Unduh ${format}</a>`).join('')}
     </div>`);
+}
+function checklistPicker() {
+  const [,selected]=currentRoute();
+  const choice=(id,title,date='')=>{
+    const active=String(id)===(selected||'');
+    return `<li><button type="button" class="checklist-choice" data-action="select-checklist-event"
+      data-event="${escape(id)}"${active?' aria-current="true"':''}>
+      <span>${date?`<small>${escape(date)}</small>`:''}<strong>${escape(title)}</strong></span>
+      ${active ? icon('Check',18) : ''}
+    </button></li>`;
+  };
+  const choices=events().map(event=>choice(event.id,event.name,formatDay(event.day)));
+  panel('Pilih kegiatan',`<ul class="checklist-choices">${choice('','Semua kegiatan')}${choices.join('')}</ul>`);
 }
 function updateSessionToggle(list) {
   const control=list.querySelector('[data-action="toggle-sessions"]');
@@ -875,6 +895,11 @@ async function handleAction(control) {
   if(action==='confirm-delete') confirmDelete(control);
   if(action==='close') closePanel();
   if(action==='download-schedule') downloadPanel(event);
+  if(action==='pick-checklist-event') checklistPicker();
+  if(action==='select-checklist-event') {
+    closePanel();
+    navigate('checklist'+(event?'/'+event:''));
+  }
   if(action==='reload-notifications') await loadNotifications();
   if(action==='toggle-notification-sound') {
     notificationSoundEnabled=!notificationSoundEnabled;
@@ -964,7 +989,6 @@ document.addEventListener('change',async event=>{
     render();
     app.querySelector(`[data-filter][name="${input.name}"]`)?.focus();
   }
-  if(input.matches('[data-checklist]')) navigate('checklist'+(input.value?'/'+input.value:''));
   if(input.matches('[data-toggle]')) {
     input.disabled=true;
     try {
