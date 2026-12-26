@@ -1,0 +1,504 @@
+{
+  "prokers": [
+    {
+      "key": "rocket",
+      "name": "Rocket Stove",
+      "color": "tanah",
+      "pj": "",
+      "place": ""
+    },
+    {
+      "key": "hair",
+      "name": "Hair Oil (VCO)",
+      "color": "rambut",
+      "pj": "",
+      "place": ""
+    },
+    {
+      "key": "narkoba",
+      "name": "Narkoba",
+      "color": "bahaya",
+      "pj": "",
+      "place": ""
+    },
+    {
+      "key": "dagusibu",
+      "name": "DAGUSIBU",
+      "color": "info",
+      "pj": "",
+      "place": ""
+    },
+    {
+      "key": "bully",
+      "name": "Anti-Bullying",
+      "color": "emas",
+      "pj": "",
+      "place": ""
+    }
+  ],
+  "events": [
+    {
+      "name": "Sowan ke Kepala Desa & Perangkat Desa Merak Belantung untuk perizinan",
+      "day": "2027-01-11",
+      "start": 540,
+      "end": 720,
+      "shift": "Pagi",
+      "place": "Aula Desa",
+      "details": "Fokus pada sumber: Koordinasi & Perizinan.\nCatatan timeline: Nama desa berubah dari Sumber Nadi menjadi Merak Belantung.",
+      "pj": "",
+      "proker": null
+    },
+    {
+      "name": "Briefing internal kelompok & survei target lokasi",
+      "day": "2027-01-11",
+      "start": 840,
+      "end": 1020,
+      "shift": "Sore",
+      "place": "Aula Desa",
+      "details": "Fokus pada sumber: Koordinasi & Perizinan.\nCatatan timeline: Nama desa berubah dari Sumber Nadi menjadi Merak Belantung.",
+      "pj": "",
+      "proker": null
+    },
+    {
+      "name": "Belanja material fisik Rocket Stove (bata merah, semen, pasir, wiremesh)",
+      "day": "2027-01-12",
+      "start": 540,
+      "end": 720,
+      "shift": "Pagi",
+      "place": "",
+      "details": "Fokus pada sumber: Mobilisasi Material & Bahan.",
+      "pj": "",
+      "proker": "rocket"
+    },
+    {
+      "name": "Belanja bahan VCO (kelapa tua, botol semprot) & cetak pamflet",
+      "day": "2027-01-12",
+      "start": 840,
+      "end": 1020,
+      "shift": "Sore",
+      "place": "",
+      "details": "Fokus pada sumber: Mobilisasi Material & Bahan.",
+      "pj": "",
+      "proker": "hair"
+    },
+    {
+      "name": "Pembersihan lahan fasum & pengecoran fondasi awal kompor",
+      "day": "2027-01-13",
+      "start": 540,
+      "end": 720,
+      "shift": "Pagi",
+      "place": "",
+      "details": "Fokus pada sumber: Proker Pokok 1 (Awal) & Persiapan Proker Tambahan 2.",
+      "pj": "",
+      "proker": "rocket"
+    },
+    {
+      "name": "Persiapan materi PPT dan kuesioner pre/post-test DAGUSIBU",
+      "day": "2027-01-13",
+      "start": 780,
+      "end": 1020,
+      "shift": "Sore",
+      "place": "",
+      "details": "Fokus pada sumber: Proker Pokok 1 (Awal) & Persiapan Proker Tambahan 2.",
+      "pj": "",
+      "proker": "dagusibu"
+    },
+    {
+      "name": "Penyusunan bata ruang bakar utama & saluran udara bawah",
+      "day": "2027-01-14",
+      "start": 540,
+      "end": 720,
+      "shift": "Pagi",
+      "place": "",
+      "details": "Fokus pada sumber: Proker Pokok 1 & Proker Tambahan 2.",
+      "pj": "",
+      "proker": "rocket"
+    },
+    {
+      "name": "Sosialisasi & edukasi DAGUSIBU Obat di balai pertemuan",
+      "day": "2027-01-14",
+      "start": 780,
+      "end": 1020,
+      "shift": "Sore",
+      "place": "Balai pertemuan",
+      "details": "Fokus pada sumber: Proker Pokok 1 & Proker Tambahan 2.\nTanggal mengikuti Timeline Baru (Rapi), 14 Januari. Header RundDown mencantumkan 13 Januari; rincian sesi tetap pukul 16.15–17.00.",
+      "pj": "",
+      "proker": "dagusibu",
+      "slots": [
+        {
+          "name": "Pembukaan",
+          "start": 975,
+          "end": 980,
+          "objective": "",
+          "steps": "MC membuka acara, menyapa peserta, memimpin pembacaan doa, dan menyampaikan tujuan kegiatan.",
+          "supplies": "",
+          "pj": "",
+          "backup": ""
+        },
+        {
+          "name": "Pre-test interaktif",
+          "start": 980,
+          "end": 982,
+          "objective": "",
+          "steps": "MC memberikan pertanyaan secara lisan mengenai kebiasaan mendapatkan, menggunakan, menyimpan, dan membuang obat.",
+          "supplies": "",
+          "pj": "",
+          "backup": ""
+        },
+        {
+          "name": "Penyampaian materi",
+          "start": 982,
+          "end": 997,
+          "objective": "",
+          "steps": "Pemaparan materi DAGUSIBU.",
+          "supplies": "",
+          "pj": "",
+          "backup": ""
+        },
+        {
+          "name": "Ice breaking: Tebak Nama Obat",
+          "start": 997,
+          "end": 1005,
+          "objective": "",
+          "steps": "Tim menampilkan permainan tebak nama obat melalui PPT. Peserta mengangkat tangan untuk menjawab; peserta yang berhasil menjawab mendapatkan hadiah.",
+          "supplies": "",
+          "pj": "",
+          "backup": ""
+        },
+        {
+          "name": "Post-test",
+          "start": 1005,
+          "end": 1010,
+          "objective": "",
+          "steps": "Peserta mengisi kertas berisi soal post-test materi DAGUSIBU dengan pilihan benar atau salah.",
+          "supplies": "",
+          "pj": "",
+          "backup": ""
+        },
+        {
+          "name": "Penutupan",
+          "start": 1010,
+          "end": 1015,
+          "objective": "",
+          "steps": "Penyampaian kesimpulan, ucapan terima kasih, dan penutupan kegiatan.",
+          "supplies": "",
+          "pj": "",
+          "backup": ""
+        },
+        {
+          "name": "Dokumentasi",
+          "start": 1015,
+          "end": 1020,
+          "objective": "",
+          "steps": "Dokumentasi kegiatan.",
+          "supplies": "",
+          "pj": "",
+          "backup": ""
+        }
+      ]
+    },
+    {
+      "name": "Pemasangan cerobong atas (baja ringan/wiremesh) & plester semen",
+      "day": "2027-01-15",
+      "start": 810,
+      "end": 1050,
+      "shift": "Sore",
+      "place": "",
+      "details": "Fokus pada sumber: Proker Pokok 1.\nCatatan timeline: CEK: 13.30–17.30 = 4 jam, bukan 5 jam. Sesi pagi kosong.",
+      "pj": "",
+      "proker": "rocket"
+    },
+    {
+      "name": "Fase pengeringan kompor (didiamkan) & penyebaran undangan remaja",
+      "day": "2027-01-16",
+      "start": 480,
+      "end": 720,
+      "shift": "Pagi",
+      "place": "",
+      "details": "Fokus pada sumber: Proker Pokok 1 & Persiapan Proker Tambahan 1.\nCatatan timeline: Gotong royong kebersihan fasum (versi lama) tidak ada di versi baru.",
+      "pj": "",
+      "proker": "rocket"
+    },
+    {
+      "name": "Persiapan materi PPT dan kuesioner pre/post-test edukasi bahaya judi online, narkoba, & miras bagi semua kalangan",
+      "day": "2027-01-16",
+      "start": 780,
+      "end": 1020,
+      "shift": "Sore",
+      "place": "",
+      "details": "Fokus pada sumber: Proker Pokok 1 & Persiapan Proker Tambahan 1.\nCatatan timeline: Gotong royong kebersihan fasum (versi lama) tidak ada di versi baru.",
+      "pj": "",
+      "proker": "narkoba"
+    },
+    {
+      "name": "Pengisian logbook mingguan & rekapitulasi data keuangan kelompok",
+      "day": "2027-01-17",
+      "start": 540,
+      "end": 720,
+      "shift": "Pagi",
+      "place": "",
+      "details": "Fokus pada sumber: Pengisian Logbook & Asistensi DPL.",
+      "pj": "",
+      "proker": null
+    },
+    {
+      "name": "Monitoring & asistensi progres lapangan bersama DPL",
+      "day": "2027-01-17",
+      "start": 840,
+      "end": 1020,
+      "shift": "Sore",
+      "place": "",
+      "details": "Fokus pada sumber: Pengisian Logbook & Asistensi DPL.",
+      "pj": "",
+      "proker": null
+    },
+    {
+      "name": "Pemarutan 20 kelapa tua & pemerasan santan secara komunal",
+      "day": "2027-01-18",
+      "start": 480,
+      "end": 720,
+      "shift": "Pagi",
+      "place": "",
+      "details": "Fokus pada sumber: Proker Pokok 2.",
+      "pj": "",
+      "proker": "hair"
+    },
+    {
+      "name": "Teknik Hot Extraction Process (sekitar 60–90°C)",
+      "day": "2027-01-18",
+      "start": 780,
+      "end": 1020,
+      "shift": "Sore",
+      "place": "",
+      "details": "Fokus pada sumber: Proker Pokok 2.",
+      "pj": "",
+      "proker": "hair"
+    },
+    {
+      "name": "Panen minyak bening VCO, penyaringan, mixing Vit E, & pengemasan",
+      "day": "2027-01-19",
+      "start": 540,
+      "end": 720,
+      "shift": "Pagi",
+      "place": "",
+      "details": "Fokus pada sumber: Proker Pokok 2 & Persiapan Proker Tambahan 3.\nCatatan timeline: CEK: 09.00–12.00 + 14.00–17.00 = 6 jam, bukan 7 jam.",
+      "pj": "",
+      "proker": "hair"
+    },
+    {
+      "name": "Persiapan sosialisasi edukasi Anti-Bullying (perundungan) pada anak sekolah",
+      "day": "2027-01-19",
+      "start": 840,
+      "end": 1020,
+      "shift": "Sore",
+      "place": "",
+      "details": "Fokus pada sumber: Proker Pokok 2 & Persiapan Proker Tambahan 3.\nCatatan timeline: CEK: 09.00–12.00 + 14.00–17.00 = 6 jam, bukan 7 jam.",
+      "pj": "",
+      "proker": "bully"
+    },
+    {
+      "name": "Pelaksanaan edukasi bahaya judi online, narkoba, & miras bagi semua kalangan",
+      "day": "2027-01-20",
+      "start": 540,
+      "end": 720,
+      "shift": "Pagi",
+      "place": "",
+      "details": "Fokus pada sumber: Proker Pokok 2 & Arsip Dokumen.\nCatatan timeline: CEK label fokus: kegiatan pertama adalah edukasi judi online/narkoba/miras, bukan Proker Pokok 2.",
+      "pj": "",
+      "proker": "narkoba"
+    },
+    {
+      "name": "Manajemen arsip dokumentasi & editing video output KKN",
+      "day": "2027-01-20",
+      "start": 840,
+      "end": 1020,
+      "shift": "Sore",
+      "place": "",
+      "details": "Fokus pada sumber: Proker Pokok 2 & Arsip Dokumen.\nCatatan timeline: CEK label fokus: kegiatan pertama adalah edukasi judi online/narkoba/miras, bukan Proker Pokok 2.",
+      "pj": "",
+      "proker": null
+    },
+    {
+      "name": "Sosialisasi edukasi Anti-Bullying (perundungan) pada anak sekolah",
+      "day": "2027-01-21",
+      "start": 540,
+      "end": 720,
+      "shift": "Pagi",
+      "place": "",
+      "details": "Fokus pada sumber: Proker Tambahan 3 & Pemaparan Proker.",
+      "pj": "",
+      "proker": "bully",
+      "slots": [
+        {
+          "name": "Pembukaan dan ice breaking",
+          "start": 540,
+          "end": 555,
+          "objective": "Mencairkan suasana dan membuat anak nyaman dengan panitia",
+          "steps": "1. MC memberi salam dan memperkenalkan tim\n2. MC menjelaskan tujuan acara dengan bahasa anak\n3. Ice breaking: tepuk semangat atau permainan \"Siapa yang...?\"",
+          "supplies": "Mikrofon, speaker, name tag panitia",
+          "pj": "MC",
+          "backup": "Kalau mikrofon mati, MC bicara langsung dan anak dikumpulkan lebih dekat. Kalau anak pasif, pakai tepuk semangat yang lebih sederhana."
+        },
+        {
+          "name": "Materi interaktif",
+          "start": 555,
+          "end": 585,
+          "objective": "Anak paham apa itu bullying, dampaknya, dan harus berbuat apa",
+          "steps": "1. Jelaskan bullying dengan kata sederhana: diejek, dijauhi, dipukul, dikatain\n2. Bedakan bercanda dan bullying\n3. Jelaskan dampaknya bagi korban\n4. Ajarkan cara menyikapi: berani bilang stop, menjauh, lapor guru atau orang tua, dan menolong teman\n5. Selingi tanya jawab ringan dan gambar",
+          "supplies": "Proyektor, laptop, slide bergambar, poster/karton sebagai cadangan",
+          "pj": "Pemateri",
+          "backup": "Kalau proyektor bermasalah, pakai poster dan penjelasan lisan. Kalau molor, ringkas bagian jenis bullying."
+        },
+        {
+          "name": "Video dan refleksi",
+          "start": 585,
+          "end": 615,
+          "objective": "Membangun empati: anak merasakan perasaan korban",
+          "steps": "1. MC memberi peringatan: video ini mungkin bikin sedih dan itu wajar\n2. Putar video pendek (3-5 menit), tidak grafis, dengan akhir yang memberi harapan\n3. Refleksi 3-4 pertanyaan: apa yang kamu rasakan? bagaimana perasaan tokoh? kalau kamu ada di sana, apa yang bisa kamu lakukan?\n4. Pendamping siaga untuk anak yang menangis",
+          "supplies": "Video terunduh (cadangan di flashdisk), speaker jelas, tisu, air minum",
+          "pj": "Operator teknis dan MC",
+          "backup": "Kalau video gagal, MC membacakan cerita pengganti yang sudah disiapkan. Anak yang menangis dibawa ke samping oleh pendamping."
+        },
+        {
+          "name": "Sesi Sharing",
+          "start": 615,
+          "end": 675,
+          "objective": "Anak punya tempat aman untuk didengar, bercerita, dan bertanya",
+          "steps": "1. MC menyampaikan aturan main: boleh cerita atau mendengarkan saja; tidak menertawakan; tidak menyebut nama; cerita teman tidak diceritakan lagi\n2. Kakak KKN duduk menyebar di antara anak-anak\n3. Satu kakak KKN memulai dengan cerita pengalaman pribadi\n4. Anak bebas memilih: maju ke depan atau bercerita ke kakak KKN di sebelahnya\n5. Pemateri menjawab pertanyaan umum di 10 menit terakhir",
+          "supplies": "Mikrofon, tisu, alas duduk atau karpet, slide pertanyaan pemantik, sticky note dan pulpen (dibagikan lebih awal)",
+          "pj": "Kakak KKN dan pemateri",
+          "backup": "Anak tidak dipaksa dan tidak ditunjuk. Cerita yang berat (kekerasan, ancaman) tidak dibahas di depan umum, dicatat lalu disampaikan ke guru BK. Kalau anak mengaku pernah mengejek, sambut tanpa menghakimi."
+        },
+        {
+          "name": "Papan Komitmen",
+          "start": 675,
+          "end": 690,
+          "objective": "Mengubah rasa sedih menjadi harapan dan niat nyata",
+          "steps": "1. Anak menulis di sticky note tanpa nama: pengalaman yang pernah bikin sedih, harapan tentang bullying, atau keduanya\n2. Kelas rendah boleh menggambar atau dibantu kakak KKN\n3. Anak menempel di papan dengan dua judul: \"Yang Pernah Kurasakan\" dan \"Harapanku\"\n4. Panitia membaca tulisan setelah acara",
+          "supplies": "Sticky note satu warna, pulpen atau spidol, karton besar, lakban",
+          "pj": "Semua panitia",
+          "backup": "Kalau waktu mepet, papan dipindah ke bagian penutup. Tulisan yang menunjukkan masalah serius disampaikan ke guru BK."
+        },
+        {
+          "name": "Penutup",
+          "start": 690,
+          "end": 720,
+          "objective": "Menutup acara dengan hangat dan positif, ada kenang-kenangan",
+          "steps": "1. (11.30-11.35) MC berterima kasih kepada siswa dan guru\n2. (11.35-11.45) Ikrar bersama: MC memimpin, anak mengulang sambil mengangkat tangan\n3. (11.45-11.55) Foto bersama seluruh peserta, lalu foto bergiliran dengan photo frame \"Stop Bullying\"\n4. (11.55-12.00) Stiker \"Stop Bullying\" dibagikan saat anak bubar",
+          "supplies": "Teks ikrar di slide atau karton, photo frame, kamera atau HP, stiker",
+          "pj": "MC, dokumentasi, semua panitia",
+          "backup": "Satu panitia mengatur antrean foto agar anak tidak berebut. Kalau waktu mepet, foto frame dipercepat. Penutup tidak dipotong."
+        }
+      ]
+    },
+    {
+      "name": "Pemaparan seluruh program kerja",
+      "day": "2027-01-21",
+      "start": 840,
+      "end": 1020,
+      "shift": "Sore",
+      "place": "",
+      "details": "Fokus pada sumber: Proker Tambahan 3 & Pemaparan Proker.\nRundown Hair Oil (VCO) ditautkan ke blok Pemaparan seluruh program kerja. Header RundDown mencantumkan 09.00–12.00, sedangkan baris sesi tercatat 14.00–16.00. Konfirmasi penggabungan dengan tim.",
+      "pj": "",
+      "proker": "hair",
+      "slots": [
+        {
+          "name": "Pembukaan",
+          "start": 840,
+          "end": 855,
+          "objective": "Membuka sosialisasi dan memperkenalkan VCO Hair Oil ke Ibu Ibu Desa Merak Belantung",
+          "steps": "1. MC memberi salam dan memperkenalkan tim\n2. MC menjelaskan Tentang Hair oil",
+          "supplies": "Mikrofon, speaker, name tag panitia",
+          "pj": "MC",
+          "backup": "Kalau mikrofon mati, MC bicara langsung dan anak dikumpulkan lebih dekat. Kalau anak pasif, pakai tepuk semangat yang lebih sederhana."
+        },
+        {
+          "name": "Pemaparan Video",
+          "start": 855,
+          "end": 900,
+          "objective": "Pemaparan Video Pembuatan VCO",
+          "steps": "1. Pemutaran video\n2. Dari mulai pemarutan kelapa\n3. \n4. \n5.",
+          "supplies": "Proyektor, laptop, Video",
+          "pj": "Pemateri",
+          "backup": "Kalau proyektor bermasalah, pakai poster dan penjelasan lisan. Kalau molor, ringkas bagian jenis bullying."
+        },
+        {
+          "name": "Pembuatan Hair Oil",
+          "start": 900,
+          "end": 960,
+          "objective": "Memanggil ibu ibu desa merak belantung agar mencoba pembuatan hair oil VCO",
+          "steps": "1. Semua ibu ibu dimeja yang sudah disiapkan alat dan bahanya\n2. \n3. \n4.",
+          "supplies": "Video terunduh (cadangan di flashdisk), speaker jelas, tisu, air minum",
+          "pj": "Operator teknis dan MC",
+          "backup": "Kalau video gagal, MC membacakan cerita pengganti yang sudah disiapkan. Anak yang menangis dibawa ke samping oleh pendamping."
+        }
+      ]
+    },
+    {
+      "name": "Uji coba pembakaran sampah perdana suhu tinggi (>600°C) minim asap",
+      "day": "2027-01-22",
+      "start": 480,
+      "end": 600,
+      "shift": "Pagi",
+      "place": "",
+      "details": "Fokus pada sumber: Uji Coba Proker Pokok 1.\nCatatan timeline: Senam Sehat Bersama (versi lama) tidak ada di versi baru.\nTimeline mencantumkan dua rentang waktu dengan satu uraian. Uraian uji coba ditampilkan pada shift pagi; pembagian shift perlu dikonfirmasi.",
+      "pj": "",
+      "proker": "rocket"
+    },
+    {
+      "name": "Shift sore · kegiatan belum dirinci",
+      "day": "2027-01-22",
+      "start": 840,
+      "end": 1020,
+      "shift": "Sore",
+      "place": "",
+      "details": "Fokus pada sumber: Uji Coba Proker Pokok 1.\nCatatan timeline: Senam Sehat Bersama (versi lama) tidak ada di versi baru.\nTimeline mencantumkan pukul 14.00–17.00 tanpa uraian kedua. Pembagian shift perlu dikonfirmasi.",
+      "pj": "",
+      "proker": null
+    },
+    {
+      "name": "Penyusunan draf Bab Hasil dan Pembahasan Laporan Akhir",
+      "day": "2027-01-23",
+      "start": 540,
+      "end": 720,
+      "shift": "Pagi",
+      "place": "",
+      "details": "Fokus pada sumber: Finalisasi Laporan.",
+      "pj": "",
+      "proker": null
+    },
+    {
+      "name": "Finalisasi cetak berkas laporan KKN & penyiapan plakat",
+      "day": "2027-01-23",
+      "start": 840,
+      "end": 1020,
+      "shift": "Sore",
+      "place": "",
+      "details": "Fokus pada sumber: Finalisasi Laporan.",
+      "pj": "",
+      "proker": null
+    },
+    {
+      "name": "Pembersihan posko KKN & pengepakan barang pribadi mahasiswa · Persiapan logistik dan koordinasi akhir acara perpisahan desa",
+      "day": "2027-01-24",
+      "start": 480,
+      "end": 720,
+      "shift": "Pagi",
+      "place": "",
+      "details": "Fokus pada sumber: Persiapan Penutupan dan Kepulangan.\nCatatan timeline: Penutupan dimajukan dari 25 Jan menjadi 24 Jan; total menjadi 14 hari.\nDua uraian pertama ditempatkan pada shift pagi sesuai urutan sumber; pembagian per shift perlu dikonfirmasi.",
+      "pj": "",
+      "proker": null
+    },
+    {
+      "name": "Acara perpisahan formal bersama Perangkat Desa & Tokoh Masyarakat · Penarikan resmi mahasiswa KKN dan perjalanan pulang",
+      "day": "2027-01-24",
+      "start": 840,
+      "end": 1020,
+      "shift": "Sore",
+      "place": "",
+      "details": "Fokus pada sumber: Persiapan Penutupan dan Kepulangan.\nCatatan timeline: Penutupan dimajukan dari 25 Jan menjadi 24 Jan; total menjadi 14 hari.\nDua uraian terakhir ditempatkan pada shift sore sesuai urutan sumber; pembagian per shift perlu dikonfirmasi.",
+      "pj": "",
+      "proker": null
+    }
+  ]
+}
