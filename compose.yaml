@@ -1,0 +1,14 @@
+services:
+  acaraku:
+    build: .
+    image: acaraku-kkn:local
+    environment:
+      ACARAKU_HTTPS: "${ACARAKU_HTTPS:-0}"
+    ports:
+      - "127.0.0.1:${ACARAKU_WEB_PORT:-8000}:8000"
+    volumes:
+      - acaraku-data:/data
+    restart: unless-stopped
+
+volumes:
+  acaraku-data:
