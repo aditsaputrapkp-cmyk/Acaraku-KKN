@@ -3,7 +3,7 @@ import os
 import sqlite3
 from pathlib import Path
 
-from app import DEFAULT_DB, backup_database, create_app, seed_database
+from app import DEFAULT_DB, backup_database, configured_temporary_password, create_app, seed_database
 
 
 def main():
@@ -22,15 +22,17 @@ def main():
     database = os.environ.get("ACARAKU_DB", str(DEFAULT_DB))
     if args.command == "seed":
         try:
+            initial_password = configured_temporary_password()
             accounts = seed_database(database, args.demo, args.nama, args.username)
         except ValueError as error:
             parser.error(str(error))
         if not accounts:
             print("Data awal sudah tersedia. Akun lama tidak ditimpa.")
         for username, password, role in accounts:
-            print(f"{username} ({role}) — password sementara: {password}")
+            display_password = "dari konfigurasi" if initial_password else password
+            print(f"{username} ({role}) — password sementara: {display_password}")
         if accounts:
-            print("Simpan dengan aman. Password di atas hanya ditampilkan saat akun dibuat dan wajib diganti.")
+            print("Password sementara wajib diganti saat login pertama.")
     elif args.command == "backup":
         try:
             backup_database(database, args.output)
