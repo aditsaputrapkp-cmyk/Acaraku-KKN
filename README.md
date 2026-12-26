@@ -33,7 +33,9 @@ export ACARAKU_DB=instance/demo.sqlite3
 | `admin.demo` | Admin |
 | `acara.demo` | Anak Acara |
 
-Perintah seed membuat password acak untuk tiap akun dan menampilkannya **sekali di terminal** saat akun dibuat. Gunakan password itu untuk login pertama, lalu ganti password saat diminta. Menjalankan seed lagi tidak menimpa akun lama. Admin bisa mereset password melalui **Kelola Akun**. Untuk demo bersih, arahkan `ACARAKU_DB` ke file baru dan jalankan seed lagi.
+Atur `ACARAKU_TEMP_PASSWORD` di lingkungan proses atau pengaturan Production Vercel untuk memakai satu password sementara saat seed, membuat akun, dan mereset akun. Saat variabel belum diisi, seed menampilkan password acak sekali di terminal dan Admin mengisi password sementara melalui **Kelola Akun**. Pengguna wajib menggantinya saat login pertama. Menjalankan seed lagi tidak menimpa akun lama.
+
+Untuk menerapkan nilai konfigurasi pada akun yang masih memakai password sementara, masuk sebagai Admin lalu pilih **Kelola Akun → Terapkan password sementara**. Akun yang sudah mengganti password tetap memakai password mereka sendiri.
 
 Peran akun yang tersedia adalah **Admin**, **Anak Acara**, dan **PJ Proker**. Pengunjung memilih **Lihat Jadwal** di halaman masuk untuk membaca timeline, rundown, dan checklist tanpa akun. Akses baca ini tersedia bagi siapa pun yang bisa membuka situs. Catatan internal, riwayat perubahan, dan Kelola Akun memerlukan login.
 
