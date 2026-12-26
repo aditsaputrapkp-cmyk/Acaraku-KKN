@@ -87,6 +87,30 @@ def password_hash(password):
     return bcrypt.hashpw(password.encode(), bcrypt.gensalt(rounds=12))
 
 
+def configured_temporary_password():
+    password = os.environ.get("ACARAKU_TEMP_PASSWORD")
+    if password and (len(password) < 8 or len(password.encode()) > 72):
+        raise ValueError("ACARAKU_TEMP_PASSWORD harus berisi minimal 8 karakter dan maksimal 72 byte.")
+    return password or None
+
+
+def reset_temporary_accounts(db, password, actor):
+    with transaction(db):
+        accounts = db.execute(
+            'SELECT id, name, password FROM users WHERE "temporary"=1 AND role IN (\'admin\', \'acara\', \'pj\')'
+        ).fetchall()
+        changed = 0
+        for account in accounts:
+            if verify_password(password, account["password"]):
+                continue
+            identifier = account["id"]
+            update(db, "users", identifier, {"password": password_hash(password)})
+            db.execute("DELETE FROM sessions WHERE user_id=?", (identifier,))
+            audit(db, "users", identifier, "Reset password", account["name"], actor)
+            changed += 1
+    return changed
+
+
 def audit(db, entity, identifier, action, label, actor=None):
     db.execute(
         "INSERT INTO audit(actor_id,entity,entity_id,label,action,time) VALUES (?,?,?,?,?,?)",
@@ -145,6 +169,7 @@ def ensure_schedule(db):
 
 
 def seed_database(path, demo=False, admin_name=None, username=None):
+    initial_password = configured_temporary_password()
     init_db(path)
     credentials = []
     with closing(connect(path)) as db, transaction(db):
@@ -160,7 +185,7 @@ def seed_database(path, demo=False, admin_name=None, username=None):
         for name, account, role in accounts:
             if db.execute("SELECT 1 FROM users WHERE username=?", (account,)).fetchone():
                 continue
-            password = secrets.token_urlsafe(14)
+            password = initial_password or secrets.token_urlsafe(14)
             identifier = insert(db, "users", {
                 "name": name, "username": account, "password": password_hash(password), "role": role,
             })
@@ -319,6 +344,7 @@ def verify_password(password, encoded):
 
 
 def create_app(config=None, *, database_connector=None):
+    initial_password = configured_temporary_password()
     app = Flask(__name__, static_folder="static")
     app.config.from_mapping(
         DATABASE=os.environ.get("ACARAKU_DB", str(DEFAULT_DB)),
@@ -721,7 +747,7 @@ def create_app(config=None, *, database_connector=None):
                 FROM users x LEFT JOIN audit a ON a.id=(SELECT id FROM audit
                 WHERE entity='users' AND entity_id=x.id ORDER BY id DESC LIMIT 1)
                 LEFT JOIN users u ON a.actor_id=u.id WHERE x.role!='anggota' ORDER BY x.name"""
-        )])
+        )], uses_configured_password=initial_password is not None)
 
     @app.post("/api/accounts")
     def new_account():
@@ -736,7 +762,7 @@ def create_app(config=None, *, database_connector=None):
             fields["role"] = "Pilih salah satu peran."
         if fields:
             raise Validation("Periksa kembali isian akun.", fields)
-        encoded = password_hash(password_field(g.data))
+        encoded = password_hash(initial_password or password_field(g.data))
         with transaction(g.db):
             if g.db.execute("SELECT 1 FROM users WHERE username=?", (username,)).fetchone():
                 raise Validation("Username sudah dipakai.", {"username": "Pilih username lain."})
@@ -745,6 +771,13 @@ def create_app(config=None, *, database_connector=None):
             })
             audit(g.db, "users", identifier, "Tambah akun", name, g.user["id"])
             return jsonify(id=identifier), 201
+
+    @app.post("/api/accounts/reset-temporary")
+    def reset_temporary_passwords():
+        role("admin")
+        if initial_password is None:
+            raise Validation("Atur password sementara di konfigurasi server terlebih dahulu.")
+        return jsonify(count=reset_temporary_accounts(g.db, initial_password, g.user["id"]))
 
     @app.patch("/api/accounts/<int:identifier>")
     def edit_account(identifier):
@@ -760,7 +793,7 @@ def create_app(config=None, *, database_connector=None):
                     raise Validation("Pilih peran akun.", {"role": "Peran tidak valid."})
                 changes = {"role": value}
             elif action == "reset":
-                changes = {"temporary": 1, "password": password_hash(password_field(g.data))}
+                changes = {"temporary": 1, "password": password_hash(initial_password or password_field(g.data))}
             elif action == "active":
                 if not isinstance(g.data.get("active"), bool):
                     raise Validation("Pilih status akun.")
