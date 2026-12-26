@@ -529,7 +529,9 @@ function accountView() {
 }
 function accountsView() {
   if(state.user.role!=='admin') return missing('Akses Kelola Akun terbatas','akun');
-  return `${touchTitle('Kelola Akun','Atur akses Admin, Anak Acara, dan PJ Proker.',button('Tambah akun','account-form','primary','Plus'))}
+  const reset=state.usesConfiguredPassword&&state.accounts?.some(account=>account.temporary)
+    ? button('Terapkan password sementara','reset-temporary-form','secondary','KeyRound') : '';
+  return `${touchTitle('Kelola Akun','Atur akses Admin, Anak Acara, dan PJ Proker.',reset+button('Tambah akun','account-form','primary','Plus'))}
    <section class="panel">${state.accountsError ? failure(state.accountsError) : !state.accounts ? loading() :
      htmlList(state.accounts,account=>`<article class="account-row"><div class="profile-row">${avatar(account)}<div><h3>${escape(account.name)}</h3>
        <p>@${escape(account.username)} · ${roles[account.role]}</p></div></div>
@@ -627,7 +629,11 @@ async function routeData() {
   }
   if(page==='kelola-akun'&&state.user.role==='admin') {
     state.accountsError='';
-    try { state.accounts=(await api('accounts')).accounts; }
+    try {
+      const result=await api('accounts');
+      state.accounts=result.accounts;
+      state.usesConfiguredPassword=result.uses_configured_password;
+    }
     catch(error) { state.accountsError=error.message; }
     if(currentRoute()[0]===page) render();
   }
@@ -732,17 +738,20 @@ function accountForm(control) {
   const {id,mode}=control.dataset;
   const record=state.accounts?.find(account=>account.id===Number(id));
   const roleOptions=Object.entries(roles);
+  const passwordInput=label=>state.usesConfiguredPassword
+    ? '<p>Password sementara dari konfigurasi akan digunakan.</p>'
+    : field('password',label,'','password',{required:true,autocomplete:'new-password'});
   if(!id) {
     panel('Tambah akun',panelForm('account',field('name','Nama','','text',{required:true})
       +field('username','Username','','text',{required:true})
-      +field('password','Password sementara','','password',{required:true,autocomplete:'new-password'})
+      +passwordInput('Password sementara')
       +field('role','Peran','pj','select',{options:roleOptions,required:true})));
     return;
   }
   if(!record) return;
   let html=`<p class="form-context">${escape(record.name)} · @${escape(record.username)}</p>`;
   if(mode==='role') html+=field('role','Peran',record.role,'select',{options:roleOptions});
-  if(mode==='reset') html+=field('password','Password sementara baru','','password',{required:true,autocomplete:'new-password'});
+  if(mode==='reset') html+=passwordInput('Password sementara baru');
   if(mode==='active') html+=`<p>${record.active?'Akun akan keluar dari sesi aktif dan tidak bisa login selama nonaktif.':'Akun dapat login kembali setelah diaktifkan.'}</p>`;
   panel({role:'Ubah peran',reset:'Reset password',active:record.active?'Nonaktifkan akun':'Aktifkan akun'}[mode],
     panelForm('account',html,`data-id="${record.id}" data-mode="${mode}" data-active="${record.active?'false':'true'}"`));
@@ -817,6 +826,13 @@ async function save(form) {
       await routeData();
       return;
     }
+    if(kind==='reset-temporary') {
+      const {count}=await api('accounts/reset-temporary','POST',{});
+      if(version===panelVersion) closePanel();
+      show(`Password sementara diperbarui untuk ${count} akun.`);
+      await routeData();
+      return;
+    }
     if(kind==='delete') {
       const removed=find(table,id);
       await api(`records/${table}/${id}`,'DELETE');
@@ -854,6 +870,8 @@ async function handleAction(control) {
   const {action,event}=control.dataset;
   if(action==='form') recordForm(control);
   if(action==='account-form') accountForm(control);
+  if(action==='reset-temporary-form') panel('Terapkan password sementara',panelForm('reset-temporary',
+    '<p>Perbarui akun yang masih memakai password sementara. Pengguna yang sudah mengganti password tetap memakai password mereka sendiri.</p>'));
   if(action==='confirm-delete') confirmDelete(control);
   if(action==='close') closePanel();
   if(action==='download-schedule') downloadPanel(event);
