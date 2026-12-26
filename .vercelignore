@@ -1,0 +1,17 @@
+.env
+.env.*
+.venv/
+venv/
+backups/
+instance/
+**/*.sqlite
+**/*.sqlite-*
+**/*.sqlite3
+**/*.sqlite3-*
+**/*.db
+**/*.db-*
+**/__pycache__/
+test-results/
+playwright-report/
+Dockerfile
+compose.yaml
