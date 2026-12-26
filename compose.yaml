@@ -4,6 +4,7 @@ services:
     image: acaraku-kkn:local
     environment:
       ACARAKU_HTTPS: "${ACARAKU_HTTPS:-0}"
+      ACARAKU_TEMP_PASSWORD: "${ACARAKU_TEMP_PASSWORD:-}"
     ports:
       - "127.0.0.1:${ACARAKU_WEB_PORT:-8000}:8000"
     volumes:
