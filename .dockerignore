@@ -1,0 +1,11 @@
+*
+!Dockerfile
+!requirements.txt
+!app.py
+!exports.py
+!manage.py
+!schema.sql
+!data/
+!data/jadwal.json
+!static/
+!static/**
