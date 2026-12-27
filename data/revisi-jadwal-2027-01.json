@@ -1,0 +1,237 @@
+{
+  "events": [
+    {
+      "match": [
+        "2027-01-13",
+        "Persiapan materi PPT dan kuesioner pre/post-test DAGUSIBU"
+      ],
+      "target": [
+        "2027-01-13",
+        "Persiapan materi PPT dan kuesioner pre/post-test DAGUSIBU"
+      ],
+      "before": {
+        "end": 1020,
+        "details": "Fokus pada sumber: Proker Pokok 1 (Awal) & Persiapan Proker Tambahan 2."
+      },
+      "slots": [],
+      "added_slots": []
+    },
+    {
+      "match": [
+        "2027-01-15",
+        "Pemasangan cerobong atas (baja ringan/wiremesh) & plester semen"
+      ],
+      "target": [
+        "2027-01-15",
+        "Pemasangan cerobong atas (baja ringan/wiremesh) & plester semen"
+      ],
+      "before": {
+        "details": "Fokus pada sumber: Proker Pokok 1.\nCatatan timeline: CEK: 13.30–17.30 = 4 jam, bukan 5 jam. Sesi pagi kosong."
+      },
+      "slots": [],
+      "added_slots": []
+    },
+    {
+      "match": [
+        "2027-01-16",
+        "Fase pengeringan kompor (didiamkan) & penyebaran undangan remaja"
+      ],
+      "target": [
+        "2027-01-16",
+        "Fase pengeringan kompor (didiamkan) & penyebaran undangan remaja"
+      ],
+      "before": {
+        "start": 480,
+        "details": "Fokus pada sumber: Proker Pokok 1 & Persiapan Proker Tambahan 1.\nCatatan timeline: Gotong royong kebersihan fasum (versi lama) tidak ada di versi baru."
+      },
+      "slots": [],
+      "added_slots": []
+    },
+    {
+      "match": [
+        "2027-01-16",
+        "Persiapan materi PPT dan kuesioner pre/post-test edukasi bahaya judi online, narkoba, & miras bagi semua kalangan"
+      ],
+      "target": [
+        "2027-01-16",
+        "Persiapan materi PPT dan kuesioner pre/post-test edukasi bahaya judi online, narkoba, & miras bagi semua kalangan"
+      ],
+      "before": {
+        "details": "Fokus pada sumber: Proker Pokok 1 & Persiapan Proker Tambahan 1.\nCatatan timeline: Gotong royong kebersihan fasum (versi lama) tidak ada di versi baru."
+      },
+      "slots": [],
+      "added_slots": []
+    },
+    {
+      "match": [
+        "2027-01-19",
+        "Panen minyak bening VCO, penyaringan, mixing Vit E, & pengemasan"
+      ],
+      "target": [
+        "2027-01-19",
+        "Panen minyak bening VCO, penyaringan, mixing Vit E, & pengemasan"
+      ],
+      "before": {
+        "details": "Fokus pada sumber: Proker Pokok 2 & Persiapan Proker Tambahan 3.\nCatatan timeline: CEK: 09.00–12.00 + 14.00–17.00 = 6 jam, bukan 7 jam."
+      },
+      "slots": [],
+      "added_slots": []
+    },
+    {
+      "match": [
+        "2027-01-19",
+        "Persiapan sosialisasi edukasi Anti-Bullying (perundungan) pada anak sekolah"
+      ],
+      "target": [
+        "2027-01-19",
+        "Persiapan sosialisasi edukasi Anti-Bullying (perundungan) pada anak sekolah"
+      ],
+      "before": {
+        "details": "Fokus pada sumber: Proker Pokok 2 & Persiapan Proker Tambahan 3.\nCatatan timeline: CEK: 09.00–12.00 + 14.00–17.00 = 6 jam, bukan 7 jam."
+      },
+      "slots": [],
+      "added_slots": []
+    },
+    {
+      "match": [
+        "2027-01-21",
+        "Sosialisasi edukasi Anti-Bullying (perundungan) pada anak sekolah"
+      ],
+      "target": [
+        "2027-01-21",
+        "Sosialisasi edukasi Anti-Bullying (perundungan) pada anak sekolah"
+      ],
+      "before": {},
+      "slots": [
+        {
+          "name": "Video dan refleksi",
+          "before": {
+            "start": 585,
+            "end": 615
+          }
+        },
+        {
+          "name": "Sesi Sharing",
+          "before": {
+            "start": 615,
+            "end": 675
+          }
+        },
+        {
+          "name": "Papan Komitmen",
+          "before": {
+            "start": 675,
+            "end": 690
+          }
+        },
+        {
+          "name": "Penutup",
+          "before": {
+            "start": 690,
+            "steps": "1. (11.30-11.35) MC berterima kasih kepada siswa dan guru\n2. (11.35-11.45) Ikrar bersama: MC memimpin, anak mengulang sambil mengangkat tangan\n3. (11.45-11.55) Foto bersama seluruh peserta, lalu foto bergiliran dengan photo frame \"Stop Bullying\"\n4. (11.55-12.00) Stiker \"Stop Bullying\" dibagikan saat anak bubar",
+            "backup": "Satu panitia mengatur antrean foto agar anak tidak berebut. Kalau waktu mepet, foto frame dipercepat. Penutup tidak dipotong."
+          }
+        }
+      ],
+      "added_slots": [
+        "Ice breaking"
+      ]
+    },
+    {
+      "match": [
+        "2027-01-24",
+        "Pembersihan posko KKN & pengepakan barang pribadi mahasiswa · Persiapan logistik dan koordinasi akhir acara perpisahan desa"
+      ],
+      "target": [
+        "2027-01-24",
+        "Pembersihan posko KKN & pengepakan barang pribadi mahasiswa"
+      ],
+      "before": {
+        "name": "Pembersihan posko KKN & pengepakan barang pribadi mahasiswa · Persiapan logistik dan koordinasi akhir acara perpisahan desa",
+        "details": "Fokus pada sumber: Persiapan Penutupan dan Kepulangan.\nCatatan timeline: Penutupan dimajukan dari 25 Jan menjadi 24 Jan; total menjadi 14 hari.\nDua uraian pertama ditempatkan pada shift pagi sesuai urutan sumber; pembagian per shift perlu dikonfirmasi."
+      },
+      "slots": [],
+      "added_slots": []
+    },
+    {
+      "match": [
+        "2027-01-21",
+        "Pemaparan seluruh program kerja"
+      ],
+      "target": [
+        "2027-01-21",
+        "Pemaparan seluruh program kerja"
+      ],
+      "before": {
+        "details": "Fokus pada sumber: Proker Tambahan 3 & Pemaparan Proker.\nRundown Hair Oil (VCO) ditautkan ke blok Pemaparan seluruh program kerja. Header RundDown mencantumkan 09.00–12.00, sedangkan baris sesi tercatat 14.00–16.00. Konfirmasi penggabungan dengan tim."
+      },
+      "slots": [
+        {
+          "name": "Pembukaan",
+          "before": {
+            "backup": "Kalau mikrofon mati, MC bicara langsung dan anak dikumpulkan lebih dekat. Kalau anak pasif, pakai tepuk semangat yang lebih sederhana."
+          }
+        },
+        {
+          "name": "Pemaparan Video",
+          "before": {
+            "steps": "1. Pemutaran video\n2. Dari mulai pemarutan kelapa\n3. \n4. \n5.",
+            "backup": "Kalau proyektor bermasalah, pakai poster dan penjelasan lisan. Kalau molor, ringkas bagian jenis bullying."
+          }
+        },
+        {
+          "name": "Pembuatan Hair Oil",
+          "before": {
+            "steps": "1. Semua ibu ibu dimeja yang sudah disiapkan alat dan bahanya\n2. \n3. \n4.",
+            "backup": "Kalau video gagal, MC membacakan cerita pengganti yang sudah disiapkan. Anak yang menangis dibawa ke samping oleh pendamping."
+          }
+        }
+      ],
+      "added_slots": []
+    },
+    {
+      "match": [
+        "2027-01-24",
+        "Acara perpisahan formal bersama Perangkat Desa & Tokoh Masyarakat · Penarikan resmi mahasiswa KKN dan perjalanan pulang"
+      ],
+      "target": [
+        "2027-01-25",
+        "Penutupan formal & perpisahan KKN"
+      ],
+      "before": {
+        "name": "Acara perpisahan formal bersama Perangkat Desa & Tokoh Masyarakat · Penarikan resmi mahasiswa KKN dan perjalanan pulang",
+        "day": "2027-01-24",
+        "start": 840,
+        "end": 1020,
+        "details": "Fokus pada sumber: Persiapan Penutupan dan Kepulangan.\nCatatan timeline: Penutupan dimajukan dari 25 Jan menjadi 24 Jan; total menjadi 14 hari.\nDua uraian terakhir ditempatkan pada shift sore sesuai urutan sumber; pembagian per shift perlu dikonfirmasi."
+      },
+      "slots": [],
+      "added_slots": [
+        "Registrasi & pembukaan",
+        "Sambutan ketua kelompok / perwakilan mahasiswa",
+        "Sambutan Kepala Desa / perangkat desa & tokoh masyarakat",
+        "Sambutan DPL & penarikan resmi mahasiswa",
+        "Pemaparan hasil proker & video recap",
+        "Penyerahan plakat / kenang-kenangan",
+        "Kesan & pesan",
+        "Penutupan formal & doa",
+        "Foto bersama",
+        "Ramah tamah & konsumsi"
+      ]
+    }
+  ],
+  "added": [
+    [
+      "2027-01-15",
+      "Persiapan material cerobong atas (baja ringan/wiremesh) & adukan plester semen"
+    ],
+    [
+      "2027-01-24",
+      "Persiapan logistik dan koordinasi akhir acara perpisahan desa"
+    ],
+    [
+      "2027-01-25",
+      "Malam keakraban bersama warga & kelompok KKN lain"
+    ]
+  ]
+}
