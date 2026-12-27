@@ -52,7 +52,11 @@ class ApplicationTest(unittest.TestCase):
         destination = folder / "backup" / "deployment.sqlite3"
         client = create_app({"DATABASE": str(source), "TESTING": True}).test_client()
         self.assertEqual(client.get("/healthz").json, {"status": "ok"})
-        self.assertEqual(len(client.get("/api/public/overview").json["events"]), 27)
+        self.assertEqual(len(client.get("/api/public/overview").json["events"]), 30)
+        final_day = client.get("/api/public/export/csv/timeline?week=3")
+        self.assertEqual(final_day.status_code, 200)
+        self.assertIn(b"2027-01-25,Malam,19:00,21:30", final_day.data)
+        self.assertNotIn(b"2027-01-24", final_day.data)
         self.assertEqual(client.get("/api/accounts").status_code, 401)
 
         username, password, role = seed_database(source, admin_name="Admin Uji", username="deploy.admin")[0]
@@ -67,7 +71,7 @@ class ApplicationTest(unittest.TestCase):
         with closing(sqlite3.connect(destination)) as snapshot:
             self.assertEqual(snapshot.execute("PRAGMA integrity_check").fetchone()[0], "ok")
             self.assertEqual(snapshot.execute("PRAGMA foreign_key_check").fetchall(), [])
-            self.assertEqual(snapshot.execute("SELECT count(*) FROM events").fetchone()[0], 27)
+            self.assertEqual(snapshot.execute("SELECT count(*) FROM events").fetchone()[0], 30)
             self.assertEqual(snapshot.execute("SELECT count(*) FROM users").fetchone()[0], 1)
             self.assertEqual(snapshot.execute("SELECT count(*) FROM sessions").fetchone()[0], 0)
             self.assertEqual(snapshot.execute("SELECT count(*) FROM attempts").fetchone()[0], 0)
@@ -133,9 +137,9 @@ class ApplicationTest(unittest.TestCase):
         admin = self.login("admin.demo")
         source = admin.get("/api/overview").json
         self.assertEqual(len(source["prokers"]), 5)
-        self.assertEqual(len(source["events"]), 27)
-        self.assertEqual(len(source["slots"]), 16)
-        self.assertEqual(len({event["day"] for event in source["events"]}), 14)
+        self.assertEqual(len(source["events"]), 30)
+        self.assertEqual(len(source["slots"]), 34)
+        self.assertEqual(len({event["day"] for event in source["events"]}), 15)
         dagusibu = next(event for event in source["events"] if event["name"].startswith("Sosialisasi & edukasi DAGUSIBU"))
         self.assertEqual((dagusibu["day"], dagusibu["start"], dagusibu["end"]), ("2027-01-14", 780, 1020))
         hair = next(event for event in source["events"] if event["name"] == "Pemaparan seluruh program kerja")
