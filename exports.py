@@ -22,6 +22,10 @@ def clock(minute):
     return f"{minute // 60:02}:{minute % 60:02}"
 
 
+def event_shift(event):
+    return "Malam" if event["start"] >= 18 * 60 else event["shift"]
+
+
 def time_range(record):
     return f"{clock(record['start'])} - {clock(record['end'])} WIB"
 
@@ -80,16 +84,16 @@ def pdf_document(title, subtitle, sections):
 def timeline_document(file_format, events, prokers):
     if file_format == "csv":
         return csv_document(("Tanggal", "Shift", "Mulai WIB", "Selesai WIB", "Kegiatan", "Proker", "Tempat", "PJ", "Keterangan"), (
-            (event["day"], event["shift"], clock(event["start"]), clock(event["end"]), event["name"],
+            (event["day"], event_shift(event), clock(event["start"]), clock(event["end"]), event["name"],
              prokers.get(event["proker_id"], {}).get("name", ""), event_place(event, prokers), event_pj(event, prokers), event["details"])
             for event in events
         ))
     sections = []
     for event in events:
         proker = prokers.get(event["proker_id"], {})
-        meta = " | ".join(filter(None, (event["shift"], proker.get("name"), event_place(event, prokers), event_pj(event, prokers))))
+        meta = " | ".join(filter(None, (event_shift(event), proker.get("name"), event_place(event, prokers), event_pj(event, prokers))))
         sections.append((f"{calendar_day(event['day'])} | {time_range(event)}", (event["name"], meta, event["details"])))
-    return pdf_document("Timeline Besar KKN", "Desa Merak Belantung | 11-24 Januari 2027",
+    return pdf_document("Timeline Besar KKN", "Desa Merak Belantung | 11-25 Januari 2027",
                         sections or [("Jadwal kosong", ("Tidak ada kegiatan untuk filter ini.",))])
 
 
