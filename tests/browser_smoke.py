@@ -28,6 +28,15 @@ def login(page, url, username, secret, replacement):
     expect(page.get_by_role("heading", name="Papan Rundown Posko")).to_be_visible()
 
 
+def choose_mobile_option(page, label, choice):
+    page.get_by_role("button", name=label, exact=True).click()
+    picker = page.get_by_role("dialog", name=label, exact=True)
+    expect(picker).to_have_css("background-color", "rgb(20, 40, 34)")
+    picker.get_by_role("button", name=choice, exact=True).click()
+    expect(picker).to_have_count(0)
+    expect(page.get_by_role("button", name=label, exact=True)).to_have_text(choice)
+
+
 def browser_test(url, credentials):
     with sync_playwright() as p:
         executable = os.environ.get("ACARAKU_CHROMIUM")
@@ -47,7 +56,7 @@ def browser_test(url, credentials):
             credentials[username] = credentials["admin.demo"] + username
             page.get_by_role("button", name="Tambah akun", exact=True).click()
             modal = page.get_by_role("dialog")
-            role_input = modal.get_by_label("Peran", exact=False)
+            role_input = modal.get_by_role("combobox", name="Peran", exact=True)
             expect(role_input.locator("option")).to_have_text(["Admin", "Anak Acara", "PJ Proker"])
             modal.get_by_label("Nama", exact=True).fill("Tes " + role)
             modal.get_by_label("Username", exact=False).fill(username)
@@ -57,16 +66,16 @@ def browser_test(url, credentials):
             expect(modal).to_have_count(0)
         expect(page.get_by_text("@ui.pj · PJ Proker")).to_be_visible()
         role_row = page.locator(".account-row").filter(has_text="@ui.pj")
+        page.set_viewport_size({"width": 390, "height": 844})
         for role in ("Anak Acara", "PJ Proker"):
             role_row.get_by_role("button", name="Ubah peran").click()
-            role_input = modal.get_by_label("Peran")
-            expect(role_input.locator("option")).to_have_text(["Admin", "Anak Acara", "PJ Proker"])
-            role_input.select_option(label=role)
+            choose_mobile_option(page, "Peran", role)
             modal.get_by_role("button", name="Simpan", exact=True).click()
             expect(role_row).to_contain_text(f"@ui.pj · {role}")
         role_row.get_by_role("button", name="Ubah peran").click()
         modal.get_by_role("button", name="Kembali", exact=True).click()
         expect(modal).to_have_count(0)
+        page.set_viewport_size({"width": 1440, "height": 1000})
 
         editor = browser.new_page(viewport={"width": 390, "height": 844})
         editor.on("pageerror", lambda error: errors.append(str(error)))
@@ -78,7 +87,8 @@ def browser_test(url, credentials):
         modal.get_by_label("Tanggal pelaksanaan", exact=False).fill("2027-01-17")
         modal.get_by_label("Jam mulai", exact=False).fill("15:00")
         modal.get_by_label("Jam selesai", exact=False).fill("17:00")
-        modal.get_by_label("Fokus proker", exact=True).select_option(label="Rocket Stove")
+        choose_mobile_option(editor, "Fokus proker", "Rocket Stove")
+        expect(modal.get_by_label("Nama kegiatan", exact=False)).to_have_value("Roket · uji antarmuka")
         modal.get_by_role("button", name="Simpan", exact=True).click()
         editor.get_by_role("link", name="Roket · uji antarmuka", exact=True).click()
         editor.get_by_role("button", name="Buat Rundown", exact=True).click()
@@ -119,7 +129,7 @@ def browser_test(url, credentials):
         editor.goto(url+"/#proker")
         rocket = editor.locator(".proker-panel").filter(has=editor.get_by_role("heading", name="Rocket Stove", exact=True))
         rocket.get_by_role("button", name="Edit proker").click()
-        modal.get_by_label("Akun penanggung jawab").select_option(label="Tes PJ Proker")
+        choose_mobile_option(editor, "Akun penanggung jawab", "Tes PJ Proker")
         modal.get_by_role("button", name="Simpan", exact=True).click()
         expect(rocket.get_by_text("Tes PJ Proker", exact=True)).to_be_visible()
         pj = browser.new_page(viewport={"width":390,"height":844})
@@ -149,7 +159,7 @@ def browser_test(url, credentials):
         sound.click()
         expect(sound).to_have_attribute("aria-pressed", "true")
 
-        viewer=browser.new_page(viewport={"width":320,"height":780})
+        viewer=browser.new_page(viewport={"width":320,"height":780}, has_touch=True, is_mobile=True)
         viewer.on("pageerror", lambda error: errors.append(str(error)))
         viewer.goto(url)
         viewer.get_by_role("link", name="Lihat Jadwal", exact=True).click()
@@ -162,9 +172,14 @@ def browser_test(url, credentials):
         viewer.keyboard.press("Enter")
         expect(viewer.locator("#main")).to_be_focused()
         expect(viewer).to_have_url(url+"/#timeline")
-        viewer.get_by_label("Minggu",exact=True).select_option("2")
+        week = viewer.get_by_role("button",name="Minggu",exact=True)
+        week.click()
+        expect(viewer.get_by_role("dialog",name="Minggu").locator('[aria-current="true"]')).to_have_text("Semua minggu")
+        viewer.keyboard.press("Escape")
+        expect(week).to_be_focused()
+        choose_mobile_option(viewer, "Minggu", "Minggu 2 · 18–24 Jan")
         expect(viewer.get_by_role("link",name="Roket · uji antarmuka",exact=True)).to_have_count(0)
-        viewer.get_by_label("Minggu",exact=True).select_option("1")
+        choose_mobile_option(viewer, "Minggu", "Minggu 1 · 11–17 Jan")
         expect(viewer.get_by_role("link",name="Roket · uji antarmuka",exact=True)).to_be_visible()
         viewer.get_by_role("button", name="Unduh Timeline", exact=True).click()
         with viewer.expect_download() as timeline_download:
