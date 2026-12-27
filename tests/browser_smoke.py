@@ -31,6 +31,7 @@ def login(page, url, username, secret, replacement):
 def choose_mobile_option(page, label, choice):
     editor = page.locator("#editor[open]")
     trigger = (editor if editor.count() else page).get_by_role("button", name=label, exact=True)
+    expect(trigger.locator("xpath=preceding-sibling::select")).to_be_hidden()
     trigger.click()
     picker = page.get_by_role("dialog", name=label, exact=True)
     expect(picker).to_have_css("background-color", "rgb(20, 40, 34)")
