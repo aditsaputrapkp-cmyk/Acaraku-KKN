@@ -9,14 +9,11 @@
   <link rel="icon" href="/static/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/static/app.css">
   <script type="module" src="/static/app.js"></script>
+  <script type="module" src="/static/latar.js"></script>
 </head>
 <body>
-  <div class="village-backdrop" aria-hidden="true"></div>
-  <div class="village-flock" aria-hidden="true">
-    <span class="village-bird"></span>
-    <span class="village-bird"></span>
-    <span class="village-bird"></span>
-  </div>
+  <div class="village-backdrop" aria-hidden="true"><canvas id="village-wind" hidden></canvas></div>
+  <canvas id="village-flock" aria-hidden="true"></canvas>
   <a class="skip" href="#main">Ke konten utama</a>
   <div id="app"><main class="initial" id="main" tabindex="-1">Memuat AcaraKu KKN…</main></div>
   <dialog id="editor" aria-labelledby="dialog-title"></dialog>
