@@ -2,6 +2,7 @@ import { icons } from './icons.js';
 
 const app = document.querySelector('#app');
 const dialog = document.querySelector('#editor');
+const optionPicker = document.querySelector('#option-picker');
 const toast = document.querySelector('#toast');
 const roles = {admin:'Admin', acara:'Anak Acara', pj:'PJ Proker'};
 const colors = {daun:'Hijau daun', tanah:'Tanah liat', rambut:'Hijau padi', bahaya:'Merah bata', info:'Hijau kebiruan', emas:'Kunyit gelap'};
@@ -28,6 +29,7 @@ catch { /* Sound settings remain usable for this page without browser storage. *
 let lastFocus;
 let panelVersion = 0;
 let fieldIndex = 0;
+let activeSelect;
 
 function escape(value='') {
   return String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
@@ -503,14 +505,38 @@ function field(name,label,value='',type='text',options={}) {
   const attr=`name="${name}" aria-label="${escape(label)}" aria-describedby="${errorId}" ${required?'required':''} ${autocomplete?`autocomplete="${autocomplete}"`:''} ${filter?'data-filter':''} ${custom}`;
   let input;
   if(type==='select') {
-    input=`<select ${attr}>${choices.map(([key,text])=>`<option value="${escape(key)}" ${String(key)===String(value)?'selected':''}>${escape(text)}</option>`).join('')}</select>`;
+    const selected=choices.find(([key])=>String(key)===String(value))??choices[0];
+    input=`<select ${attr}>${choices.map(([key,text])=>`<option value="${escape(key)}" ${String(key)===String(value)?'selected':''}>${escape(text)}</option>`).join('')}</select>
+      <button type="button" class="select-trigger" data-action="pick-option" aria-haspopup="dialog"
+        aria-label="${escape(label)}" aria-describedby="${errorId}-selection ${errorId}">
+        <span id="${errorId}-selection">${escape(selected?.[1]??'Pilih opsi')}</span>${icon('ChevronDown',17)}
+      </button>`;
   } else if(type==='textarea') {
     input=`<textarea ${attr} rows="3">${escape(value)}</textarea>`;
   } else {
     input=`<input ${attr} type="${type}" value="${escape(value)}" ${type==='password'&&autocomplete==='new-password'?'minlength="8" maxlength="72"':''} ${type==='date'?`min="${dates[0]}" max="${dates.at(-1)}"`:''}>`;
   }
-  return `<label class="field"><span>${escape(label)}${required?' <span class="required" aria-hidden="true">*</span>':''}</span>${input}
-    ${help?`<small class="field-help">${escape(help)}</small>`:''}<small class="field-error" id="${errorId}" data-error="${name}"></small></label>`;
+  const tag=type==='select'?'div':'label';
+  return `<${tag} class="field"><span>${escape(label)}${required?' <span class="required" aria-hidden="true">*</span>':''}</span>${input}
+    ${help?`<small class="field-help">${escape(help)}</small>`:''}<small class="field-error" id="${errorId}" data-error="${name}"></small></${tag}>`;
+}
+function pickOption(trigger) {
+  activeSelect=trigger.previousElementSibling;
+  const entries=Array.from(activeSelect.options, (option,index)=>`<li><button type="button" class="checklist-choice"
+    data-action="choose-option" data-index="${index}" ${option.selected?'aria-current="true"':''} ${option.disabled?'disabled':''}>
+    <span>${escape(option.textContent)}</span>${option.selected?icon('Check',17):''}</button></li>`).join('');
+  optionPicker.innerHTML=`<div class="dialog-head"><h2 id="option-picker-title">${escape(trigger.getAttribute('aria-label'))}</h2>
+    ${button('Kembali','close-options','secondary','ArrowLeft')}</div>
+    <div class="dialog-body"><ul class="checklist-choices">${entries}</ul></div>`;
+  optionPicker.showModal();
+  optionPicker.querySelector('[aria-current="true"]:enabled')?.focus();
+}
+function chooseOption(index) {
+  const select=activeSelect;
+  optionPicker.close();
+  if(!select?.isConnected || select.selectedIndex===index) return;
+  select.selectedIndex=index;
+  select.dispatchEvent(new Event('change',{bubbles:true}));
 }
 function passwordForm(first=false) {
   return `<form data-kind="password">
@@ -657,7 +683,10 @@ function panel(title, body) {
   if(!dialog.open) dialog.showModal();
   dialog.querySelector('form input, form select, textarea, button')?.focus();
 }
-function closePanel() { if(dialog.open) dialog.close(); }
+function closePanel() {
+  if(optionPicker.open) optionPicker.close();
+  if(dialog.open) dialog.close();
+}
 dialog.addEventListener('close',()=>{if(lastFocus?.isConnected) lastFocus.focus();});
 function downloadPanel(eventId) {
   const target=eventId ? `rundown/${eventId}` : 'timeline';
@@ -799,7 +828,7 @@ function formError(form,error) {
     form.elements.namedItem(key)?.setAttribute('aria-invalid','true');
   }
   const first=form.querySelector('[aria-invalid="true"]');
-  first?.focus();
+  (first?.matches('select') && !first.getClientRects().length ? first.nextElementSibling : first)?.focus();
 }
 function updateTimePreview(form) {
   const preview=form?.querySelector('[data-time-preview]');
@@ -892,6 +921,9 @@ async function save(form) {
 }
 async function handleAction(control) {
   const {action,event}=control.dataset;
+  if(action==='pick-option') pickOption(control);
+  if(action==='choose-option') chooseOption(Number(control.dataset.index));
+  if(action==='close-options') optionPicker.close();
   if(action==='form') recordForm(control);
   if(action==='account-form') accountForm(control);
   if(action==='reset-temporary-form') panel('Terapkan password sementara',panelForm('reset-temporary',
@@ -948,6 +980,16 @@ document.addEventListener('submit',event=>{
   event.preventDefault();
   void save(event.target);
 });
+document.addEventListener('invalid',event=>{
+  const select=event.target;
+  if(!select.matches('.field select')) return;
+  const trigger=select.nextElementSibling;
+  if(!trigger.getClientRects().length) return;
+  event.preventDefault();
+  trigger.setAttribute('aria-invalid','true');
+  select.parentElement.querySelector('.field-error').textContent='Pilih salah satu opsi.';
+  trigger.focus();
+},true);
 document.addEventListener('click',unlockNotificationAudio,true);
 document.addEventListener('keydown',event=>{if(!event.repeat) unlockNotificationAudio();},true);
 document.addEventListener('click',event=>{
@@ -988,10 +1030,18 @@ document.addEventListener('toggle',event=>{
 },true);
 document.addEventListener('change',async event=>{
   const input=event.target;
+  if(input.matches('.field select')) {
+    const trigger=input.nextElementSibling;
+    trigger.firstElementChild.textContent=input.selectedOptions[0]?.textContent??'Pilih opsi';
+    trigger.removeAttribute('aria-invalid');
+    input.removeAttribute('aria-invalid');
+    input.parentElement.querySelector('.field-error').textContent='';
+  }
   if(input.matches('[data-filter]')) {
     state.filters[input.name]=input.value;
     render();
-    app.querySelector(`[data-filter][name="${input.name}"]`)?.focus();
+    const next=app.querySelector(`[data-filter][name="${input.name}"]`);
+    (next?.getClientRects().length ? next : next?.nextElementSibling)?.focus();
   }
   if(input.matches('[data-toggle]')) {
     input.disabled=true;
