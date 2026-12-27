@@ -96,10 +96,10 @@
       "name": "Persiapan materi PPT dan kuesioner pre/post-test DAGUSIBU",
       "day": "2027-01-13",
       "start": 780,
-      "end": 1020,
+      "end": 840,
       "shift": "Sore",
       "place": "",
-      "details": "Fokus pada sumber: Proker Pokok 1 (Awal) & Persiapan Proker Tambahan 2.",
+      "details": "Fokus pada sumber: Proker Pokok 1 (Awal) & Persiapan Proker Tambahan 2.\nCatatan timeline: Persiapan PPT DAGUSIBU dikurangi 3 jam untuk dialihkan ke Hari 5; pengecoran fondasi pagi tetap penuh.",
       "pj": "",
       "proker": "dagusibu"
     },
@@ -198,24 +198,35 @@
       ]
     },
     {
+      "name": "Persiapan material cerobong atas (baja ringan/wiremesh) & adukan plester semen",
+      "day": "2027-01-15",
+      "start": 540,
+      "end": 720,
+      "shift": "Pagi",
+      "place": "",
+      "details": "Fokus pada sumber: Proker Pokok 1.\nCatatan timeline: Ditambah sesi pagi 09.00–12.00 jadi 7 jam; tambahan 3 jam diambil dari persiapan PPT Hari 3.",
+      "pj": "",
+      "proker": "rocket"
+    },
+    {
       "name": "Pemasangan cerobong atas (baja ringan/wiremesh) & plester semen",
       "day": "2027-01-15",
       "start": 810,
       "end": 1050,
       "shift": "Sore",
       "place": "",
-      "details": "Fokus pada sumber: Proker Pokok 1.\nCatatan timeline: CEK: 13.30–17.30 = 4 jam, bukan 5 jam. Sesi pagi kosong.",
+      "details": "Fokus pada sumber: Proker Pokok 1.\nCatatan timeline: Ditambah sesi pagi 09.00–12.00 jadi 7 jam; tambahan 3 jam diambil dari persiapan PPT Hari 3.",
       "pj": "",
       "proker": "rocket"
     },
     {
       "name": "Fase pengeringan kompor (didiamkan) & penyebaran undangan remaja",
       "day": "2027-01-16",
-      "start": 480,
+      "start": 540,
       "end": 720,
       "shift": "Pagi",
       "place": "",
-      "details": "Fokus pada sumber: Proker Pokok 1 & Persiapan Proker Tambahan 1.\nCatatan timeline: Gotong royong kebersihan fasum (versi lama) tidak ada di versi baru.",
+      "details": "Fokus pada sumber: Proker Pokok 1 & Persiapan Proker Tambahan 1.\nCatatan timeline: Dikurangi 1 jam dari sini karena fase pengeringan kompor sifatnya didiamkan/menunggu; penyebaran undangan & persiapan materi tetap jalan. Gotong royong kebersihan fasum (versi lama) tidak ada di versi baru.",
       "pj": "",
       "proker": "rocket"
     },
@@ -226,7 +237,7 @@
       "end": 1020,
       "shift": "Sore",
       "place": "",
-      "details": "Fokus pada sumber: Proker Pokok 1 & Persiapan Proker Tambahan 1.\nCatatan timeline: Gotong royong kebersihan fasum (versi lama) tidak ada di versi baru.",
+      "details": "Fokus pada sumber: Proker Pokok 1 & Persiapan Proker Tambahan 1.\nCatatan timeline: Dikurangi 1 jam dari sini karena fase pengeringan kompor sifatnya didiamkan/menunggu; penyebaran undangan & persiapan materi tetap jalan. Gotong royong kebersihan fasum (versi lama) tidak ada di versi baru.",
       "pj": "",
       "proker": "narkoba"
     },
@@ -281,7 +292,7 @@
       "end": 720,
       "shift": "Pagi",
       "place": "",
-      "details": "Fokus pada sumber: Proker Pokok 2 & Persiapan Proker Tambahan 3.\nCatatan timeline: CEK: 09.00–12.00 + 14.00–17.00 = 6 jam, bukan 7 jam.",
+      "details": "Fokus pada sumber: Proker Pokok 2 & Persiapan Proker Tambahan 3.\nCatatan timeline: Durasi disesuaikan dengan shift 09.00–12.00 + 14.00–17.00 = 6 jam.",
       "pj": "",
       "proker": "hair"
     },
@@ -292,7 +303,7 @@
       "end": 1020,
       "shift": "Sore",
       "place": "",
-      "details": "Fokus pada sumber: Proker Pokok 2 & Persiapan Proker Tambahan 3.\nCatatan timeline: CEK: 09.00–12.00 + 14.00–17.00 = 6 jam, bukan 7 jam.",
+      "details": "Fokus pada sumber: Proker Pokok 2 & Persiapan Proker Tambahan 3.\nCatatan timeline: Durasi disesuaikan dengan shift 09.00–12.00 + 14.00–17.00 = 6 jam.",
       "pj": "",
       "proker": "bully"
     },
@@ -350,9 +361,19 @@
           "backup": "Kalau proyektor bermasalah, pakai poster dan penjelasan lisan. Kalau molor, ringkas bagian jenis bullying."
         },
         {
-          "name": "Video dan refleksi",
+          "name": "Ice breaking",
           "start": 585,
-          "end": 615,
+          "end": 600,
+          "objective": "Menyegarkan suasana setelah materi agar anak kembali fokus dan semangat sebelum video",
+          "steps": "1. MC mengajak anak berdiri dan melakukan tepuk semangat / gerak mengikuti instruksi\n2. Permainan singkat bertema teman yang baik (mis. tebak ekspresi atau gerak berpasangan)\n3. MC menutup ice breaking dan mengarahkan anak duduk kembali dengan tenang",
+          "supplies": "Speaker, musik pengiring (opsional), mikrofon",
+          "pj": "MC",
+          "backup": "Kalau anak terlalu ramai, akhiri dengan tepuk tenang dan hitungan mundur. Kalau waktu molor, ice breaking dipersingkat jadi 10 menit."
+        },
+        {
+          "name": "Video dan refleksi",
+          "start": 600,
+          "end": 630,
           "objective": "Membangun empati: anak merasakan perasaan korban",
           "steps": "1. MC memberi peringatan: video ini mungkin bikin sedih dan itu wajar\n2. Putar video pendek (3-5 menit), tidak grafis, dengan akhir yang memberi harapan\n3. Refleksi 3-4 pertanyaan: apa yang kamu rasakan? bagaimana perasaan tokoh? kalau kamu ada di sana, apa yang bisa kamu lakukan?\n4. Pendamping siaga untuk anak yang menangis",
           "supplies": "Video terunduh (cadangan di flashdisk), speaker jelas, tisu, air minum",
@@ -361,8 +382,8 @@
         },
         {
           "name": "Sesi Sharing",
-          "start": 615,
-          "end": 675,
+          "start": 630,
+          "end": 690,
           "objective": "Anak punya tempat aman untuk didengar, bercerita, dan bertanya",
           "steps": "1. MC menyampaikan aturan main: boleh cerita atau mendengarkan saja; tidak menertawakan; tidak menyebut nama; cerita teman tidak diceritakan lagi\n2. Kakak KKN duduk menyebar di antara anak-anak\n3. Satu kakak KKN memulai dengan cerita pengalaman pribadi\n4. Anak bebas memilih: maju ke depan atau bercerita ke kakak KKN di sebelahnya\n5. Pemateri menjawab pertanyaan umum di 10 menit terakhir",
           "supplies": "Mikrofon, tisu, alas duduk atau karpet, slide pertanyaan pemantik, sticky note dan pulpen (dibagikan lebih awal)",
@@ -371,8 +392,8 @@
         },
         {
           "name": "Papan Komitmen",
-          "start": 675,
-          "end": 690,
+          "start": 690,
+          "end": 705,
           "objective": "Mengubah rasa sedih menjadi harapan dan niat nyata",
           "steps": "1. Anak menulis di sticky note tanpa nama: pengalaman yang pernah bikin sedih, harapan tentang bullying, atau keduanya\n2. Kelas rendah boleh menggambar atau dibantu kakak KKN\n3. Anak menempel di papan dengan dua judul: \"Yang Pernah Kurasakan\" dan \"Harapanku\"\n4. Panitia membaca tulisan setelah acara",
           "supplies": "Sticky note satu warna, pulpen atau spidol, karton besar, lakban",
@@ -381,13 +402,13 @@
         },
         {
           "name": "Penutup",
-          "start": 690,
+          "start": 705,
           "end": 720,
           "objective": "Menutup acara dengan hangat dan positif, ada kenang-kenangan",
-          "steps": "1. (11.30-11.35) MC berterima kasih kepada siswa dan guru\n2. (11.35-11.45) Ikrar bersama: MC memimpin, anak mengulang sambil mengangkat tangan\n3. (11.45-11.55) Foto bersama seluruh peserta, lalu foto bergiliran dengan photo frame \"Stop Bullying\"\n4. (11.55-12.00) Stiker \"Stop Bullying\" dibagikan saat anak bubar",
+          "steps": "1. (11.45-11.48) MC berterima kasih kepada siswa dan guru\n2. (11.48-11.53) Ikrar bersama: MC memimpin, anak mengulang sambil mengangkat tangan\n3. (11.53-11.58) Foto bersama seluruh peserta dengan photo frame \"Stop Bullying\"\n4. (11.58-12.00) Stiker \"Stop Bullying\" dibagikan saat anak bubar",
           "supplies": "Teks ikrar di slide atau karton, photo frame, kamera atau HP, stiker",
           "pj": "MC, dokumentasi, semua panitia",
-          "backup": "Satu panitia mengatur antrean foto agar anak tidak berebut. Kalau waktu mepet, foto frame dipercepat. Penutup tidak dipotong."
+          "backup": "Penutup dipersingkat dari 30 menjadi 15 menit untuk memberi waktu ice breaking setelah materi. Satu panitia mengatur antrean foto agar anak tidak berebut; kalau waktu mepet, foto frame dipercepat."
         }
       ]
     },
@@ -398,7 +419,7 @@
       "end": 1020,
       "shift": "Sore",
       "place": "",
-      "details": "Fokus pada sumber: Proker Tambahan 3 & Pemaparan Proker.\nRundown Hair Oil (VCO) ditautkan ke blok Pemaparan seluruh program kerja. Header RundDown mencantumkan 09.00–12.00, sedangkan baris sesi tercatat 14.00–16.00. Konfirmasi penggabungan dengan tim.",
+      "details": "Fokus pada sumber: Proker Tambahan 3 & Pemaparan Proker.\nRundown Hair Oil (VCO) ditautkan ke blok Pemaparan seluruh program kerja. Header RundDown mencantumkan 09.00–12.00, sedangkan baris sesi tercatat 14.00–16.00. Konfirmasi penggabungan dengan tim.\nCadangan sesi Hair Oil menunggu konfirmasi karena teks pada sumber masih merujuk acara Anti-Bullying.",
       "pj": "",
       "proker": "hair",
       "slots": [
@@ -410,27 +431,27 @@
           "steps": "1. MC memberi salam dan memperkenalkan tim\n2. MC menjelaskan Tentang Hair oil",
           "supplies": "Mikrofon, speaker, name tag panitia",
           "pj": "MC",
-          "backup": "Kalau mikrofon mati, MC bicara langsung dan anak dikumpulkan lebih dekat. Kalau anak pasif, pakai tepuk semangat yang lebih sederhana."
+          "backup": ""
         },
         {
           "name": "Pemaparan Video",
           "start": 855,
           "end": 900,
           "objective": "Pemaparan Video Pembuatan VCO",
-          "steps": "1. Pemutaran video\n2. Dari mulai pemarutan kelapa\n3. \n4. \n5.",
+          "steps": "1. Pemutaran video\n2. Dari mulai pemarutan kelapa",
           "supplies": "Proyektor, laptop, Video",
           "pj": "Pemateri",
-          "backup": "Kalau proyektor bermasalah, pakai poster dan penjelasan lisan. Kalau molor, ringkas bagian jenis bullying."
+          "backup": ""
         },
         {
           "name": "Pembuatan Hair Oil",
           "start": 900,
           "end": 960,
           "objective": "Memanggil ibu ibu desa merak belantung agar mencoba pembuatan hair oil VCO",
-          "steps": "1. Semua ibu ibu dimeja yang sudah disiapkan alat dan bahanya\n2. \n3. \n4.",
+          "steps": "1. Semua ibu ibu dimeja yang sudah disiapkan alat dan bahanya",
           "supplies": "Video terunduh (cadangan di flashdisk), speaker jelas, tisu, air minum",
           "pj": "Operator teknis dan MC",
-          "backup": "Kalau video gagal, MC membacakan cerita pengganti yang sudah disiapkan. Anak yang menangis dibawa ke samping oleh pendamping."
+          "backup": ""
         }
       ]
     },
@@ -479,26 +500,222 @@
       "proker": null
     },
     {
-      "name": "Pembersihan posko KKN & pengepakan barang pribadi mahasiswa · Persiapan logistik dan koordinasi akhir acara perpisahan desa",
+      "name": "Pembersihan posko KKN & pengepakan barang pribadi mahasiswa",
       "day": "2027-01-24",
       "start": 480,
       "end": 720,
       "shift": "Pagi",
       "place": "",
-      "details": "Fokus pada sumber: Persiapan Penutupan dan Kepulangan.\nCatatan timeline: Penutupan dimajukan dari 25 Jan menjadi 24 Jan; total menjadi 14 hari.\nDua uraian pertama ditempatkan pada shift pagi sesuai urutan sumber; pembagian per shift perlu dikonfirmasi.",
+      "details": "Fokus pada sumber: Persiapan Penutupan dan Kepulangan.\nCatatan timeline: Acara formal & perpisahan pindah ke Hari 15, Senin 25 Jan 2027. Hari ini tidak dikurangi karena persiapan penutupan.",
       "pj": "",
       "proker": null
     },
     {
-      "name": "Acara perpisahan formal bersama Perangkat Desa & Tokoh Masyarakat · Penarikan resmi mahasiswa KKN dan perjalanan pulang",
+      "name": "Persiapan logistik dan koordinasi akhir acara perpisahan desa",
       "day": "2027-01-24",
       "start": 840,
       "end": 1020,
       "shift": "Sore",
       "place": "",
-      "details": "Fokus pada sumber: Persiapan Penutupan dan Kepulangan.\nCatatan timeline: Penutupan dimajukan dari 25 Jan menjadi 24 Jan; total menjadi 14 hari.\nDua uraian terakhir ditempatkan pada shift sore sesuai urutan sumber; pembagian per shift perlu dikonfirmasi.",
+      "details": "Fokus pada sumber: Persiapan Penutupan dan Kepulangan.\nCatatan timeline: Acara formal & perpisahan pindah ke Hari 15, Senin 25 Jan 2027. Hari ini tidak dikurangi karena persiapan penutupan.",
       "pj": "",
       "proker": null
+    },
+    {
+      "name": "Penutupan formal & perpisahan KKN",
+      "day": "2027-01-25",
+      "start": 780,
+      "end": 960,
+      "shift": "Sore",
+      "place": "",
+      "details": "Fokus pada sumber: Penutupan, Perpisahan & Malam Keakraban.\nCatatan timeline: Total disesuaikan pas 90 jam: yang dihitung jam KKN hanya acara formal siang (3 jam); malam keakraban di luar hitungan. Jam masih kasaran untuk rapat antar anak acara; tempat belum ditentukan. Rundown kasaran di sheet RundDown bagian 4.\nRundown sementara. Tempat menunggu konfirmasi. Jeda 16.00–19.00 untuk istirahat dan persiapan acara malam.",
+      "pj": "",
+      "proker": null,
+      "slots": [
+        {
+          "name": "Registrasi & pembukaan",
+          "start": 780,
+          "end": 795,
+          "objective": "",
+          "steps": "Peserta datang, MC membuka acara dan memimpin doa.",
+          "supplies": "",
+          "pj": "",
+          "backup": ""
+        },
+        {
+          "name": "Sambutan ketua kelompok / perwakilan mahasiswa",
+          "start": 795,
+          "end": 810,
+          "objective": "",
+          "steps": "Ucapan terima kasih dan gambaran singkat kegiatan KKN.",
+          "supplies": "",
+          "pj": "",
+          "backup": ""
+        },
+        {
+          "name": "Sambutan Kepala Desa / perangkat desa & tokoh masyarakat",
+          "start": 810,
+          "end": 825,
+          "objective": "",
+          "steps": "Sambutan dari pihak desa.",
+          "supplies": "",
+          "pj": "",
+          "backup": ""
+        },
+        {
+          "name": "Sambutan DPL & penarikan resmi mahasiswa",
+          "start": 825,
+          "end": 840,
+          "objective": "",
+          "steps": "Menyesuaikan kehadiran DPL dan kesepakatan antar kelompok.",
+          "supplies": "",
+          "pj": "",
+          "backup": ""
+        },
+        {
+          "name": "Pemaparan hasil proker & video recap",
+          "start": 840,
+          "end": 870,
+          "objective": "",
+          "steps": "Ringkasan hasil program kerja tiap kelompok (slot waktu dibagi antar kelompok).",
+          "supplies": "",
+          "pj": "",
+          "backup": ""
+        },
+        {
+          "name": "Penyerahan plakat / kenang-kenangan",
+          "start": 870,
+          "end": 885,
+          "objective": "",
+          "steps": "Penyerahan simbolis ke desa dan pihak terkait.",
+          "supplies": "",
+          "pj": "",
+          "backup": ""
+        },
+        {
+          "name": "Kesan & pesan",
+          "start": 885,
+          "end": 900,
+          "objective": "",
+          "steps": "Perwakilan warga dan mahasiswa menyampaikan kesan-pesan.",
+          "supplies": "",
+          "pj": "",
+          "backup": ""
+        },
+        {
+          "name": "Penutupan formal & doa",
+          "start": 900,
+          "end": 915,
+          "objective": "",
+          "steps": "MC menutup acara formal.",
+          "supplies": "",
+          "pj": "",
+          "backup": ""
+        },
+        {
+          "name": "Foto bersama",
+          "start": 915,
+          "end": 930,
+          "objective": "",
+          "steps": "Foto seluruh peserta, perangkat desa, dan mahasiswa.",
+          "supplies": "",
+          "pj": "",
+          "backup": ""
+        },
+        {
+          "name": "Ramah tamah & konsumsi",
+          "start": 930,
+          "end": 960,
+          "objective": "",
+          "steps": "Santai, sekaligus buffer kalau acara molor.",
+          "supplies": "",
+          "pj": "",
+          "backup": ""
+        }
+      ]
+    },
+    {
+      "name": "Malam keakraban bersama warga & kelompok KKN lain",
+      "day": "2027-01-25",
+      "start": 1140,
+      "end": 1290,
+      "shift": "Sore",
+      "place": "",
+      "details": "Fokus pada sumber: Penutupan, Perpisahan & Malam Keakraban.\nCatatan timeline: Total disesuaikan pas 90 jam: yang dihitung jam KKN hanya acara formal siang (3 jam); malam keakraban di luar hitungan. Jam masih kasaran untuk rapat antar anak acara; tempat belum ditentukan. Rundown kasaran di sheet RundDown bagian 4.\nRundown sementara. Tempat menunggu konfirmasi. Kegiatan ini di luar hitungan 90 jam KKN.",
+      "pj": "",
+      "proker": null,
+      "slots": [
+        {
+          "name": "Pembukaan malam keakraban",
+          "start": 1140,
+          "end": 1155,
+          "objective": "",
+          "steps": "MC membuka acara santai, ice breaking ringan.",
+          "supplies": "",
+          "pj": "",
+          "backup": ""
+        },
+        {
+          "name": "Penampilan tiap kelompok",
+          "start": 1155,
+          "end": 1185,
+          "objective": "",
+          "steps": "Pentas / penampilan singkat tiap kelompok KKN (durasi menyesuaikan jumlah kelompok).",
+          "supplies": "",
+          "pj": "",
+          "backup": ""
+        },
+        {
+          "name": "Games seru antar kelompok & warga",
+          "start": 1185,
+          "end": 1215,
+          "objective": "",
+          "steps": "Games ringan yang melibatkan warga dan mahasiswa.",
+          "supplies": "",
+          "pj": "",
+          "backup": ""
+        },
+        {
+          "name": "Award / nominasi seru & doorprize",
+          "start": 1215,
+          "end": 1235,
+          "objective": "",
+          "steps": "Nominasi lucu-lucuan dan pembagian doorprize bila ada.",
+          "supplies": "",
+          "pj": "",
+          "backup": ""
+        },
+        {
+          "name": "Video kenangan & tukar kesan",
+          "start": 1235,
+          "end": 1255,
+          "objective": "",
+          "steps": "Nonton bareng dokumentasi KKN dan kesan singkat.",
+          "supplies": "",
+          "pj": "",
+          "backup": ""
+        },
+        {
+          "name": "Nyanyi / musik bersama",
+          "start": 1255,
+          "end": 1275,
+          "objective": "",
+          "steps": "Akustikan dan nyanyi bareng warga.",
+          "supplies": "",
+          "pj": "",
+          "backup": ""
+        },
+        {
+          "name": "Penutup, foto bersama & bersih-bersih",
+          "start": 1275,
+          "end": 1290,
+          "objective": "",
+          "steps": "Penutup malam keakraban, foto, lalu beres-beres lokasi.",
+          "supplies": "",
+          "pj": "",
+          "backup": ""
+        }
+      ]
     }
   ]
 }
