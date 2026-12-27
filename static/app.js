@@ -1,4 +1,5 @@
 import { icons } from './icons.js';
+import { isInstalled, requestInstall } from './pwa.js';
 
 const app = document.querySelector('#app');
 const dialog = document.querySelector('#editor');
@@ -290,6 +291,11 @@ function navLinks(current, mobile=false) {
 function avatar(user) {
   return `<span class="avatar" aria-hidden="true">${escape(user.name.split(/\s+/).slice(0,2).map(word=>word[0]).join('').toUpperCase())}</span>`;
 }
+function installButton(inToolbar=false) {
+  if(isInstalled()) return '';
+  if(!inToolbar) return button('Pasang aplikasi','install-app','secondary wide','Download');
+  return `<button type="button" class="button secondary install-button" data-action="install-app" aria-label="Pasang aplikasi" title="Pasang aplikasi">${icon('Download',17)} <span>Pasang aplikasi</span></button>`;
+}
 function shell(content, current) {
   const active = ({hari:'timeline', rundown:'proker', 'kelola-akun':'kelola-akun', riwayat:'akun', 'ganti-password':'akun'})[current] || current;
   const phoneActive = active==='kelola-akun' ? 'akun' : active;
@@ -302,7 +308,7 @@ function shell(content, current) {
     </aside>
     <div class="workspace">
       <header class="topbar"><div class="topbar-mobile">${brand()}</div><span class="area-name">${icon('MapPin',17)} Desa Merak Belantung</span>
-      <div class="topbar-actions"><a class="button secondary top-search" href="#cari" aria-label="Cari jadwal">${icon('Search',17)} <span>Cari jadwal</span></a>
+      <div class="topbar-actions">${installButton(true)}<a class="button secondary top-search" href="#cari" aria-label="Cari jadwal">${icon('Search',17)} <span>Cari jadwal</span></a>
       ${state.user?`<a class="button icon-button top-notifications" href="#notifikasi" data-notification-link aria-label="Notifikasi" ${current==='notifikasi'?'aria-current="page"':''}>${icon('Bell',19)}<span class="notification-badge" hidden aria-hidden="true"></span></a>`:''}</div></header>
       <main id="main" class="main" tabindex="-1">${backLink(current)}${content}</main>
     </div>
@@ -325,7 +331,7 @@ function authentication() {
           ${field('username','Username','','text',{required:true,autocomplete:'username'})}
           ${field('password','Password','','password',{required:true,autocomplete:'current-password'})}
           <div class="form-error" role="alert"></div><button class="button primary wide" type="submit">Masuk ${icon('ArrowUpRight',18)}</button>
-       </form><div class="auth-guest">${link('dashboard','Lihat Jadwal','secondary wide','CalendarDays')}</div>`}`}
+       </form><div class="auth-guest">${link('dashboard','Lihat Jadwal','secondary wide','CalendarDays')}${installButton()}</div>`}`}
     </div></section></main>`;
 }
 function eventCard(event, simple=false) {
@@ -921,6 +927,16 @@ async function save(form) {
 }
 async function handleAction(control) {
   const {action,event}=control.dataset;
+  if(action==='install-app') {
+    if(await requestInstall()) return;
+    const appleMobile=/iP(ad|hone|od)/.test(navigator.userAgent)
+      || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
+    const instructions=appleMobile
+      ? '<p>Di Safari, ketuk <strong>Bagikan → Tambahkan ke Layar Utama</strong>. Aktifkan <strong>Buka sebagai App Web</strong> jika tersedia, lalu ketuk <strong>Tambah</strong>.</p>'
+      : '<p>Buka AcaraKu di Chrome atau Edge. Pilih ikon <strong>Pasang</strong> di bilah alamat atau buka menu browser dan pilih <strong>Pasang aplikasi</strong> atau <strong>Tambahkan ke layar utama</strong>.</p>';
+    panel('Pasang AcaraKu KKN',instructions);
+    return;
+  }
   if(action==='pick-option') pickOption(control);
   if(action==='choose-option') chooseOption(Number(control.dataset.index));
   if(action==='close-options') optionPicker.close();
