@@ -29,12 +29,14 @@ def login(page, url, username, secret, replacement):
 
 
 def choose_mobile_option(page, label, choice):
-    page.get_by_role("button", name=label, exact=True).click()
+    editor = page.locator("#editor[open]")
+    trigger = (editor if editor.count() else page).get_by_role("button", name=label, exact=True)
+    trigger.click()
     picker = page.get_by_role("dialog", name=label, exact=True)
     expect(picker).to_have_css("background-color", "rgb(20, 40, 34)")
     picker.get_by_role("button", name=choice, exact=True).click()
     expect(picker).to_have_count(0)
-    expect(page.get_by_role("button", name=label, exact=True)).to_have_text(choice)
+    expect(trigger).to_have_text(choice)
 
 
 def browser_test(url, credentials):
