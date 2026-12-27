@@ -15,7 +15,8 @@ const routeLabels = {
   rundown:'Rundown Detail', checklist:'Checklist', akun:'Akun', 'kelola-akun':'Kelola Akun',
   riwayat:'Riwayat Perubahan', cari:'Cari Jadwal', notifikasi:'Notifikasi', 'ganti-password':'Ganti Password', login:'Login',
 };
-const dates = Array.from({length:14}, (_,i) => `2027-01-${11+i}`);
+const dates = Array.from({length:15}, (_,i) => `2027-01-${11+i}`);
+const periodLabel = '11–25 Januari 2027';
 const state = {user:null, data:null, accounts:null, history:null, notifications:null, seenNotifications:new Set(), filters:{week:'', proker:''}, query:'', error:'', pending:false};
 let noticeTimeout;
 let notificationRequest;
@@ -79,6 +80,7 @@ function duration(start, end) {
   const hour = Math.floor(minutes/60);
   return [hour ? `${hour} jam` : '', minutes%60 ? `${minutes%60} menit` : ''].filter(Boolean).join(' ');
 }
+function eventShift(event) { return event.start>=18*60 ? 'Malam' : event.shift; }
 function localDay() { return new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Jakarta'}).format(new Date()); }
 function formatDay(day, opts={weekday:'long', day:'numeric',month:'long'}) {
   return new Intl.DateTimeFormat('id-ID',{...opts,timeZone:'UTC'}).format(new Date(day+'T00:00:00Z'));
@@ -292,7 +294,7 @@ function shell(content, current) {
   return `<div class="layout">
     <aside class="sidebar">${brand()}<div class="sidebar-rule"></div>
       <nav aria-label="Navigasi utama">${navLinks(active)}</nav>
-      <div class="sidebar-bottom"><div class="period">${icon('CalendarRange',18)}<div><b>Periode KKN</b><br>11–24 Januari 2027</div></div>
+      <div class="sidebar-bottom"><div class="period">${icon('CalendarRange',18)}<div><b>Periode KKN</b><br>${periodLabel}</div></div>
       ${state.user ? `<a class="side-user" href="#akun">${avatar(state.user)}<span><strong>${escape(state.user.name)}</strong><small>${roles[state.user.role]}</small></span>${icon('ChevronRight',15)}</a>` :
         `<a class="guest-login" href="#login">${icon('UserRound',18)} Masuk</a>`}</div>
     </aside>
@@ -310,7 +312,7 @@ function authentication() {
   return `<main id="main" class="auth" tabindex="-1">
     <div class="auth-board">${brand()}
       <div class="auth-board-media"><img src="/static/foto-kelompok.jpg" width="1280" height="854" alt="Foto bersama kelompok KKN Merak Belantung"></div>
-      <div class="auth-intro"><p class="auth-date">${icon('CalendarDays',16)} 11–24 Januari 2027</p><p class="auth-place">Merak Belantung</p></div>
+      <div class="auth-intro"><p class="auth-date">${icon('CalendarDays',16)} ${periodLabel}</p><p class="auth-place">Merak Belantung</p></div>
     </div>
     <section class="auth-panel"><div class="auth-inner">
        ${state.pending ? placeholder('Memuat AcaraKu KKN','Sedang memeriksa sesi login.', '', 'Clock3') : `
@@ -330,7 +332,7 @@ function eventCard(event, simple=false) {
   const readyRundown=slots(event.id).length;
   return `<article class="event-line ${colorClass(proker)}"><div class="event-time"><b>${clock(event.start)}</b><small>${clock(event.end)}</small></div>
     <div class="event-content">${prokerChip(event)}<h3><a href="#rundown/${event.id}">${escape(event.name)}</a></h3>
-    <div class="meta">${simple ? '' : `<span class="shift-label">${escape(event.shift)}</span><span aria-hidden="true">·</span>`}${icon('MapPin',15)}${escape(place(event)||'Tempat belum diisi')}${person ? `<span>· PJ ${escape(person)}</span>` : ''}${simple ? '' : `<span>· ${duration(event.start,event.end)}</span>`}</div>${!simple && !readyRundown ? chip('Rundown belum dibuat','warning') : ''}</div>
+    <div class="meta">${simple ? '' : `<span class="shift-label">${escape(eventShift(event))}</span><span aria-hidden="true">·</span>`}${icon('MapPin',15)}${escape(place(event)||'Tempat belum diisi')}${person ? `<span>· PJ ${escape(person)}</span>` : ''}${simple ? '' : `<span>· ${duration(event.start,event.end)}</span>`}</div>${!simple && !readyRundown ? chip('Rundown belum dibuat','warning') : ''}</div>
     <a aria-label="Buka ${escape(event.name)}" href="#rundown/${event.id}" class="icon-button">${icon('ChevronRight',20)}</a></article>`;
 }
 function dashboard() {
@@ -340,7 +342,7 @@ function dashboard() {
   const upcoming=schedule.find(event=>secondsUntil(event.day,event.start)>Date.now()/1000);
   const open=state.data.prokers.filter(proker=>!schedule.some(event=>event.proker_id===proker.id&&slots(event.id).length));
   const ready=state.data.items.filter(item=>item.ready).length;
-  const dateLabel=dates.includes(today) ? formatDay(today) : '11–24 Januari 2027';
+  const dateLabel=dates.includes(today) ? formatDay(today) : periodLabel;
   return `<section class="dashboard-hero" aria-labelledby="dashboard-title">
     <div class="dashboard-hero-content"><p class="hero-date">${icon('CalendarDays',17)} ${escape(dateLabel)}</p>
     <h1 id="dashboard-title">Papan Rundown Posko</h1>
@@ -349,7 +351,7 @@ function dashboard() {
   </section>
   <div class="dashboard-grid">
     <section class="panel today-panel"><div class="section-head"><h2>Kegiatan hari ini</h2>${icon('CalendarCheck',25)}</div>
-    ${htmlList(current,event=>eventCard(event,true),placeholder('Tidak ada kegiatan hari ini',dates.includes(today)?'Buka Timeline Besar untuk melihat agenda hari lain.':'Periode KKN berlangsung 11–24 Januari 2027.',link('timeline','Lihat jadwal'))) }</section>
+    ${htmlList(current,event=>eventCard(event,true),placeholder('Tidak ada kegiatan hari ini',dates.includes(today)?'Buka Timeline Besar untuk melihat agenda hari lain.':`Periode KKN berlangsung ${periodLabel}.`,link('timeline','Lihat jadwal'))) }</section>
     <section class="panel next-panel"><div class="section-head"><h2>Kegiatan berikutnya</h2>${icon('Timer',25)}</div>
     ${upcoming ? `<div class="countdown"><span data-count="${secondsUntil(upcoming.day,upcoming.start)}">—</span><small>menuju kegiatan berikutnya</small></div>
       <p class="upcoming-day">${escape(formatDay(upcoming.day))}</p>${eventCard(upcoming,true)}` :
@@ -369,11 +371,11 @@ function progress(value,total) {
 }
 function timeline() {
   const list=events(), today=localDay();
-  const dayList=dates.filter((day,i)=>(!state.filters.week || (i<7 ? '1':'2')===state.filters.week)
+  const dayList=dates.filter((day,i)=>(!state.filters.week || String(Math.floor(i/7)+1)===state.filters.week)
     && (!state.filters.proker || list.some(event=>event.day===day && String(event.proker_id)===state.filters.proker)));
-  return `${touchTitle('Timeline Besar','11–24 Januari 2027 · jadwal pagi dan sore',
+  return `${touchTitle('Timeline Besar',periodLabel,
     button('Unduh Timeline','download-schedule','secondary','Download')+(canEdit()?button('Tambah Kegiatan','form','primary','Plus','data-table="events"'):''))}
-  <div class="filters panel"><div class="filters-group">${field('week','Minggu',state.filters.week,'select',{options:[['','Semua minggu'],['1','Minggu 1 · 11–17 Jan'],['2','Minggu 2 · 18–24 Jan']],filter:true})}
+  <div class="filters panel"><div class="filters-group">${field('week','Minggu',state.filters.week,'select',{options:[['','Semua minggu'],['1','Minggu 1 · 11–17 Jan'],['2','Minggu 2 · 18–24 Jan'],['3','Minggu 3 · 25 Jan']],filter:true})}
   ${field('proker','Fokus proker',state.filters.proker,'select',{options:[['','Semua proker'],...state.data.prokers.map(p=>[p.id,p.name])],filter:true})}</div>
   ${dates.includes(today)?link('hari/'+today,'Hari ini','secondary','CalendarCheck'):''}</div>
   <div class="timeline">
@@ -390,10 +392,12 @@ function timeline() {
 function dayView(day) {
   if(!dates.includes(day)) return missing('Hari tidak ditemukan','timeline');
   const list=events().filter(event=>event.day===day);
+  const shifts=['Pagi','Sore'];
+  if(list.some(event=>eventShift(event)==='Malam')) shifts.push('Malam');
   return `${touchTitle(formatDay(day),'Hari '+(dates.indexOf(day)+1)+' · KKN Desa Merak Belantung',
     canEdit()?button('Tambah Kegiatan','form','primary','Plus',`data-table="events" data-day="${day}"`):'')}
-    <div class="stack">${['Pagi','Sore'].map(shift=>`<section class="panel"><div class="section-head"><div><div class="eyebrow">Shift</div><h2>${shift}</h2></div>${icon('Clock3',23)}</div>
-      ${htmlList(list.filter(event=>event.shift===shift),event=>`<div>${eventCard(event)}
+    <div class="stack">${shifts.map(shift=>`<section class="panel"><div class="section-head"><div><div class="eyebrow">Shift</div><h2>${shift}</h2></div>${icon('Clock3',23)}</div>
+      ${htmlList(list.filter(event=>eventShift(event)===shift),event=>`<div>${eventCard(event)}
         ${event.details ? `<p class="detail-copy">${escape(event.details)}</p>` : ''}
         <div class="row-actions">${link('rundown/'+event.id,'Rundown Detail','secondary','List')}
         ${canEdit()?editButton('Edit kegiatan','events',event.id):''}</div>${auditInfo(event)}</div>`,
