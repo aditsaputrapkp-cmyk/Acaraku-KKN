@@ -9,7 +9,7 @@ let wind;
 let width = 0;
 let height = 0;
 let birdScale = 1;
-let login = false;
+let login = Boolean(appRoot.querySelector('.auth'));
 let request = 0;
 let time = 0;
 let lastFrame;
