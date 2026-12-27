@@ -538,6 +538,10 @@ def create_app(config=None, *, database_connector=None):
     def index():
         return send_from_directory(app.static_folder, "index.html")
 
+    @app.get("/sw.js")
+    def service_worker():
+        return send_from_directory(app.static_folder, "sw.js", mimetype="text/javascript", max_age=0)
+
     @app.get("/healthz")
     def health():
         with closing(database_connector()) as db:
