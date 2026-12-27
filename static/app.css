@@ -110,6 +110,9 @@ small { font-size: 12px; }
 .topbar .top-search.button { color:var(--daun-tua); background:transparent; border-color:var(--garis); min-width:44px; padding:0 10px; }
 .topbar .top-search:hover { background:var(--sukses-latar); }
 .topbar-actions { display:flex; gap:8px; align-items:center; }
+.install-button { min-width:44px; padding-inline:10px; }
+.install-button span { display:none; }
+[data-action="install-app"][hidden] { display:none; }
 .top-notifications { position:relative; border-color:var(--garis); }
 .top-notifications[aria-current="page"] { background:var(--sukses-latar); }
 .notification-badge { position:absolute; top:2px; right:2px; min-width:16px; padding:1px 3px; border-radius:20px; background:var(--daun); color:var(--on-accent); font-size:10px; text-align:center; }
@@ -416,7 +419,7 @@ dialog::backdrop { background:#030B08A3; }
 .auth .field input,.auth .button.wide { min-height:50px; }
 .auth .field input { padding-inline:13px; }
 .auth .button.wide { padding-inline:15px; }
-.auth-guest { border-top:1px solid var(--garis-bagian); margin-top:18px; padding-top:16px; }
+.auth-guest { display:grid; gap:8px; border-top:1px solid var(--garis-bagian); margin-top:18px; padding-top:16px; }
 .auth-guest .button { justify-content:center; }
 @media(min-width:550px) {
   .main { padding-right:24px; padding-left:24px; }
@@ -457,6 +460,7 @@ dialog::backdrop { background:#030B08A3; }
   .area-name { display:inline-flex; align-items:center; gap:7px; font-size:12px; font-weight:750; }
   .topbar .top-search.button { color:var(--daun-tua); border-color:var(--garis); }
   .topbar .top-search:hover { background:var(--sukses-latar); }
+  .install-button span { display:inline; }
   .top-search span { display:inline; }
   .main { padding:34px 30px 40px; }
   .page-head { margin-bottom:26px; }
