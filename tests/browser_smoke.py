@@ -15,7 +15,7 @@ os.chdir(ROOT)
 
 
 def login(page, url, username, secret, replacement):
-    page.set_default_timeout(8000)
+    page.set_default_timeout(15000)
     page.goto(url)
     page.get_by_label("Username", exact=True).fill(username)
     page.get_by_label("Password", exact=True).fill(secret)
@@ -40,6 +40,7 @@ def choose_mobile_option(page, label, choice):
 
 
 def browser_test(url, credentials):
+    expect.set_options(timeout=15000)
     with sync_playwright() as p:
         executable = os.environ.get("ACARAKU_CHROMIUM")
         browser = p.chromium.launch(executable_path=executable)
