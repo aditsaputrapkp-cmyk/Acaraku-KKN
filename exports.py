@@ -93,7 +93,7 @@ def timeline_document(file_format, events, prokers):
         proker = prokers.get(event["proker_id"], {})
         meta = " | ".join(filter(None, (event_shift(event), proker.get("name"), event_place(event, prokers), event_pj(event, prokers))))
         sections.append((f"{calendar_day(event['day'])} | {time_range(event)}", (event["name"], meta, event["details"])))
-    return pdf_document("Timeline Besar KKN", "Desa Merak Belantung | 11-25 Januari 2027",
+    return pdf_document("Timeline Besar KKN", "Desa Merak Belantung | 10-25 Januari 2027",
                         sections or [("Jadwal kosong", ("Tidak ada kegiatan untuk filter ini.",))])
 
 
