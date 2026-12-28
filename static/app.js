@@ -17,8 +17,8 @@ const routeLabels = {
   rundown:'Rundown Detail', checklist:'Checklist', akun:'Akun', 'kelola-akun':'Kelola Akun',
   riwayat:'Riwayat Perubahan', cari:'Cari Jadwal', notifikasi:'Notifikasi', 'ganti-password':'Ganti Password', login:'Login',
 };
-const dates = Array.from({length:15}, (_,i) => `2027-01-${11+i}`);
-const periodLabel = '11–25 Januari 2027';
+const dates = Array.from({length:16}, (_,i) => `2027-01-${10+i}`);
+const periodLabel = '10–25 Januari 2027';
 const state = {user:null, data:null, accounts:null, history:null, notifications:null, seenNotifications:new Set(), filters:{week:'', proker:''}, query:'', error:'', pending:false};
 let noticeTimeout;
 let notificationRequest;
@@ -379,11 +379,11 @@ function progress(value,total) {
 }
 function timeline() {
   const list=events(), today=localDay();
-  const dayList=dates.filter((day,i)=>(!state.filters.week || String(Math.floor(i/7)+1)===state.filters.week)
+  const dayList=dates.filter((day,i)=>(!state.filters.week || String(Math.ceil(i/7))===state.filters.week)
     && (!state.filters.proker || list.some(event=>event.day===day && String(event.proker_id)===state.filters.proker)));
   return `${touchTitle('Timeline Besar',periodLabel,
     button('Unduh Timeline','download-schedule','secondary','Download')+(canEdit()?button('Tambah Kegiatan','form','primary','Plus','data-table="events"'):''))}
-  <div class="filters panel"><div class="filters-group">${field('week','Minggu',state.filters.week,'select',{options:[['','Semua minggu'],['1','Minggu 1 · 11–17 Jan'],['2','Minggu 2 · 18–24 Jan'],['3','Minggu 3 · 25 Jan']],filter:true})}
+  <div class="filters panel"><div class="filters-group">${field('week','Minggu',state.filters.week,'select',{options:[['','Semua minggu'],['0','Hari 0 · 10 Jan'],['1','Minggu 1 · 11–17 Jan'],['2','Minggu 2 · 18–24 Jan'],['3','Minggu 3 · 25 Jan']],filter:true})}
   ${field('proker','Fokus proker',state.filters.proker,'select',{options:[['','Semua proker'],...state.data.prokers.map(p=>[p.id,p.name])],filter:true})}</div>
   ${dates.includes(today)?link('hari/'+today,'Hari ini','secondary','CalendarCheck'):''}</div>
   <div class="timeline">
@@ -391,7 +391,7 @@ function timeline() {
     const listOfDay=list.filter(event=>event.day===day && (!state.filters.proker || String(event.proker_id)===state.filters.proker));
     return `<section class="timeline-day ${day===today?'today':''}"><div class="date-chip"><b>${Number(day.slice(-2))}</b><small>JAN</small></div>
       <div class="day-panel panel"><div class="day-head"><div><h2><a href="#hari/${day}">${escape(formatDay(day))}</a></h2>
-       <span>Hari ${dates.indexOf(day)+1} · ${listOfDay.length} kegiatan</span></div>${day===today?chip('Hari ini','success'):''}
+       <span>Hari ${dates.indexOf(day)} · ${listOfDay.length} kegiatan</span></div>${day===today?chip('Hari ini','success'):''}
        <a class="icon-button" href="#hari/${day}" aria-label="Detail ${escape(formatDay(day))}">${icon('ChevronRight')}</a></div>
        ${htmlList(listOfDay,event=>eventCard(event),'<p class="muted">Belum ada kegiatan pada hari ini.</p>')}</div></section>`;
   },placeholder('Tidak ada kegiatan untuk filter ini','Pilih minggu atau proker lain.',button('Bersihkan filter','clear-filters'))) }
@@ -402,7 +402,7 @@ function dayView(day) {
   const list=events().filter(event=>event.day===day);
   const shifts=['Pagi','Sore'];
   if(list.some(event=>eventShift(event)==='Malam')) shifts.push('Malam');
-  return `${touchTitle(formatDay(day),'Hari '+(dates.indexOf(day)+1)+' · KKN Desa Merak Belantung',
+  return `${touchTitle(formatDay(day),'Hari '+dates.indexOf(day)+' · KKN Desa Merak Belantung',
     canEdit()?button('Tambah Kegiatan','form','primary','Plus',`data-table="events" data-day="${day}"`):'')}
     <div class="stack">${shifts.map(shift=>`<section class="panel"><div class="section-head"><div><div class="eyebrow">Shift</div><h2>${shift}</h2></div>${icon('Clock3',23)}</div>
       ${htmlList(list.filter(event=>eventShift(event)===shift),event=>`<div>${eventCard(event)}
