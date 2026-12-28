@@ -1,0 +1,56 @@
+{
+  "events": [
+    {
+      "match": [
+        "2027-01-13",
+        "Sosialisasi Hair Oil / VCO"
+      ],
+      "target": [
+        "2027-01-13",
+        "Sosialisasi Hair Oil / VCO"
+      ],
+      "before": {
+        "details": "Fokus pada sumber: Proker Pokok 2 & Proker Tambahan 2.\nRundown Hair Oil mengikuti 13 Januari. Jeda 15 menit sebelum sosialisasi DAGUSIBU.\nCadangan sesi Hair Oil menunggu konfirmasi karena teks pada sumber masih merujuk acara Anti-Bullying."
+      }
+    },
+    {
+      "match": [
+        "2027-01-13",
+        "Sosialisasi DAGUSIBU"
+      ],
+      "target": [
+        "2027-01-13",
+        "Sosialisasi DAGUSIBU"
+      ],
+      "before": {
+        "details": "Fokus pada sumber: Proker Pokok 2 & Proker Tambahan 2.\nTanggal dan jam mengikuti Timeline Baru (Rapi) dan RundDown terbaru."
+      }
+    },
+    {
+      "match": [
+        "2027-01-14",
+        "Belanja material fisik Rocket Stove (bata merah, semen, pasir, wiremesh) dan pembersihan lahan fasum"
+      ],
+      "target": [
+        "2027-01-14",
+        "Belanja material fisik Rocket Stove (bata merah, semen, pasir, wiremesh)"
+      ],
+      "before": {
+        "name": "Belanja material fisik Rocket Stove (bata merah, semen, pasir, wiremesh) dan pembersihan lahan fasum"
+      }
+    },
+    {
+      "match": [
+        "2027-01-20",
+        "Manajemen arsip dokumentasi & editing video output KKN"
+      ],
+      "target": [
+        "2027-01-20",
+        "Manajemen arsip dokumentasi & editing video output KKN"
+      ],
+      "before": {
+        "end": 945
+      }
+    }
+  ]
+}
