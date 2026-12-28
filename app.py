@@ -17,8 +17,8 @@ from exports import rundown_document, timeline_document
 
 ROOT = Path(__file__).resolve().parent
 DEFAULT_DB = ROOT / "instance" / "acarakukkn.sqlite3"
-DAYS = ("2027-01-11", "2027-01-25")
-SCHEDULE_VERSION = "2"
+DAYS = ("2027-01-10", "2027-01-25")
+SCHEDULE_VERSION = "3"
 ROLES = {"admin", "acara", "pj"}
 COLORS = {"tanah", "rambut", "bahaya", "info", "emas", "daun"}
 COOKIE = "acarakku_session"
@@ -183,7 +183,7 @@ def add_schedule_slots(db, event_id, slots):
 def revise_schedule(db, seed):
     revision = schedule_data("revisi-jadwal-2027-01.json")
     events = {(row["day"], row["name"]): row for row in db.execute("SELECT * FROM events")}
-    targets = {(row["day"], row["name"]): row for row in seed["events"]}
+    targets = {(row["day"], row["name"]): row for row in revision["targets"]}
     proker_ids = {row["name"]: row["id"] for row in db.execute("SELECT id,name FROM prokers")}
     prokers = {row["key"]: proker_ids.get(row["name"]) for row in seed["prokers"]}
     for change in revision["events"]:
@@ -230,6 +230,73 @@ def revise_schedule(db, seed):
         identifier = insert(db, "events", event_values(target, prokers))
         add_schedule_slots(db, identifier, target.get("slots", []))
         audit(db, "events", identifier, "Pembaruan jadwal", target["name"])
+    db.execute("UPDATE metadata SET value='2' WHERE key='schedule'")
+
+
+def revise_timeline(db, seed):
+    revision = schedule_data("revisi-jadwal-2027-01-v3.json")
+    events = {(row["day"], row["name"]): row for row in db.execute("SELECT * FROM events")}
+    targets = {(row["day"], row["name"]): row for row in seed["events"]}
+    program_ids = {row["name"]: row["id"] for row in db.execute("SELECT id,name FROM prokers")}
+    programs = {row["key"]: program_ids.get(row["name"]) for row in seed["prokers"]}
+    slots = {}
+    for slot in db.execute("SELECT id,event_id,name,start,end FROM slots"):
+        slots.setdefault(slot["event_id"], []).append(slot)
+    audit_rows = []
+
+    for change in revision["events"]:
+        source_key, target_key = tuple(change["match"]), tuple(change["target"])
+        event = events.get(source_key)
+        if event is None or (target_key in events and source_key != target_key):
+            continue
+        target = event_values(targets[target_key], programs)
+        previous = dict(change["before"])
+        if "proker" in previous:
+            previous["proker_id"] = programs.get(previous.pop("proker"))
+        fields = {key: target[key] for key, old in previous.items() if event[key] == old}
+        schedule_fields = {"day", "start", "end", "shift"} & previous.keys()
+        start, end = fields.get("start", event["start"]), fields.get("end", event["end"])
+        if (not schedule_fields <= fields.keys() or end <= start or any(
+                slot["start"] < start or slot["end"] > end for slot in slots.get(event["id"], []))):
+            continue
+        if fields:
+            update(db, "events", event["id"], fields)
+            audit_rows.append((event["id"], fields.get("name", event["name"]), "Pembaruan jadwal"))
+
+    transfers = {tuple(item["target"]): tuple(item["source"]) for item in revision["transfer"]}
+    for key in map(tuple, revision["added"]):
+        if key in events:
+            continue
+        target = targets[key]
+        identifier = insert(db, "events", event_values(target, programs))
+        original = events.get(transfers.get(key))
+        target_slots = target.get("slots", [])
+        if original:
+            names = {slot["name"] for slot in target_slots}
+            for slot in slots.get(original["id"], []):
+                if slot["name"] in names and target["start"] <= slot["start"] < slot["end"] <= target["end"]:
+                    update(db, "slots", slot["id"], {"event_id": identifier})
+        else:
+            add_schedule_slots(db, identifier, target_slots)
+        audit_rows.append((identifier, target["name"], "Pembaruan jadwal"))
+
+    for obsolete in revision["retired"]:
+        event = events.get((obsolete["day"], obsolete["name"]))
+        if (event is None or event["assignee_id"] or event["ready"] or event["running_id"] or event["next_at"]
+                or any(event[key] != value for key, value in event_values(obsolete, programs).items())):
+            continue
+        removed = db.execute("""DELETE FROM events WHERE id=?
+            AND NOT EXISTS (SELECT 1 FROM slots WHERE event_id=events.id)
+            AND NOT EXISTS (SELECT 1 FROM items WHERE event_id=events.id)
+            AND NOT EXISTS (SELECT 1 FROM notes WHERE event_id=events.id) RETURNING id""", (event["id"],)).fetchone()
+        if removed:
+            audit_rows.append((event["id"], event["name"], "Dihapus dari timeline terbaru"))
+
+    if audit_rows:
+        values = ",".join("('events',?,?,?,?)" for _ in audit_rows)
+        timestamp = now()
+        parameters = tuple(value for entry in audit_rows for value in (*entry, timestamp))
+        db.execute(f"INSERT INTO audit (entity,entity_id,label,action,time) VALUES {values}", parameters)
     db.execute("UPDATE metadata SET value=? WHERE key='schedule'", (SCHEDULE_VERSION,))
 
 
@@ -237,8 +304,11 @@ def ensure_schedule(db):
     version = db.execute("SELECT value FROM metadata WHERE key='schedule'").fetchone()
     if version is None:
         import_schedule(db, schedule_data("jadwal.json"))
-    elif version["value"] == "1":
-        revise_schedule(db, schedule_data("jadwal.json"))
+    elif version["value"] in {"1", "2"}:
+        seed = schedule_data("jadwal.json")
+        if version["value"] == "1":
+            revise_schedule(db, seed)
+        revise_timeline(db, seed)
 
 
 def seed_database(path, demo=False, admin_name=None, username=None):
@@ -327,7 +397,7 @@ def validate_day(raw, fields):
             raise ValueError()
         return value
     except (ValueError, TypeError):
-        fields["day"] = "Pilih tanggal antara 11 dan 25 Januari 2027."
+        fields["day"] = "Pilih tanggal antara 10 dan 25 Januari 2027."
         return ""
 
 
@@ -650,10 +720,12 @@ def create_app(config=None, *, database_connector=None):
         events = sorted(schedule["events"], key=lambda event: (event["day"], event["start"], event["id"]))
         if event_id is None:
             week, program = request.args.get("week", ""), request.args.get("proker", "")
-            if week not in {"", "1", "2", "3"} or (program and program not in {str(key) for key in prokers}):
+            if week not in {"", "0", "1", "2", "3"} or (program and program not in {str(key) for key in prokers}):
                 raise Validation("Filter unduhan tidak valid.")
-            if week:
-                start = date.fromisoformat(DAYS[0]) + timedelta(weeks=int(week) - 1)
+            if week == "0":
+                events = [event for event in events if event["day"] == DAYS[0]]
+            elif week:
+                start = date.fromisoformat(DAYS[0]) + timedelta(days=1, weeks=int(week) - 1)
                 lower, upper = start.isoformat(), (start + timedelta(weeks=1)).isoformat()
                 events = [event for event in events if lower <= event["day"] < upper]
             if program:
