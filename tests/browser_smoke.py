@@ -187,6 +187,10 @@ def browser_test(url, credentials):
         choose_mobile_option(viewer, "Minggu", "Minggu 2 · 18–24 Jan")
         expect(viewer.get_by_role("link",name="Roket · uji antarmuka",exact=True)).to_have_count(0)
         choose_mobile_option(viewer, "Minggu", "Minggu 1 · 11–17 Jan")
+        block = viewer.locator(".timeline-block")
+        expect(block.get_by_role("link",name="Sosialisasi Hair Oil / VCO")).to_be_visible()
+        expect(block.get_by_role("link",name="Sosialisasi DAGUSIBU")).to_be_visible()
+        expect(block).not_to_contain_text("16.15")
         expect(viewer.get_by_role("link",name="Roket · uji antarmuka",exact=True)).to_be_visible()
         viewer.get_by_role("button", name="Unduh Timeline", exact=True).click()
         with viewer.expect_download() as timeline_download:
