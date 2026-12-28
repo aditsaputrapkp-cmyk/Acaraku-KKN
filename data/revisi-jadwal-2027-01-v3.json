@@ -1,0 +1,488 @@
+{
+  "events": [
+    {
+      "match": [
+        "2027-01-11",
+        "Sowan ke Kepala Desa & Perangkat Desa Merak Belantung untuk perizinan"
+      ],
+      "target": [
+        "2027-01-10",
+        "Sowan ke Kepala Desa & Perangkat Desa Merak Belantung untuk perizinan"
+      ],
+      "before": {
+        "day": "2027-01-11",
+        "details": "Fokus pada sumber: Koordinasi & Perizinan.\nCatatan timeline: Nama desa berubah dari Sumber Nadi menjadi Merak Belantung."
+      }
+    },
+    {
+      "match": [
+        "2027-01-11",
+        "Briefing internal kelompok & survei target lokasi"
+      ],
+      "target": [
+        "2027-01-10",
+        "Briefing internal kelompok & survei target lokasi"
+      ],
+      "before": {
+        "day": "2027-01-11",
+        "details": "Fokus pada sumber: Koordinasi & Perizinan.\nCatatan timeline: Nama desa berubah dari Sumber Nadi menjadi Merak Belantung."
+      }
+    },
+    {
+      "match": [
+        "2027-01-12",
+        "Belanja bahan VCO (kelapa tua, botol semprot) & cetak pamflet"
+      ],
+      "target": [
+        "2027-01-12",
+        "Belanja bahan VCO (kelapa tua, botol semprot) & cetak pamflet"
+      ],
+      "before": {
+        "start": 840,
+        "end": 1020,
+        "shift": "Sore",
+        "details": "Fokus pada sumber: Mobilisasi Material & Bahan."
+      }
+    },
+    {
+      "match": [
+        "2027-01-13",
+        "Persiapan materi PPT dan kuesioner pre/post-test DAGUSIBU"
+      ],
+      "target": [
+        "2027-01-12",
+        "Pembuatan VCO & persiapan sosialisasi DAGUSIBU"
+      ],
+      "before": {
+        "name": "Persiapan materi PPT dan kuesioner pre/post-test DAGUSIBU",
+        "day": "2027-01-13",
+        "start": 780,
+        "end": 840,
+        "details": "Fokus pada sumber: Proker Pokok 1 (Awal) & Persiapan Proker Tambahan 2.\nCatatan timeline: Persiapan PPT DAGUSIBU dikurangi 3 jam untuk dialihkan ke Hari 5; pengecoran fondasi pagi tetap penuh.",
+        "proker": "dagusibu"
+      }
+    },
+    {
+      "match": [
+        "2027-01-19",
+        "Panen minyak bening VCO, penyaringan, mixing Vit E, & pengemasan"
+      ],
+      "target": [
+        "2027-01-13",
+        "Panen minyak bening VCO, penyaringan, mixing Vit E, & pengemasan"
+      ],
+      "before": {
+        "day": "2027-01-19",
+        "details": "Fokus pada sumber: Proker Pokok 2 & Persiapan Proker Tambahan 3.\nCatatan timeline: Durasi disesuaikan dengan shift 09.00–12.00 + 14.00–17.00 = 6 jam."
+      }
+    },
+    {
+      "match": [
+        "2027-01-14",
+        "Sosialisasi & edukasi DAGUSIBU Obat di balai pertemuan"
+      ],
+      "target": [
+        "2027-01-13",
+        "Sosialisasi DAGUSIBU"
+      ],
+      "before": {
+        "name": "Sosialisasi & edukasi DAGUSIBU Obat di balai pertemuan",
+        "day": "2027-01-14",
+        "start": 780,
+        "details": "Fokus pada sumber: Proker Pokok 1 & Proker Tambahan 2.\nTanggal mengikuti Timeline Baru (Rapi), 14 Januari. Header RundDown mencantumkan 13 Januari; rincian sesi tetap pukul 16.15–17.00."
+      }
+    },
+    {
+      "match": [
+        "2027-01-12",
+        "Belanja material fisik Rocket Stove (bata merah, semen, pasir, wiremesh)"
+      ],
+      "target": [
+        "2027-01-14",
+        "Belanja material fisik Rocket Stove (bata merah, semen, pasir, wiremesh) dan pembersihan lahan fasum"
+      ],
+      "before": {
+        "name": "Belanja material fisik Rocket Stove (bata merah, semen, pasir, wiremesh)",
+        "day": "2027-01-12",
+        "details": "Fokus pada sumber: Mobilisasi Material & Bahan."
+      }
+    },
+    {
+      "match": [
+        "2027-01-13",
+        "Pembersihan lahan fasum & pengecoran fondasi awal kompor"
+      ],
+      "target": [
+        "2027-01-15",
+        "Pengecoran fondasi awal kompor Rocket Stove"
+      ],
+      "before": {
+        "name": "Pembersihan lahan fasum & pengecoran fondasi awal kompor",
+        "day": "2027-01-13",
+        "start": 540,
+        "end": 720,
+        "shift": "Pagi",
+        "details": "Fokus pada sumber: Proker Pokok 1 (Awal) & Persiapan Proker Tambahan 2."
+      }
+    },
+    {
+      "match": [
+        "2027-01-20",
+        "Pelaksanaan edukasi bahaya judi online, narkoba, & miras bagi semua kalangan"
+      ],
+      "target": [
+        "2027-01-16",
+        "Sosialisasi Edukasi bahaya judi online, narkoba, & miras di pondok pesantren"
+      ],
+      "before": {
+        "name": "Pelaksanaan edukasi bahaya judi online, narkoba, & miras bagi semua kalangan",
+        "day": "2027-01-20",
+        "start": 540,
+        "end": 720,
+        "place": "",
+        "details": "Fokus pada sumber: Proker Pokok 2 & Arsip Dokumen.\nCatatan timeline: CEK label fokus: kegiatan pertama adalah edukasi judi online/narkoba/miras, bukan Proker Pokok 2."
+      }
+    },
+    {
+      "match": [
+        "2027-01-14",
+        "Penyusunan bata ruang bakar utama & saluran udara bawah"
+      ],
+      "target": [
+        "2027-01-16",
+        "Penyusunan bata ruang bakar utama & saluran udara bawah"
+      ],
+      "before": {
+        "day": "2027-01-14",
+        "start": 540,
+        "end": 720,
+        "shift": "Pagi",
+        "details": "Fokus pada sumber: Proker Pokok 1 & Proker Tambahan 2."
+      }
+    },
+    {
+      "match": [
+        "2027-01-16",
+        "Fase pengeringan kompor (didiamkan) & penyebaran undangan remaja"
+      ],
+      "target": [
+        "2027-01-17",
+        "Fase pengeringan kompor (didiamkan)"
+      ],
+      "before": {
+        "name": "Fase pengeringan kompor (didiamkan) & penyebaran undangan remaja",
+        "day": "2027-01-16",
+        "details": "Fokus pada sumber: Proker Pokok 1 & Persiapan Proker Tambahan 1.\nCatatan timeline: Dikurangi 1 jam dari sini karena fase pengeringan kompor sifatnya didiamkan/menunggu; penyebaran undangan & persiapan materi tetap jalan. Gotong royong kebersihan fasum (versi lama) tidak ada di versi baru."
+      }
+    },
+    {
+      "match": [
+        "2027-01-15",
+        "Persiapan material cerobong atas (baja ringan/wiremesh) & adukan plester semen"
+      ],
+      "target": [
+        "2027-01-17",
+        "Persiapan material cerobong atas (baja ringan/wiremesh) & adukan plester semen"
+      ],
+      "before": {
+        "day": "2027-01-15",
+        "start": 540,
+        "end": 720,
+        "shift": "Pagi",
+        "details": "Fokus pada sumber: Proker Pokok 1.\nCatatan timeline: Ditambah sesi pagi 09.00–12.00 jadi 7 jam; tambahan 3 jam diambil dari persiapan PPT Hari 3."
+      }
+    },
+    {
+      "match": [
+        "2027-01-15",
+        "Pemasangan cerobong atas (baja ringan/wiremesh) & plester semen"
+      ],
+      "target": [
+        "2027-01-18",
+        "Pemasangan cerobong atas (baja ringan/wiremesh) & plester semen"
+      ],
+      "before": {
+        "day": "2027-01-15",
+        "start": 810,
+        "end": 1050,
+        "shift": "Sore",
+        "details": "Fokus pada sumber: Proker Pokok 1.\nCatatan timeline: Ditambah sesi pagi 09.00–12.00 jadi 7 jam; tambahan 3 jam diambil dari persiapan PPT Hari 3."
+      }
+    },
+    {
+      "match": [
+        "2027-01-19",
+        "Persiapan sosialisasi edukasi Anti-Bullying (perundungan) pada anak sekolah"
+      ],
+      "target": [
+        "2027-01-18",
+        "Persiapan PPT dan Papan Harapan edukasi Anti-Bullying (perundungan) pada anak sekolah"
+      ],
+      "before": {
+        "name": "Persiapan sosialisasi edukasi Anti-Bullying (perundungan) pada anak sekolah",
+        "day": "2027-01-19",
+        "start": 840,
+        "end": 1020,
+        "details": "Fokus pada sumber: Proker Pokok 2 & Persiapan Proker Tambahan 3.\nCatatan timeline: Durasi disesuaikan dengan shift 09.00–12.00 + 14.00–17.00 = 6 jam."
+      }
+    },
+    {
+      "match": [
+        "2027-01-17",
+        "Pengisian logbook mingguan & rekapitulasi data keuangan kelompok"
+      ],
+      "target": [
+        "2027-01-19",
+        "Pengisian logbook mingguan & rekapitulasi data keuangan kelompok"
+      ],
+      "before": {
+        "day": "2027-01-17"
+      }
+    },
+    {
+      "match": [
+        "2027-01-17",
+        "Monitoring & asistensi progres lapangan bersama DPL"
+      ],
+      "target": [
+        "2027-01-19",
+        "Monitoring & asistensi progres lapangan bersama DPL"
+      ],
+      "before": {
+        "day": "2027-01-17"
+      }
+    },
+    {
+      "match": [
+        "2027-01-20",
+        "Manajemen arsip dokumentasi & editing video output KKN"
+      ],
+      "target": [
+        "2027-01-20",
+        "Manajemen arsip dokumentasi & editing video output KKN"
+      ],
+      "before": {
+        "end": 1020,
+        "details": "Fokus pada sumber: Proker Pokok 2 & Arsip Dokumen.\nCatatan timeline: CEK label fokus: kegiatan pertama adalah edukasi judi online/narkoba/miras, bukan Proker Pokok 2."
+      }
+    },
+    {
+      "match": [
+        "2027-01-21",
+        "Sosialisasi edukasi Anti-Bullying (perundungan) pada anak sekolah"
+      ],
+      "target": [
+        "2027-01-21",
+        "Sosialisasi edukasi Anti-Bullying (perundungan) pada anak sekolah"
+      ],
+      "before": {
+        "details": "Fokus pada sumber: Proker Tambahan 3 & Pemaparan Proker."
+      }
+    },
+    {
+      "match": [
+        "2027-01-22",
+        "Uji coba pembakaran sampah perdana suhu tinggi (>600°C) minim asap"
+      ],
+      "target": [
+        "2027-01-21",
+        "Uji coba pembakaran sampah perdana suhu tinggi (>600°C) minim asap"
+      ],
+      "before": {
+        "day": "2027-01-22",
+        "start": 480,
+        "end": 600,
+        "shift": "Pagi",
+        "details": "Fokus pada sumber: Uji Coba Proker Pokok 1.\nCatatan timeline: Senam Sehat Bersama (versi lama) tidak ada di versi baru.\nTimeline mencantumkan dua rentang waktu dengan satu uraian. Uraian uji coba ditampilkan pada shift pagi; pembagian shift perlu dikonfirmasi."
+      }
+    },
+    {
+      "match": [
+        "2027-01-23",
+        "Penyusunan draf Bab Hasil dan Pembahasan Laporan Akhir"
+      ],
+      "target": [
+        "2027-01-22",
+        "Penyusunan draf Bab Hasil dan Pembahasan Laporan Akhir & penyiapan plakat"
+      ],
+      "before": {
+        "name": "Penyusunan draf Bab Hasil dan Pembahasan Laporan Akhir",
+        "day": "2027-01-23",
+        "start": 540,
+        "end": 720,
+        "details": "Fokus pada sumber: Finalisasi Laporan."
+      }
+    },
+    {
+      "match": [
+        "2027-01-23",
+        "Finalisasi cetak berkas laporan KKN & penyiapan plakat"
+      ],
+      "target": [
+        "2027-01-22",
+        "Penyusunan draf laporan akhir & penyiapan plakat (lanjutan)"
+      ],
+      "before": {
+        "name": "Finalisasi cetak berkas laporan KKN & penyiapan plakat",
+        "day": "2027-01-23",
+        "details": "Fokus pada sumber: Finalisasi Laporan."
+      }
+    },
+    {
+      "match": [
+        "2027-01-21",
+        "Pemaparan seluruh program kerja"
+      ],
+      "target": [
+        "2027-01-23",
+        "Pemaparan seluruh program kerja (lanjutan)"
+      ],
+      "before": {
+        "name": "Pemaparan seluruh program kerja",
+        "day": "2027-01-21",
+        "details": "Fokus pada sumber: Proker Tambahan 3 & Pemaparan Proker.\nRundown Hair Oil (VCO) ditautkan ke blok Pemaparan seluruh program kerja. Header RundDown mencantumkan 09.00–12.00, sedangkan baris sesi tercatat 14.00–16.00. Konfirmasi penggabungan dengan tim.\nCadangan sesi Hair Oil menunggu konfirmasi karena teks pada sumber masih merujuk acara Anti-Bullying.",
+        "proker": "hair"
+      }
+    },
+    {
+      "match": [
+        "2027-01-24",
+        "Pembersihan posko KKN & pengepakan barang pribadi mahasiswa"
+      ],
+      "target": [
+        "2027-01-24",
+        "Pembersihan posko KKN & pengepakan barang pribadi mahasiswa"
+      ],
+      "before": {
+        "details": "Fokus pada sumber: Persiapan Penutupan dan Kepulangan.\nCatatan timeline: Acara formal & perpisahan pindah ke Hari 15, Senin 25 Jan 2027. Hari ini tidak dikurangi karena persiapan penutupan."
+      }
+    },
+    {
+      "match": [
+        "2027-01-24",
+        "Persiapan logistik dan koordinasi akhir acara perpisahan desa"
+      ],
+      "target": [
+        "2027-01-24",
+        "Persiapan logistik dan koordinasi akhir acara perpisahan desa"
+      ],
+      "before": {
+        "details": "Fokus pada sumber: Persiapan Penutupan dan Kepulangan.\nCatatan timeline: Acara formal & perpisahan pindah ke Hari 15, Senin 25 Jan 2027. Hari ini tidak dikurangi karena persiapan penutupan."
+      }
+    },
+    {
+      "match": [
+        "2027-01-25",
+        "Penutupan formal & perpisahan KKN"
+      ],
+      "target": [
+        "2027-01-25",
+        "Penutupan formal & perpisahan KKN"
+      ],
+      "before": {
+        "details": "Fokus pada sumber: Penutupan, Perpisahan & Malam Keakraban.\nCatatan timeline: Total disesuaikan pas 90 jam: yang dihitung jam KKN hanya acara formal siang (3 jam); malam keakraban di luar hitungan. Jam masih kasaran untuk rapat antar anak acara; tempat belum ditentukan. Rundown kasaran di sheet RundDown bagian 4.\nRundown sementara. Tempat menunggu konfirmasi. Jeda 16.00–19.00 untuk istirahat dan persiapan acara malam."
+      }
+    },
+    {
+      "match": [
+        "2027-01-25",
+        "Malam keakraban bersama warga & kelompok KKN lain"
+      ],
+      "target": [
+        "2027-01-25",
+        "Malam keakraban bersama warga & kelompok KKN lain"
+      ],
+      "before": {
+        "details": "Fokus pada sumber: Penutupan, Perpisahan & Malam Keakraban.\nCatatan timeline: Total disesuaikan pas 90 jam: yang dihitung jam KKN hanya acara formal siang (3 jam); malam keakraban di luar hitungan. Jam masih kasaran untuk rapat antar anak acara; tempat belum ditentukan. Rundown kasaran di sheet RundDown bagian 4.\nRundown sementara. Tempat menunggu konfirmasi. Kegiatan ini di luar hitungan 90 jam KKN."
+      }
+    }
+  ],
+  "added": [
+    [
+      "2027-01-11",
+      "Koordinasi dengan perangkat desa dan kelompok eksternal"
+    ],
+    [
+      "2027-01-11",
+      "Pemaparan bersama dengan kelompok eksternal"
+    ],
+    [
+      "2027-01-13",
+      "Sosialisasi Hair Oil / VCO"
+    ],
+    [
+      "2027-01-14",
+      "Penyusunan dan pengiriman surat permohonan narasumber kepada BNN"
+    ],
+    [
+      "2027-01-15",
+      "Pembersihan lahan fasum"
+    ],
+    [
+      "2027-01-20",
+      "Persiapan uji coba pembakaran Rocket Stove & dokumentasi"
+    ],
+    [
+      "2027-01-23",
+      "Pemaparan seluruh program kerja"
+    ]
+  ],
+  "transfer": [
+    {
+      "source": [
+        "2027-01-21",
+        "Pemaparan seluruh program kerja"
+      ],
+      "target": [
+        "2027-01-13",
+        "Sosialisasi Hair Oil / VCO"
+      ]
+    }
+  ],
+  "retired": [
+    {
+      "name": "Persiapan materi PPT dan kuesioner pre/post-test edukasi bahaya judi online, narkoba, & miras bagi semua kalangan",
+      "day": "2027-01-16",
+      "start": 780,
+      "end": 1020,
+      "shift": "Sore",
+      "place": "",
+      "details": "Fokus pada sumber: Proker Pokok 1 & Persiapan Proker Tambahan 1.\nCatatan timeline: Dikurangi 1 jam dari sini karena fase pengeringan kompor sifatnya didiamkan/menunggu; penyebaran undangan & persiapan materi tetap jalan. Gotong royong kebersihan fasum (versi lama) tidak ada di versi baru.",
+      "pj": "",
+      "proker": "narkoba"
+    },
+    {
+      "name": "Pemarutan 20 kelapa tua & pemerasan santan secara komunal",
+      "day": "2027-01-18",
+      "start": 480,
+      "end": 720,
+      "shift": "Pagi",
+      "place": "",
+      "details": "Fokus pada sumber: Proker Pokok 2.",
+      "pj": "",
+      "proker": "hair"
+    },
+    {
+      "name": "Teknik Hot Extraction Process (sekitar 60–90°C)",
+      "day": "2027-01-18",
+      "start": 780,
+      "end": 1020,
+      "shift": "Sore",
+      "place": "",
+      "details": "Fokus pada sumber: Proker Pokok 2.",
+      "pj": "",
+      "proker": "hair"
+    },
+    {
+      "name": "Shift sore · kegiatan belum dirinci",
+      "day": "2027-01-22",
+      "start": 840,
+      "end": 1020,
+      "shift": "Sore",
+      "place": "",
+      "details": "Fokus pada sumber: Uji Coba Proker Pokok 1.\nCatatan timeline: Senam Sehat Bersama (versi lama) tidak ada di versi baru.\nTimeline mencantumkan pukul 14.00–17.00 tanpa uraian kedua. Pembagian shift perlu dikonfirmasi.",
+      "pj": "",
+      "proker": null
+    }
+  ]
+}
