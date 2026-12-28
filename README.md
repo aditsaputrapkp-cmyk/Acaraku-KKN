@@ -132,9 +132,9 @@ Suara diputar untuk notifikasi jadwal dan rundown baru serta pengingat yang munc
 Timeline Besar memakai sheet **Timeline Baru (Rapi)** dari `Time Line.xlsx`. Rincian sesi memakai sheet **RundDown**. Data awal tersimpan di `data/jadwal.json` dan perubahan lewat aplikasi tersimpan di SQLite.
 
 - **Hari 0, 10 Januari**, berisi sowan dan briefing. Jam mengikuti rentang sementara di sumber dan belum masuk total durasi tercatat.
-- **Hair Oil (VCO)** berlangsung pada **13 Januari 2027, 14.00–16.00**. Setelah jeda 15 menit, **DAGUSIBU** berlangsung **16.15–17.00** pada tanggal yang sama. Rundown masing-masing mengikuti sheet **RundDown**.
+- **13 Januari** menampilkan satu blok **14.00–17.00** untuk Hair Oil dan DAGUSIBU pada Timeline Besar. Jam terperinci tersedia di rundown masing-masing.
 - **22 Januari** memuat dua rentang waktu untuk draf laporan dan penyiapan plakat. **23 Januari** memuat dua rentang untuk pemaparan proker. Pembagian detail tiap shift belum dirinci di sheet.
-- **25 Januari** berisi penutupan formal 13.00–16.00 dan malam keakraban 19.00–21.30. Kolom durasi memasukkan kedua blok ke total 90 jam, sementara uraian menyebut blok malam di luar hitungan. Jika blok malam dikeluarkan, rentang yang tercatat berjumlah 87 jam 30 menit. Jam dan tempat hari terakhir mengikuti hasil koordinasi.
+- **25 Januari** berisi penutupan formal 13.00–16.00 dan malam keakraban 19.00–21.30. Kolom durasi memasukkan kedua blok ke total 90 jam, sementara uraian menyebut blok malam di luar hitungan. Jika blok malam dikeluarkan, total blok di Timeline Besar berjumlah 87 jam 30 menit, termasuk jeda 15 menit di blok 13 Januari. Jam dan tempat hari terakhir mengikuti hasil koordinasi.
 - Revisi jadwal dijalankan satu kali pada database lama. Pembaruan memakai tanggal dan nama kegiatan, mempertahankan identitas kegiatan dan hanya mengganti kolom yang masih sama dengan data awal sebelumnya.
 - **Rocket Stove dan Narkoba** belum mempunyai rundown. PJ, target penyusunan, dan tempat yang belum pasti tetap kosong. Checklist diisi tim per kegiatan sesuai daftar barang yang dikonfirmasi.
 - Label seperti MC atau Pemateri dari workbook dipertahankan sebagai teks PJ. Penugasan akun tim tersimpan di database operasional.
