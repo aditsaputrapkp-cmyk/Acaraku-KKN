@@ -484,5 +484,155 @@
       "pj": "",
       "proker": null
     }
+  ],
+  "previous_targets": [
+    {
+      "name": "Sosialisasi Hair Oil / VCO",
+      "day": "2027-01-13",
+      "start": 840,
+      "end": 960,
+      "shift": "Sore",
+      "place": "",
+      "details": "Fokus pada sumber: Proker Pokok 2 & Proker Tambahan 2.\nRundown Hair Oil mengikuti 13 Januari. Jeda 15 menit sebelum sosialisasi DAGUSIBU.\nCadangan sesi Hair Oil menunggu konfirmasi karena teks pada sumber masih merujuk acara Anti-Bullying.",
+      "pj": "",
+      "proker": "hair",
+      "slots": [
+        {
+          "name": "Pembukaan",
+          "start": 840,
+          "end": 855,
+          "objective": "Membuka sosialisasi dan memperkenalkan VCO Hair Oil ke Ibu Ibu Desa Merak Belantung",
+          "steps": "1. MC memberi salam dan memperkenalkan tim\n2. MC menjelaskan Tentang Hair oil",
+          "supplies": "Mikrofon, speaker, name tag panitia",
+          "pj": "MC",
+          "backup": ""
+        },
+        {
+          "name": "Pemaparan Video",
+          "start": 855,
+          "end": 900,
+          "objective": "Pemaparan Video Pembuatan VCO",
+          "steps": "1. Pemutaran video\n2. Dari mulai pemarutan kelapa",
+          "supplies": "Proyektor, laptop, Video",
+          "pj": "Pemateri",
+          "backup": ""
+        },
+        {
+          "name": "Pembuatan Hair Oil",
+          "start": 900,
+          "end": 960,
+          "objective": "Memanggil ibu ibu desa merak belantung agar mencoba pembuatan hair oil VCO",
+          "steps": "1. Semua ibu ibu dimeja yang sudah disiapkan alat dan bahanya",
+          "supplies": "Video terunduh (cadangan di flashdisk), speaker jelas, tisu, air minum",
+          "pj": "Operator teknis dan MC",
+          "backup": ""
+        }
+      ]
+    },
+    {
+      "name": "Sosialisasi DAGUSIBU",
+      "day": "2027-01-13",
+      "start": 975,
+      "end": 1020,
+      "shift": "Sore",
+      "place": "Balai pertemuan",
+      "details": "Fokus pada sumber: Proker Pokok 2 & Proker Tambahan 2.\nTanggal dan jam mengikuti Timeline Baru (Rapi) dan RundDown terbaru.",
+      "pj": "",
+      "proker": "dagusibu",
+      "slots": [
+        {
+          "name": "Pembukaan",
+          "start": 975,
+          "end": 980,
+          "objective": "",
+          "steps": "MC membuka acara, menyapa peserta, memimpin pembacaan doa, dan menyampaikan tujuan kegiatan.",
+          "supplies": "",
+          "pj": "",
+          "backup": ""
+        },
+        {
+          "name": "Pre-test interaktif",
+          "start": 980,
+          "end": 982,
+          "objective": "",
+          "steps": "MC memberikan pertanyaan secara lisan mengenai kebiasaan mendapatkan, menggunakan, menyimpan, dan membuang obat.",
+          "supplies": "",
+          "pj": "",
+          "backup": ""
+        },
+        {
+          "name": "Penyampaian materi",
+          "start": 982,
+          "end": 997,
+          "objective": "",
+          "steps": "Pemaparan materi DAGUSIBU.",
+          "supplies": "",
+          "pj": "",
+          "backup": ""
+        },
+        {
+          "name": "Ice breaking: Tebak Nama Obat",
+          "start": 997,
+          "end": 1005,
+          "objective": "",
+          "steps": "Tim menampilkan permainan tebak nama obat melalui PPT. Peserta mengangkat tangan untuk menjawab; peserta yang berhasil menjawab mendapatkan hadiah.",
+          "supplies": "",
+          "pj": "",
+          "backup": ""
+        },
+        {
+          "name": "Post-test",
+          "start": 1005,
+          "end": 1010,
+          "objective": "",
+          "steps": "Peserta mengisi kertas berisi soal post-test materi DAGUSIBU dengan pilihan benar atau salah.",
+          "supplies": "",
+          "pj": "",
+          "backup": ""
+        },
+        {
+          "name": "Penutupan",
+          "start": 1010,
+          "end": 1015,
+          "objective": "",
+          "steps": "Penyampaian kesimpulan, ucapan terima kasih, dan penutupan kegiatan.",
+          "supplies": "",
+          "pj": "",
+          "backup": ""
+        },
+        {
+          "name": "Dokumentasi",
+          "start": 1015,
+          "end": 1020,
+          "objective": "",
+          "steps": "Dokumentasi kegiatan.",
+          "supplies": "",
+          "pj": "",
+          "backup": ""
+        }
+      ]
+    },
+    {
+      "name": "Belanja material fisik Rocket Stove (bata merah, semen, pasir, wiremesh) dan pembersihan lahan fasum",
+      "day": "2027-01-14",
+      "start": 540,
+      "end": 720,
+      "shift": "Pagi",
+      "place": "",
+      "details": "Fokus pada sumber: Proker Pokok 1 & Proker Tambahan 1.",
+      "pj": "",
+      "proker": "rocket"
+    },
+    {
+      "name": "Manajemen arsip dokumentasi & editing video output KKN",
+      "day": "2027-01-20",
+      "start": 840,
+      "end": 945,
+      "shift": "Sore",
+      "place": "",
+      "details": "Fokus pada sumber: Arsip Dokumen & Persiapan Uji Coba Rocket Stove.",
+      "pj": "",
+      "proker": null
+    }
   ]
 }
