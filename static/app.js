@@ -377,6 +377,27 @@ function dashboard() {
 function progress(value,total) {
   return `<progress class="progress" aria-label="${value} dari ${total} siap" value="${value}" max="${Math.max(1,total)}"></progress>`;
 }
+function timelineCards(list, empty, showDetails=false) {
+  const blocks=state.data.timeline_blocks??[];
+  const rendered=new Set();
+  function details(event) {
+    if(!showDetails) return '';
+    return `${event.details ? `<p class="detail-copy">${escape(event.details)}</p>` : ''}
+      <div class="row-actions">${link('rundown/'+event.id,'Rundown Detail','secondary','List')}
+      ${canEdit()?editButton('Edit kegiatan','events',event.id):''}</div>${auditInfo(event)}`;
+  }
+  return htmlList(list,event=>{
+    const block=blocks.find(item=>item.event_ids.includes(event.id));
+    if(!block) return showDetails ? `<div>${eventCard(event)}${details(event)}</div>` : eventCard(event);
+    if(rendered.has(block)) return '';
+    rendered.add(block);
+    const members=list.filter(item=>block.event_ids.includes(item.id));
+    return `<article class="event-line timeline-block"><div class="event-time"><b>${clock(block.start)}</b><small>${clock(block.end)}</small></div>
+      <div class="event-content"><div class="stack">${members.map(item=>`<div><h3><a href="#rundown/${item.id}">${escape(item.name)}</a></h3>
+        ${showDetails?details(item):''}</div>`).join('')}</div>
+      ${showDetails?'':'<p class="meta">Jam per sesi tersedia di rundown masing-masing.</p>'}</div></article>`;
+  },empty);
+}
 function timeline() {
   const list=events(), today=localDay();
   const dayList=dates.filter((day,i)=>(!state.filters.week || String(Math.ceil(i/7))===state.filters.week)
@@ -393,7 +414,7 @@ function timeline() {
       <div class="day-panel panel"><div class="day-head"><div><h2><a href="#hari/${day}">${escape(formatDay(day))}</a></h2>
        <span>Hari ${dates.indexOf(day)} · ${listOfDay.length} kegiatan</span></div>${day===today?chip('Hari ini','success'):''}
        <a class="icon-button" href="#hari/${day}" aria-label="Detail ${escape(formatDay(day))}">${icon('ChevronRight')}</a></div>
-       ${htmlList(listOfDay,event=>eventCard(event),'<p class="muted">Belum ada kegiatan pada hari ini.</p>')}</div></section>`;
+       ${timelineCards(listOfDay,'<p class="muted">Belum ada kegiatan pada hari ini.</p>')}</div></section>`;
   },placeholder('Tidak ada kegiatan untuk filter ini','Pilih minggu atau proker lain.',button('Bersihkan filter','clear-filters'))) }
   </div>`;
 }
@@ -405,11 +426,8 @@ function dayView(day) {
   return `${touchTitle(formatDay(day),'Hari '+dates.indexOf(day)+' · KKN Desa Merak Belantung',
     canEdit()?button('Tambah Kegiatan','form','primary','Plus',`data-table="events" data-day="${day}"`):'')}
     <div class="stack">${shifts.map(shift=>`<section class="panel"><div class="section-head"><div><div class="eyebrow">Shift</div><h2>${shift}</h2></div>${icon('Clock3',23)}</div>
-      ${htmlList(list.filter(event=>eventShift(event)===shift),event=>`<div>${eventCard(event)}
-        ${event.details ? `<p class="detail-copy">${escape(event.details)}</p>` : ''}
-        <div class="row-actions">${link('rundown/'+event.id,'Rundown Detail','secondary','List')}
-        ${canEdit()?editButton('Edit kegiatan','events',event.id):''}</div>${auditInfo(event)}</div>`,
-        placeholder('Belum ada kegiatan '+shift.toLowerCase(),'',canEdit()?button('Tambah Kegiatan','form','secondary','Plus',`data-table="events" data-day="${day}" data-shift="${shift}"`):''))}
+      ${timelineCards(list.filter(event=>eventShift(event)===shift),
+        placeholder('Belum ada kegiatan '+shift.toLowerCase(),'',canEdit()?button('Tambah Kegiatan','form','secondary','Plus',`data-table="events" data-day="${day}" data-shift="${shift}"`):''),true)}
     </section>`).join('')}</div>`;
 }
 function prokerView() {
