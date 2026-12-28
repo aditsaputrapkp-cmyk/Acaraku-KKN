@@ -81,17 +81,34 @@ def pdf_document(title, subtitle, sections):
     return output
 
 
-def timeline_document(file_format, events, prokers):
+def timeline_document(file_format, events, prokers, blocks):
+    by_event = {identifier: block for block in blocks for identifier in block["event_ids"]}
+    rows = []
+    written = set()
+    for event in events:
+        block = by_event.get(event["id"])
+        if block and any(identifier in written for identifier in block["event_ids"]):
+            continue
+        members = [item for item in events if item["id"] in block["event_ids"]] if block else [event]
+        written.update(item["id"] for item in members)
+        rows.append(dict(event,
+                         start=block["start"] if block else event["start"],
+                         end=block["end"] if block else event["end"],
+                         name=" / ".join(item["name"] for item in members),
+                         programs=" / ".join(dict.fromkeys(
+                             name for item in members if (name := prokers.get(item["proker_id"], {}).get("name")))),
+                         place=" / ".join(dict.fromkeys(place for item in members if (place := event_place(item, prokers)))),
+                         pj=" / ".join(dict.fromkeys(person for item in members if (person := event_pj(item, prokers)))),
+                         details="Jam per sesi tersedia pada rundown masing-masing." if block else event["details"]))
     if file_format == "csv":
         return csv_document(("Tanggal", "Shift", "Mulai WIB", "Selesai WIB", "Kegiatan", "Proker", "Tempat", "PJ", "Keterangan"), (
             (event["day"], event_shift(event), clock(event["start"]), clock(event["end"]), event["name"],
-             prokers.get(event["proker_id"], {}).get("name", ""), event_place(event, prokers), event_pj(event, prokers), event["details"])
-            for event in events
+             event["programs"], event["place"], event["pj"], event["details"])
+            for event in rows
         ))
     sections = []
-    for event in events:
-        proker = prokers.get(event["proker_id"], {})
-        meta = " | ".join(filter(None, (event_shift(event), proker.get("name"), event_place(event, prokers), event_pj(event, prokers))))
+    for event in rows:
+        meta = " | ".join(filter(None, (event_shift(event), event["programs"], event["place"], event["pj"])))
         sections.append((f"{calendar_day(event['day'])} | {time_range(event)}", (event["name"], meta, event["details"])))
     return pdf_document("Timeline Besar KKN", "Desa Merak Belantung | 10-25 Januari 2027",
                         sections or [("Jadwal kosong", ("Tidak ada kegiatan untuk filter ini.",))])
