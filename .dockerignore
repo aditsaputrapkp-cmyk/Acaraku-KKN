@@ -6,6 +6,6 @@
 !manage.py
 !schema.sql
 !data/
-!data/jadwal.json
+!data/*.json
 !static/
 !static/**
