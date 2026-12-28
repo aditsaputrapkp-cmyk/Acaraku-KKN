@@ -254,6 +254,8 @@ small { font-size: 12px; }
 .event-line { display:grid; grid-template-columns:39px minmax(0,1fr) 36px; gap:8px; padding:12px 0; align-items:start; border-top:1px solid var(--garis-bagian); }
 .event-content .chip { margin-bottom:4px; }
 .event-content h3 { margin:0 0 4px; }
+.timeline-block .event-content { grid-column:2 / -1; }
+.timeline-block .event-content > .stack { gap:6px; }
 .event-time,.slot-time { color:var(--daun-tua); line-height:1.45; font-variant-numeric:tabular-nums; }
 .event-time b,.event-time small,.slot-time b,.slot-time small { display:block; font-size:12px; }
 .event-time small,.slot-time small { color:var(--tinta-lembut); }
