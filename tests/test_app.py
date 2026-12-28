@@ -57,6 +57,12 @@ class ApplicationTest(unittest.TestCase):
         self.assertEqual(day_zero.status_code, 200)
         self.assertIn(b"2027-01-10,Pagi,09:00,12:00", day_zero.data)
         self.assertNotIn(b"2027-01-11", day_zero.data)
+        week_one = client.get("/api/public/export/csv/timeline?week=1")
+        rows = list(csv.DictReader(StringIO(week_one.data.decode("utf-8-sig"))))
+        january_13 = [row for row in rows if row["Tanggal"] == "2027-01-13"]
+        self.assertEqual([(row["Mulai WIB"], row["Selesai WIB"]) for row in january_13],
+                         [("09:00", "12:00"), ("14:00", "17:00")])
+        self.assertIn("Sosialisasi Hair Oil / VCO / Sosialisasi DAGUSIBU", january_13[1]["Kegiatan"])
         final_day = client.get("/api/public/export/csv/timeline?week=3")
         self.assertEqual(final_day.status_code, 200)
         self.assertIn(b"2027-01-25,Malam,19:00,21:30", final_day.data)
