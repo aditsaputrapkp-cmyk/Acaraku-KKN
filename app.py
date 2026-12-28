@@ -18,7 +18,7 @@ from exports import rundown_document, timeline_document
 ROOT = Path(__file__).resolve().parent
 DEFAULT_DB = ROOT / "instance" / "acarakukkn.sqlite3"
 DAYS = ("2027-01-10", "2027-01-25")
-SCHEDULE_VERSION = "3"
+SCHEDULE_VERSION = "4"
 ROLES = {"admin", "acara", "pj"}
 COLORS = {"tanah", "rambut", "bahaya", "info", "emas", "daun"}
 COOKIE = "acarakku_session"
@@ -233,10 +233,11 @@ def revise_schedule(db, seed):
     db.execute("UPDATE metadata SET value='2' WHERE key='schedule'")
 
 
-def revise_timeline(db, seed):
-    revision = schedule_data("revisi-jadwal-2027-01-v3.json")
+def revise_timeline(db, seed, version):
+    revision = schedule_data(f"revisi-jadwal-2027-01-v{version}.json")
     events = {(row["day"], row["name"]): row for row in db.execute("SELECT * FROM events")}
-    targets = {(row["day"], row["name"]): row for row in seed["events"]}
+    targets = {(row["day"], row["name"]): row
+               for row in (*seed["events"], *revision.get("previous_targets", []))}
     program_ids = {row["name"]: row["id"] for row in db.execute("SELECT id,name FROM prokers")}
     programs = {row["key"]: program_ids.get(row["name"]) for row in seed["prokers"]}
     slots = {}
@@ -263,8 +264,8 @@ def revise_timeline(db, seed):
             update(db, "events", event["id"], fields)
             audit_rows.append((event["id"], fields.get("name", event["name"]), "Pembaruan jadwal"))
 
-    transfers = {tuple(item["target"]): tuple(item["source"]) for item in revision["transfer"]}
-    for key in map(tuple, revision["added"]):
+    transfers = {tuple(item["target"]): tuple(item["source"]) for item in revision.get("transfer", [])}
+    for key in map(tuple, revision.get("added", [])):
         if key in events:
             continue
         target = targets[key]
@@ -280,7 +281,7 @@ def revise_timeline(db, seed):
             add_schedule_slots(db, identifier, target_slots)
         audit_rows.append((identifier, target["name"], "Pembaruan jadwal"))
 
-    for obsolete in revision["retired"]:
+    for obsolete in revision.get("retired", []):
         event = events.get((obsolete["day"], obsolete["name"]))
         if (event is None or event["assignee_id"] or event["ready"] or event["running_id"] or event["next_at"]
                 or any(event[key] != value for key, value in event_values(obsolete, programs).items())):
@@ -297,18 +298,20 @@ def revise_timeline(db, seed):
         timestamp = now()
         parameters = tuple(value for entry in audit_rows for value in (*entry, timestamp))
         db.execute(f"INSERT INTO audit (entity,entity_id,label,action,time) VALUES {values}", parameters)
-    db.execute("UPDATE metadata SET value=? WHERE key='schedule'", (SCHEDULE_VERSION,))
+    db.execute("UPDATE metadata SET value=? WHERE key='schedule'", (version,))
 
 
 def ensure_schedule(db):
     version = db.execute("SELECT value FROM metadata WHERE key='schedule'").fetchone()
     if version is None:
         import_schedule(db, schedule_data("jadwal.json"))
-    elif version["value"] in {"1", "2"}:
+    elif version["value"] in {"1", "2", "3"}:
         seed = schedule_data("jadwal.json")
         if version["value"] == "1":
             revise_schedule(db, seed)
-        revise_timeline(db, seed)
+        if version["value"] in {"1", "2"}:
+            revise_timeline(db, seed, "3")
+        revise_timeline(db, seed, "4")
 
 
 def seed_database(path, demo=False, admin_name=None, username=None):
@@ -488,6 +491,7 @@ def verify_password(password, encoded):
 
 def create_app(config=None, *, database_connector=None):
     initial_password = configured_temporary_password()
+    block_specs = schedule_data("jadwal.json").get("timeline_blocks", [])
     app = Flask(__name__, static_folder="static")
     app.config.from_mapping(
         DATABASE=os.environ.get("ACARAKU_DB", str(DEFAULT_DB)),
@@ -683,7 +687,16 @@ def create_app(config=None, *, database_connector=None):
         accounts = [dict(u) for u in g.db.execute(
             "SELECT id,name,CASE WHEN role='anggota' THEN 0 ELSE active END AS active FROM users ORDER BY name"
         )]
-        return jsonify(**results, people=accounts)
+        return jsonify(**results, people=accounts, timeline_blocks=timeline_blocks(results["events"]))
+
+    def timeline_blocks(events):
+        blocks = []
+        for spec in block_specs:
+            group = [event for event in events if event["day"] == spec["day"] and event["name"] in spec["names"]]
+            if (len(group) == len(spec["names"]) and {event["name"] for event in group} == set(spec["names"])
+                    and all(spec["start"] <= event["start"] < event["end"] <= spec["end"] for event in group)):
+                blocks.append(dict(start=spec["start"], end=spec["end"], event_ids=[event["id"] for event in group]))
+        return blocks
 
     def public_schedule():
         columns = {
@@ -707,7 +720,8 @@ def create_app(config=None, *, database_connector=None):
 
     @app.get("/api/public/overview")
     def public_overview():
-        return jsonify(**public_schedule(), people=[], notes=[])
+        schedule = public_schedule()
+        return jsonify(**schedule, people=[], notes=[], timeline_blocks=timeline_blocks(schedule["events"]))
 
     @app.get("/api/public/export/<file_format>/timeline")
     @app.get("/api/public/export/<file_format>/rundown/<int:event_id>")
@@ -719,6 +733,7 @@ def create_app(config=None, *, database_connector=None):
         prokers = {program["id"]: program for program in schedule["prokers"]}
         events = sorted(schedule["events"], key=lambda event: (event["day"], event["start"], event["id"]))
         if event_id is None:
+            blocks = timeline_blocks(events)
             week, program = request.args.get("week", ""), request.args.get("proker", "")
             if week not in {"", "0", "1", "2", "3"} or (program and program not in {str(key) for key in prokers}):
                 raise Validation("Filter unduhan tidak valid.")
@@ -730,7 +745,7 @@ def create_app(config=None, *, database_connector=None):
                 events = [event for event in events if lower <= event["day"] < upper]
             if program:
                 events = [event for event in events if str(event["proker_id"]) == program]
-            output = timeline_document(file_format, events, prokers)
+            output = timeline_document(file_format, events, prokers, blocks)
             filename = f"timeline-kkn.{file_format}"
         else:
             event = next((record for record in events if record["id"] == event_id), None)
