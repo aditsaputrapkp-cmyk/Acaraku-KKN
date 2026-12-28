@@ -121,7 +121,7 @@
       "end": 960,
       "shift": "Sore",
       "place": "",
-      "details": "Fokus pada sumber: Proker Pokok 2 & Proker Tambahan 2.\nRundown Hair Oil mengikuti 13 Januari. Jeda 15 menit sebelum sosialisasi DAGUSIBU.\nCadangan sesi Hair Oil menunggu konfirmasi karena teks pada sumber masih merujuk acara Anti-Bullying.",
+      "details": "Fokus pada sumber: Proker Pokok 2 & Proker Tambahan 2.\nJam rinci mengikuti RundDown. Cadangan sesi Hair Oil menunggu konfirmasi karena teks pada sumber masih merujuk acara Anti-Bullying.",
       "pj": "",
       "proker": "hair",
       "slots": [
@@ -164,7 +164,7 @@
       "end": 1020,
       "shift": "Sore",
       "place": "Balai pertemuan",
-      "details": "Fokus pada sumber: Proker Pokok 2 & Proker Tambahan 2.\nTanggal dan jam mengikuti Timeline Baru (Rapi) dan RundDown terbaru.",
+      "details": "Fokus pada sumber: Proker Pokok 2 & Proker Tambahan 2.\nJam rinci mengikuti RundDown.",
       "pj": "",
       "proker": "dagusibu",
       "slots": [
@@ -241,7 +241,7 @@
       ]
     },
     {
-      "name": "Belanja material fisik Rocket Stove (bata merah, semen, pasir, wiremesh) dan pembersihan lahan fasum",
+      "name": "Belanja material fisik Rocket Stove (bata merah, semen, pasir, wiremesh)",
       "day": "2027-01-14",
       "start": 540,
       "end": 720,
@@ -387,7 +387,7 @@
       "name": "Manajemen arsip dokumentasi & editing video output KKN",
       "day": "2027-01-20",
       "start": 840,
-      "end": 945,
+      "end": 930,
       "shift": "Sore",
       "place": "",
       "details": "Fokus pada sumber: Arsip Dokumen & Persiapan Uji Coba Rocket Stove.",
@@ -748,6 +748,17 @@
           "pj": "",
           "backup": ""
         }
+      ]
+    }
+  ],
+  "timeline_blocks": [
+    {
+      "day": "2027-01-13",
+      "start": 840,
+      "end": 1020,
+      "names": [
+        "Sosialisasi Hair Oil / VCO",
+        "Sosialisasi DAGUSIBU"
       ]
     }
   ]
