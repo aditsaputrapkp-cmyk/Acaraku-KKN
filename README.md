@@ -1,6 +1,6 @@
 # AcaraKu KKN
 
-Website divisi acara KKN Desa Merak Belantung, 11–25 Januari 2027. Flask menjalankan aplikasi, dengan SQLite lokal untuk pengembangan dan Turso untuk penyimpanan saat deploy di Vercel. Antarmuka, font, ikon, dan foto kelompok tersedia di `static/`.
+Website divisi acara KKN Desa Merak Belantung, 10–25 Januari 2027, termasuk Hari 0 keberangkatan. Flask menjalankan aplikasi, dengan SQLite lokal untuk pengembangan dan Turso untuk penyimpanan saat deploy di Vercel. Antarmuka, font, ikon, dan foto kelompok tersedia di `static/`.
 
 ## Jalankan di Windows PowerShell
 
@@ -131,9 +131,10 @@ Suara diputar untuk notifikasi jadwal dan rundown baru serta pengingat yang munc
 
 Timeline Besar memakai sheet **Timeline Baru (Rapi)** dari `Time Line.xlsx`. Rincian sesi memakai sheet **RundDown**. Data awal tersimpan di `data/jadwal.json` dan perubahan lewat aplikasi tersimpan di SQLite.
 
-- **DAGUSIBU** mengikuti Timeline Besar pada **14 Januari 2027, 13.00–17.00** di balai pertemuan. Tujuh sesi rinci tetap pukul **16.15–17.00**. Header rundown mencantumkan 13 Januari dan perbedaan tanggalnya dicatat di detail kegiatan.
-- **Hair Oil (VCO)** ditautkan ke **Pemaparan seluruh program kerja** pada **21 Januari 2027, 14.00–17.00** sambil menunggu konfirmasi tim. Tiga sesi memakai jam pada baris rundown, **14.00–16.00**. Catatan perbedaan jam header ada di detail kegiatan.
-- **22 Januari** memuat dua shift dan satu uraian. Uji coba tampil di shift pagi, dengan shift sore menunggu rincian. **24 Januari** berisi pembersihan dan persiapan logistik. **25 Januari** berisi penutupan formal 13.00–16.00 dan malam keakraban 19.00–21.30. Hanya acara formal masuk hitungan 90 jam KKN. Jadwal hari terakhir masih berupa rancangan dan tempat menunggu konfirmasi.
+- **Hari 0, 10 Januari**, berisi sowan dan briefing. Jam mengikuti rentang sementara di sumber dan belum masuk total durasi tercatat.
+- **Hair Oil (VCO)** berlangsung pada **13 Januari 2027, 14.00–16.00**. Setelah jeda 15 menit, **DAGUSIBU** berlangsung **16.15–17.00** pada tanggal yang sama. Rundown masing-masing mengikuti sheet **RundDown**.
+- **22 Januari** memuat dua rentang waktu untuk draf laporan dan penyiapan plakat. **23 Januari** memuat dua rentang untuk pemaparan proker. Pembagian detail tiap shift belum dirinci di sheet.
+- **25 Januari** berisi penutupan formal 13.00–16.00 dan malam keakraban 19.00–21.30. Kolom durasi memasukkan kedua blok ke total 90 jam, sementara uraian menyebut blok malam di luar hitungan. Jika blok malam dikeluarkan, rentang yang tercatat berjumlah 87 jam 30 menit. Jam dan tempat hari terakhir mengikuti hasil koordinasi.
 - Revisi jadwal dijalankan satu kali pada database lama. Pembaruan memakai tanggal dan nama kegiatan, mempertahankan identitas kegiatan dan hanya mengganti kolom yang masih sama dengan data awal sebelumnya.
 - **Rocket Stove dan Narkoba** belum mempunyai rundown. PJ, target penyusunan, dan tempat yang belum pasti tetap kosong. Checklist diisi tim per kegiatan sesuai daftar barang yang dikonfirmasi.
 - Label seperti MC atau Pemateri dari workbook dipertahankan sebagai teks PJ. Penugasan akun tim tersimpan di database operasional.
