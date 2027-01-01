@@ -279,20 +279,8 @@ async function bootstrap() {
   void routeData();
   void loadNotifications();
 }
-function applyTheme(dark) {
-  document.documentElement.dataset.theme=dark?'dark':'light';
-  document.querySelector('meta[name="theme-color"]').content=dark?'#0e1e1a':'#fbfaf6';
-}
-try { applyTheme(localStorage.getItem('acaraku-theme')==='dark'); }
-catch { applyTheme(false); }
-
-function themeButton() {
-  const dark=document.documentElement.dataset.theme==='dark';
-  return `<button type="button" class="icon-button theme-toggle" data-action="toggle-theme" aria-label="Mode gelap"
-    aria-pressed="${dark}">${icon('Sun')}${icon('Moon')}</button>`;
-}
 function brand() {
-  return `<div class="brand"><img src="/static/mark.svg" alt="" width="40" height="40"><div><strong>AcaraKu KKN</strong><small>Merak Belantung</small></div></div>`;
+  return `<div class="brand"><img src="/static/mark.svg" alt="" width="42" height="42"><div><strong>AcaraKu KKN</strong><small>Merak Belantung</small></div></div>`;
 }
 function navLinks(current, mobile=false) {
   const links=state.user ? nav : nav.filter(([key])=>key!=='akun');
@@ -303,9 +291,10 @@ function navLinks(current, mobile=false) {
 function avatar(user) {
   return `<span class="avatar" aria-hidden="true">${escape(user.name.split(/\s+/).slice(0,2).map(word=>word[0]).join('').toUpperCase())}</span>`;
 }
-function installButton() {
+function installButton(inToolbar=false) {
   if(isInstalled()) return '';
-  return `<button type="button" class="button install-button" data-action="install-app" aria-label="Pasang aplikasi" title="Pasang aplikasi">${icon('Download',17)} <span>Pasang aplikasi</span></button>`;
+  if(!inToolbar) return button('Pasang aplikasi','install-app','secondary wide','Download');
+  return `<button type="button" class="button secondary install-button" data-action="install-app" aria-label="Pasang aplikasi" title="Pasang aplikasi">${icon('Download',17)} <span>Pasang aplikasi</span></button>`;
 }
 function shell(content, current) {
   const active = ({hari:'timeline', rundown:'proker', 'kelola-akun':'kelola-akun', riwayat:'akun', 'ganti-password':'akun'})[current] || current;
@@ -319,7 +308,7 @@ function shell(content, current) {
     </aside>
     <div class="workspace">
       <header class="topbar"><div class="topbar-mobile">${brand()}</div><span class="area-name">${icon('MapPin',17)} Desa Merak Belantung</span>
-      <div class="topbar-actions">${installButton()}${themeButton()}<a class="button secondary top-search" href="#cari" aria-label="Cari jadwal">${icon('Search',18)} <span>Cari jadwal</span></a>
+      <div class="topbar-actions">${installButton(true)}<a class="button secondary top-search" href="#cari" aria-label="Cari jadwal">${icon('Search',17)} <span>Cari jadwal</span></a>
       ${state.user?`<a class="button icon-button top-notifications" href="#notifikasi" data-notification-link aria-label="Notifikasi" ${current==='notifikasi'?'aria-current="page"':''}>${icon('Bell',19)}<span class="notification-badge" hidden aria-hidden="true"></span></a>`:''}</div></header>
       <main id="main" class="main" tabindex="-1">${backLink(current)}${content}</main>
     </div>
@@ -329,25 +318,20 @@ function shell(content, current) {
 function authentication() {
   const first=!!state.user?.temporary;
   return `<main id="main" class="auth" tabindex="-1">
-    <header class="auth-header">${brand()}<div class="topbar-actions">${installButton()}${themeButton()}</div></header>
-    <div class="auth-board">
-      <img src="/static/merak-belantung.webp" width="1122" height="1402" fetchpriority="high" alt="">
-      <div class="auth-intro">
-        <p class="auth-kicker">Kuliah Kerja Nyata</p>
-        <p class="auth-place">Merak Belantung</p>
-        <p class="auth-date">${icon('CalendarDays',18)} ${periodLabel}</p>
-      </div>
+    <div class="auth-board">${brand()}
+      <div class="auth-board-media"><img src="/static/foto-kelompok.jpg" width="1280" height="854" alt="Foto bersama kelompok KKN Merak Belantung"></div>
+      <div class="auth-intro"><p class="auth-date">${icon('CalendarDays',16)} ${periodLabel}</p><p class="auth-place">Merak Belantung</p></div>
     </div>
     <section class="auth-panel"><div class="auth-inner">
-       ${state.pending ? loading() : `
-       ${first ? '<h1>Ganti password pertama</h1>' : `<h1>Selamat datang<svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"><path d="m5 13 3-10m6 15 11-10m-6 19 10-2"/></svg></h1>`}
-       <p>${first ? 'Buat password baru sebelum membuka jadwal.' : 'Masuk untuk mengelola jadwal dan rundown KKN.'}</p>
+       ${state.pending ? placeholder('Memuat AcaraKu KKN','Sedang memeriksa sesi login.', '', 'Clock3') : `
+       <h1>${first ? 'Ganti password pertama' : 'Masuk ke AcaraKu KKN'}</h1>
+       <p>${first ? 'Buat password baru sebelum membuka jadwal.' : 'Masuk untuk mengelola jadwal atau rundown KKN.'}</p>
        ${state.error ? failure(state.error) : ''}
        ${first ? passwordForm(true) : `<form data-kind="login">
-          ${field('username','Username','','text',{required:true,autocomplete:'username',symbol:'UserRound',placeholder:'Masukkan username'})}
-          ${field('password','Password','','password',{required:true,autocomplete:'current-password',symbol:'Lock',placeholder:'Masukkan password'})}
-          <div class="form-error" role="alert"></div><button class="button primary wide" type="submit">Masuk ${icon('ArrowRight',19)}</button>
-       </form><div class="auth-guest"><span>atau</span>${link('dashboard','Lihat Jadwal','secondary wide','CalendarDays')}</div>`}`}
+          ${field('username','Username','','text',{required:true,autocomplete:'username'})}
+          ${field('password','Password','','password',{required:true,autocomplete:'current-password'})}
+          <div class="form-error" role="alert"></div><button class="button primary wide" type="submit">Masuk ${icon('ArrowUpRight',18)}</button>
+       </form><div class="auth-guest">${link('dashboard','Lihat Jadwal','secondary wide','CalendarDays')}${installButton()}</div>`}`}
     </div></section></main>`;
 }
 function eventCard(event, simple=false) {
@@ -362,43 +346,33 @@ function eventCard(event, simple=false) {
 function dashboard() {
   const today=localDay();
   const schedule=events();
-  const hasToday=schedule.some(event=>event.day===today);
+  const current=schedule.filter(event=>event.day===today);
   const upcoming=schedule.find(event=>secondsUntil(event.day,event.start)>Date.now()/1000);
   const open=state.data.prokers.filter(proker=>!schedule.some(event=>event.proker_id===proker.id&&slots(event.id).length));
-  const supplies=state.data.items;
-  const agendaDay=hasToday ? today : upcoming?.day ?? schedule.at(-1)?.day;
-  const agenda=schedule.filter(event=>event.day===agendaDay);
-  const title=hasToday ? 'Kegiatan hari ini' : upcoming ? 'Agenda terdekat' : 'Agenda terakhir';
-  const total=state.data.prokers.length;
-  const nextLabel=upcoming && upcoming.day!==agendaDay
-    ? `${formatDay(upcoming.day)} · ${upcoming.name}` : 'Kegiatan berikutnya';
+  const ready=state.data.items.filter(item=>item.ready).length;
+  const dateLabel=dates.includes(today) ? formatDay(today) : periodLabel;
   return `<section class="dashboard-hero" aria-labelledby="dashboard-title">
-    <div class="dashboard-hero-content"><p class="hero-date">${icon('CalendarDays',17)} ${dates.includes(today)?escape(formatDay(today)):periodLabel}</p>
+    <div class="dashboard-hero-content"><p class="hero-date">${icon('CalendarDays',17)} ${escape(dateLabel)}</p>
     <h1 id="dashboard-title">Papan Rundown Posko</h1>
-    ${link('timeline','Buka Timeline','hero-button','ArrowRight')}</div>
+    ${link('timeline','Buka Timeline','hero-button','ArrowUpRight')}</div>
     <div class="dashboard-hero-media"><img src="/static/foto-kelompok.jpg" width="1280" height="854" alt="Foto bersama kelompok KKN Merak Belantung"></div>
   </section>
   <div class="dashboard-grid">
-    <section class="panel agenda-panel"><div class="section-head"><h2>${agendaDay?title:'Agenda'}</h2>
-      ${agendaDay?`<a class="day-link" href="#hari/${agendaDay}">${escape(formatDay(agendaDay))} ${icon('ChevronRight',16)}</a>`:''}</div>
-      ${upcoming ? `<a class="countdown" href="#rundown/${upcoming.id}">${icon('Timer',18)}
-        <span>${escape(nextLabel)}</span>
-        <strong><span data-count="${secondsUntil(upcoming.day,upcoming.start)}">—</span> lagi</strong></a>`:''}
-      ${htmlList(agenda,event=>eventCard(event,true),placeholder('Belum ada kegiatan','Jadwal akan muncul setelah kegiatan ditambahkan.'))}
-    </section>
-    <section class="panel prep-panel"><div class="section-head"><h2>Persiapan KKN</h2></div>
-      <a class="prep-link" href="#proker">${icon('Layers3',20)}<span>Rundown proker</span>${icon('ChevronRight',18)}</a>
-      ${total ? `<p><b>${total-open.length} dari ${total}</b> proker memiliki rundown</p>${progress(total-open.length,total)}` : '<p>Belum ada proker.</p>'}
-      ${open.length ? `<div class="chips"><small>Belum ada rundown</small>${open.map(proker=>chip(proker.name,colorClass(proker))).join('')}</div>` : ''}
-      <a class="prep-link" href="#checklist">${icon('ListChecks',20)}<span>Checklist perlengkapan</span>${icon('ChevronRight',18)}</a>
-      ${suppliesProgress(supplies)}
-    </section>
+    <section class="panel today-panel"><div class="section-head"><h2>Kegiatan hari ini</h2>${icon('CalendarCheck',25)}</div>
+    ${htmlList(current,event=>eventCard(event,true),placeholder('Tidak ada kegiatan hari ini',dates.includes(today)?'Buka Timeline Besar untuk melihat agenda hari lain.':`Periode KKN berlangsung ${periodLabel}.`,link('timeline','Lihat jadwal'))) }</section>
+    <section class="panel next-panel"><div class="section-head"><h2>Kegiatan berikutnya</h2>${icon('Timer',25)}</div>
+    ${upcoming ? `<div class="countdown"><span data-count="${secondsUntil(upcoming.day,upcoming.start)}">—</span><small>menuju kegiatan berikutnya</small></div>
+      <p class="upcoming-day">${escape(formatDay(upcoming.day))}</p>${eventCard(upcoming,true)}` :
+      placeholder('Jadwal berikutnya kosong','Seluruh periode atau jadwal yang tersedia sudah berlalu.')}</section>
+    <section class="panel prep-panel"><div class="section-head"><h2>Checklist perlengkapan</h2>${icon('ListChecks',24)}</div>
+       <div class="metric"><strong>${ready}</strong><span>dari ${state.data.items.length} barang siap</span></div>
+       ${progress(ready,state.data.items.length)}${link('checklist','Buka Checklist')}</section>
+    <section class="panel prep-panel"><div class="section-head"><h2>Rundown proker</h2>${icon('Layers3',24)}</div>
+       <div class="metric"><strong>${state.data.prokers.length-open.length}</strong><span>dari ${state.data.prokers.length} proker memiliki rundown</span></div>
+       ${progress(state.data.prokers.length-open.length,state.data.prokers.length)}
+       ${open.length ? `<div class="chips">${open.map(proker=>chip(proker.name,colorClass(proker))).join('')}</div>` : ''}
+       ${link('proker','Buka Menu Proker')}</section>
   </div>`;
-}
-function suppliesProgress(supplies) {
-  if(!supplies.length) return '<p class="muted">Daftar barang belum diisi.</p>';
-  const ready=supplies.filter(item=>item.ready).length;
-  return `<p><b>${ready} dari ${supplies.length}</b> barang siap</p>${progress(ready,supplies.length)}`;
 }
 function progress(value,total) {
   return `<progress class="progress" aria-label="${value} dari ${total} siap" value="${value}" max="${Math.max(1,total)}"></progress>`;
@@ -456,56 +430,32 @@ function dayView(day) {
         placeholder('Belum ada kegiatan '+shift.toLowerCase(),'',canEdit()?button('Tambah Kegiatan','form','secondary','Plus',`data-table="events" data-day="${day}" data-shift="${shift}"`):''),true)}
     </section>`).join('')}</div>`;
 }
-function prokerSchedule(linked, assigned) {
-  if(!linked.length) return '<p class="muted">Tanggal pelaksanaan belum diisi.</p>';
-  const first=linked[0].day, last=linked.at(-1).day;
-  const period=first===last ? formatDay(first) : `${formatDay(first,{day:'numeric'})}–${formatDay(last,{day:'numeric',month:'long'})}`;
-  return `<details class="proker-schedule" ${assigned?'open':''}>
-    <summary>${icon('CalendarDays',17)}<span>${escape(period)} · ${linked.length} kegiatan</span>${icon('ChevronDown',17)}</summary>
-    ${linked.map(event=>`<a class="record-link" href="#rundown/${event.id}"><span>${escape(event.name)}
-      <small>${escape(formatDay(event.day))} · ${range(event)} WIB${slots(event.id).length?' · Rundown siap':''}</small></span>${icon('ChevronRight',17)}</a>`).join('')}
-  </details>`;
-}
 function prokerView() {
-  const schedule=events();
   return `${touchTitle('Menu Proker','Program kerja, jadwal pelaksanaan, dan status rundown.',canEdit()?button('Tambah Proker','form','primary','Plus','data-table="prokers"'):'')}
   <div class="proker-list">${htmlList(state.data.prokers,proker=>{
-    const linked=schedule.filter(event=>event.proker_id===proker.id);
-    const detailed=linked.find(event=>slots(event.id).length);
+    const linked=events().filter(event=>event.proker_id===proker.id);
+    const detailed=linked.filter(event=>slots(event.id).length);
     const assigned=state.user?.role==='pj' && proker.assignee_id===state.user.id;
-    let picker='', controls='';
-    if(detailed && !assigned) controls=link('rundown/'+detailed.id,'Buka Rundown','primary','List');
-    if(canEdit()) {
-      if(!detailed) {
-        if(linked.length>1) {
-          picker=field('pick-event','Pilih kegiatan',linked[0].id,'select',{
-            options:linked.map(event=>[event.id,`${formatDay(event.day)} · ${event.name}`]),custom:'data-pick-event'
-          });
-        }
-        controls=linked.length
-          ? button('Buat Rundown','open-rundown','primary','Plus',`data-event="${linked[0].id}"`)
-          : button('Buat Rundown','form','primary','Plus',`data-table="events" data-proker="${proker.id}" data-after="rundown"`);
-      }
-      controls+=editButton('Edit proker','prokers',proker.id);
-    }
-    const info=[pj(proker),proker.place].filter(Boolean).join(' · ');
-    return `<article class="panel proker-panel ${colorClass(proker)}">
-      <div class="section-head"><div><h2>${escape(proker.name)}</h2>${info?`<p>${escape(info)}</p>`:''}</div>
-        ${detailed?chip('Rundown siap','success'):chip('Rundown belum dibuat','warning')}</div>
-      ${prokerSchedule(linked,assigned)}${picker}
-      ${controls?`<div class="row-actions">${controls}</div>`:''}
-      ${auditInfo(proker)}
-    </article>`;
+    return `<article class="panel proker-panel ${colorClass(proker)}"><div class="section-head"><div><h2>${escape(proker.name)}</h2>
+       ${pj(proker)||proker.place ? `<p>${escape([pj(proker),proker.place].filter(Boolean).join(' · '))}</p>` : ''}</div>
+       ${detailed.length?chip('Rundown siap','success'):chip('Rundown belum dibuat','warning')}</div>
+       ${htmlList(assigned?linked:detailed,event=>`<a class="proker-link" href="#rundown/${event.id}">${icon('CalendarDays',17)} <span>${assigned?escape(event.name)+' · ':''}${escape(formatDay(event.day))} · ${range(event)}</span>${icon('ChevronRight',17)}</a>`,'')}
+       ${!detailed.length && linked.length > 1 && canEdit() ? field('pick-event','Pilih kegiatan',linked[0].id,'select',{options:linked.map(event=>[event.id,`${formatDay(event.day)} · ${event.name}`]),custom:'data-pick-event'}) : ''}
+       ${!linked.length ? '<p class="muted">Tanggal pelaksanaan belum diisi.</p>' : ''}
+       <div class="row-actions">${!detailed.length && canEdit() ? (linked.length ? button('Buat Rundown','open-rundown','primary','Plus',`data-event="${linked[0].id}"`) :
+        button('Buat Rundown','form','primary','Plus',`data-table="events" data-proker="${proker.id}" data-after="rundown"`)) : ''}
+       ${detailed.length&&!assigned?link('rundown/'+detailed[0].id,'Buka Rundown','primary','List'):''}
+       ${canEdit()?editButton('Edit proker','prokers',proker.id):''}</div>${auditInfo(proker)}</article>`;
   },placeholder('Belum ada proker','Tambahkan program kerja untuk memulai.'))}</div>`;
 }
 function backLink(page) {
-  if(page==='dashboard') return '';
+  if(page==='dashboard' && state.user) return '';
   const [,id]=currentRoute();
   const event=page==='rundown' ? find('events',id) : null;
-  const fallback={hari:'timeline', rundown:event ? 'hari/'+event.day : 'timeline',
+  const fallback={dashboard:'login', hari:'timeline', rundown:event ? 'hari/'+event.day : 'timeline',
     checklist:id ? 'checklist' : 'dashboard', 'kelola-akun':'akun', riwayat:'akun', 'ganti-password':'akun'};
   const previous=history.state?.previous;
-  const canGoBack=typeof previous==='string' && routeAvailable(previous);
+  const canGoBack=page!=='dashboard' && typeof previous==='string' && routeAvailable(previous);
   const destination=canGoBack ? previous : fallback[page] || 'dashboard';
   const label=routeLabels[destination.split('/')[0]];
   return `<a class="button secondary back" href="#${escape(destination)}" ${canGoBack?'data-history-back':''}>${icon('ArrowLeft',18)} Kembali ke ${escape(label)}</a>`;
@@ -526,7 +476,6 @@ function rundown(id) {
   if(!event) return missing('Kegiatan tidak ditemukan','timeline');
   const listed=slots(event.id), proker=prokerOf(event), written=notes(event.id);
   const overlap=listed.some((slot,i)=>listed.slice(i+1).some(other=>other.start<slot.end));
-
   return `${touchTitle('Rundown Detail',event.name,button('Unduh Rundown','download-schedule','secondary','Download',`data-event="${event.id}"`)
     +(canEdit()?editButton('Edit kegiatan','events',event.id):''))}
    <div class="event-banner panel ${colorClass(proker)}"><div class="event-banner-top">${prokerChip(event)}${chip(formatDay(event.day))}${chip(event.ready?'Persiapan siap':'Persiapan belum siap',event.ready?'success':'warning')}</div>
@@ -542,7 +491,7 @@ function rundown(id) {
       placeholder('Rundown belum dibuat','Sesi akan muncul di sini setelah ditambahkan.',canEditRundown(event)?button('Buat Rundown','form','primary','Plus',`data-table="slots" data-event="${event.id}"`):'','List'))}</div>
    </section>
    <section class="panel section"><div class="section-head"><h2>Checklist persiapan</h2>${link('checklist/'+event.id,'Buka Checklist','secondary','ListChecks')}</div>
-      ${suppliesProgress(items(event.id))}</section>
+      <p>${items(event.id).filter(item=>item.ready).length} dari ${items(event.id).length} barang siap</p>${progress(items(event.id).filter(item=>item.ready).length,items(event.id).length)}</section>
    ${state.user ? `<section class="panel section"><div class="section-head"><h2>Catatan &amp; Kendala</h2>${canEdit()?editButton('Tambah Catatan','notes','',event.id):''}</div>
    ${htmlList(written,note=>`<article class="note"><b>${escape(state.data.people.find(person=>person.id===note.author_id)?.name||note.editor)}</b><small>${escape(stamp(note.created))}</small>
    ${[['Kendala',note.obstacle],['Perubahan jadwal/tempat',note.change],['Catatan laporan',note.report]].filter(([,value])=>value).map(([label,value])=>`<p><strong>${label}</strong><br>${escape(value)}</p>`).join('')}</article>`,
@@ -563,7 +512,7 @@ function checklist(id) {
       ${icon('ChevronDown',17)}
     </button>
   </div>
-  ${records.length?`<div class="progress-group"><strong>${prepared} dari ${records.length} siap</strong>${progress(prepared,records.length)}</div>`:''}</div>
+  <div class="progress-group"><strong>${prepared} dari ${records.length} siap</strong>${progress(prepared,records.length)}</div></div>
   <div class="stack">${htmlList(chosen?[chosen]:list.filter(event=>items(event.id).length),event=>`<section class="panel section">
     <div class="section-head"><div><h2>${escape(event.name)}</h2><p>${escape(formatDay(event.day))} · ${range(event)} WIB</p></div>${prokerChip(event)}</div>
     ${htmlList(items(event.id),item=>`<div class="check-row"><div class="check-line">
@@ -571,13 +520,12 @@ function checklist(id) {
       <span><strong>${escape(item.name)}</strong><small>${escape([item.quantity,pj(item)?'PJ '+pj(item):''].filter(Boolean).join(' · ')||'Jumlah dan PJ belum diisi')}</small></span></div>
       ${chip(item.ready?'Siap':'Belum siap',item.ready?'success':'warning')}${canEdit()?editButton('Edit','items',item.id,event.id):''}
       </div>${auditInfo(item)}`,placeholder('Belum ada barang','',canEdit()?editButton('Tambah barang','items','',event.id):'','ListChecks'))}
-    </section>`,placeholder('Checklist masih kosong',canEdit()?'Pilih kegiatan untuk mulai mencatat perlengkapan.':'Perlengkapan tiap kegiatan akan muncul di sini setelah ditambahkan oleh tim acara.',
+    </section>`,placeholder('Checklist masih kosong','Pilih kegiatan atau tambahkan barang untuk mulai mencatat persiapan.',
     canEdit()&&list.length?editButton('Tambah barang','items','',''):'','ListChecks'))}</div>`;
 }
 function field(name,label,value='',type='text',options={}) {
   const {required=false, autocomplete='', options:choices=[], filter=false, custom='', help=''}=options;
   const errorId="field-error-"+(++fieldIndex);
-  const id=`input-${fieldIndex}`;
   const attr=`name="${name}" aria-label="${escape(label)}" aria-describedby="${errorId}" ${required?'required':''} ${autocomplete?`autocomplete="${autocomplete}"`:''} ${filter?'data-filter':''} ${custom}`;
   let input;
   if(type==='select') {
@@ -588,19 +536,13 @@ function field(name,label,value='',type='text',options={}) {
         <span id="${errorId}-selection">${escape(selected?.[1]??'Pilih opsi')}</span>${icon('ChevronDown',17)}
       </button>`;
   } else if(type==='textarea') {
-    input=`<textarea id="${id}" ${attr} rows="3">${escape(value)}</textarea>`;
+    input=`<textarea ${attr} rows="3">${escape(value)}</textarea>`;
   } else {
-    const password=type==='password';
-    input=`<input id="${id}" ${attr} type="${type}" value="${escape(value)}" ${options.placeholder?`placeholder="${escape(options.placeholder)}"`:''} ${password&&autocomplete==='new-password'?'minlength="8" maxlength="72"':''} ${type==='date'?`min="${dates[0]}" max="${dates.at(-1)}"`:''}>`;
-    if(password || options.symbol) {
-      input=`<div class="field-control">${options.symbol?icon(options.symbol,19):''}${input}
-        ${password?`<button class="icon-button reveal" type="button" data-action="toggle-password" aria-label="Tampilkan password" aria-controls="${id}" aria-pressed="false">${icon('Eye',19)}</button>`:''}</div>`;
-    }
+    input=`<input ${attr} type="${type}" value="${escape(value)}" ${type==='password'&&autocomplete==='new-password'?'minlength="8" maxlength="72"':''} ${type==='date'?`min="${dates[0]}" max="${dates.at(-1)}"`:''}>`;
   }
-  const caption=`${escape(label)}${required?' <span class="required" aria-hidden="true">*</span>':''}`;
-  const title=type==='select' ? `<span>${caption}</span>` : `<label for="${id}">${caption}</label>`;
-  return `<div class="field">${title}${input}
-    ${help?`<small class="field-help">${escape(help)}</small>`:''}<small class="field-error" id="${errorId}" data-error="${name}"></small></div>`;
+  const tag=type==='select'?'div':'label';
+  return `<${tag} class="field"><span>${escape(label)}${required?' <span class="required" aria-hidden="true">*</span>':''}</span>${input}
+    ${help?`<small class="field-help">${escape(help)}</small>`:''}<small class="field-error" id="${errorId}" data-error="${name}"></small></${tag}>`;
 }
 function pickOption(trigger) {
   activeSelect=trigger.previousElementSibling;
@@ -714,10 +656,6 @@ function loading() {
   return `<div class="skeleton" role="status"><span></span><span></span><span></span><p>Memuat data…</p></div>`;
 }
 function render() {
-  if(state.pending && location.hash && currentRoute()[0]!=='login') {
-    app.innerHTML=`<main class="initial" id="main" tabindex="-1">${loading()}</main>`;
-    return;
-  }
   if(state.pending||state.user?.temporary||(!state.user&&!isGuestView())) {
     app.innerHTML=authentication();
     return;
@@ -734,11 +672,7 @@ function render() {
 }
 function tick() {
   document.querySelectorAll('[data-count]').forEach(el=>{
-    const seconds=Number(el.dataset.count)-Math.floor(Date.now()/1000);
-    if(seconds<=0) {
-      render();
-      return;
-    }
+    const seconds=Math.max(0,Number(el.dataset.count)-Math.floor(Date.now()/1000));
     const days=Math.floor(seconds/86400),hours=Math.floor(seconds/3600)%24,minutes=Math.floor(seconds/60)%60;
     const pad=value=>String(value).padStart(2,'0');
     el.textContent=days ? `${days} hari ${hours} jam` : `${pad(hours)}:${pad(minutes)}:${pad(seconds%60)}`;
@@ -1011,21 +945,6 @@ async function save(form) {
 }
 async function handleAction(control) {
   const {action,event}=control.dataset;
-  if(action==='toggle-theme') {
-    applyTheme(document.documentElement.dataset.theme!=='dark');
-    try { localStorage.setItem('acaraku-theme',document.documentElement.dataset.theme); }
-    catch { /* Keep the active theme for this page. */ }
-    control.setAttribute('aria-pressed',String(document.documentElement.dataset.theme==='dark'));
-    return;
-  }
-  if(action==='toggle-password') {
-    const input=document.getElementById(control.getAttribute('aria-controls'));
-    const visible=input.type==='password';
-    input.type=visible?'text':'password';
-    control.setAttribute('aria-pressed',String(visible));
-    control.innerHTML=icon(visible?'EyeOff':'Eye',19);
-    return;
-  }
   if(action==='install-app') {
     if(await requestInstall()) return;
     const appleMobile=/iP(ad|hone|od)/.test(navigator.userAgent)
