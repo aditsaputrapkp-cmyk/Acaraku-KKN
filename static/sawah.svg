@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 900 300" fill="none" stroke="#b7d4a5" stroke-width="1" stroke-opacity=".15">
+  <defs>
+    <path id="pematang" d="M0 365C165 290 320 385 378 207S540 122 634 74 730-90 960-20"/>
+    <g id="teras">
+      <use xlink:href="#pematang"/>
+      <use xlink:href="#pematang" x="11" y="8"/>
+      <use xlink:href="#pematang" x="22" y="16"/>
+      <use xlink:href="#pematang" x="33" y="24"/>
+    </g>
+  </defs>
+  <use xlink:href="#teras" x="-88" y="-64"/>
+  <use xlink:href="#teras" x="-44" y="-32"/>
+  <use xlink:href="#teras"/>
+  <use xlink:href="#teras" x="44" y="32"/>
+  <use xlink:href="#teras" x="88" y="64"/>
+  <use xlink:href="#teras" x="132" y="96"/>
+  <use xlink:href="#teras" x="176" y="128"/>
+  <use xlink:href="#teras" x="220" y="160"/>
+  <use xlink:href="#teras" x="264" y="192"/>
+</svg>
