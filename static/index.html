@@ -3,18 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#fbfaf6">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#081411">
   <title>AcaraKu KKN · Merak Belantung</title>
   <link rel="icon" href="/static/mark.svg" type="image/svg+xml">
   <link rel="manifest" href="/static/app.webmanifest">
   <link rel="apple-touch-icon" href="/static/acarakukkn-192.png">
-  <link rel="preload" href="/static/fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/static/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/static/app.css">
   <script type="module" src="/static/app.js"></script>
+  <script type="module" src="/static/latar.js"></script>
 </head>
 <body>
+  <div class="village-backdrop" aria-hidden="true"><canvas id="village-wind" hidden></canvas></div>
+  <canvas id="village-flock" aria-hidden="true"></canvas>
   <a class="skip" href="#main">Ke konten utama</a>
   <div id="app"><main class="initial" id="main" tabindex="-1">Memuat AcaraKu KKN…</main></div>
   <dialog id="editor" aria-labelledby="dialog-title"></dialog>
