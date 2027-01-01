@@ -34,7 +34,8 @@ def choose_mobile_option(page, label, choice):
     expect(trigger.locator("xpath=preceding-sibling::select")).to_be_hidden()
     trigger.click()
     picker = page.get_by_role("dialog", name=label, exact=True)
-    expect(picker).to_have_css("background-color", "rgb(20, 40, 34)")
+    dark = page.locator("html").get_attribute("data-theme") == "dark"
+    expect(picker).to_have_css("background-color", "rgb(20, 40, 34)" if dark else "rgb(255, 255, 255)")
     picker.get_by_role("button", name=choice, exact=True).click()
     expect(picker).to_have_count(0)
     expect(trigger).to_have_text(choice)
@@ -166,10 +167,30 @@ def browser_test(url, credentials):
         viewer=browser.new_page(viewport={"width":320,"height":780}, has_touch=True, is_mobile=True)
         viewer.on("pageerror", lambda error: errors.append(str(error)))
         viewer.goto(url)
+        expect(viewer.get_by_role("heading", name="Selamat datang")).to_be_visible()
+        password = viewer.get_by_label("Password", exact=True)
+        password.fill("uji tampilan")
+        reveal = viewer.get_by_role("button", name="Tampilkan password")
+        reveal.click()
+        expect(password).to_have_attribute("type", "text")
+        reveal.click()
+        expect(password).to_have_attribute("type", "password")
+        theme = viewer.get_by_role("button", name="Mode gelap")
+        expect(theme).to_have_attribute("aria-pressed", "false")
+        theme.click()
+        expect(password).to_have_value("uji tampilan")
+        viewer.reload()
+        expect(theme).to_have_attribute("aria-pressed", "true")
         viewer.get_by_role("link", name="Lihat Jadwal", exact=True).click()
         expect(viewer.get_by_role("heading", name="Papan Rundown Posko")).to_be_visible()
+        expect(theme).to_have_attribute("aria-pressed", "true")
         viewer.get_by_role("link", name="Masuk", exact=True).click()
-        expect(viewer.get_by_role("heading", name="Masuk ke AcaraKu KKN")).to_be_visible()
+        expect(viewer.get_by_role("heading", name="Selamat datang")).to_be_visible()
+        viewer.goto(url+"/#proker")
+        rocket_schedule = viewer.locator(".proker-panel").filter(has_text="Rocket Stove").locator("details")
+        rocket_schedule.locator("summary").click()
+        rocket_schedule.get_by_role("link", name="Roket · uji antarmuka").click()
+        expect(viewer).to_have_url(rundown_url)
         viewer.goto(url+"/#timeline")
         expect(viewer.get_by_role("heading",name="Timeline Besar")).to_be_visible()
         viewer.get_by_role("link",name="Ke konten utama").focus()
@@ -223,9 +244,14 @@ def browser_test(url, credentials):
         expect(viewer.get_by_role("checkbox")).to_have_count(0)
         response=viewer.request.post(url+"/api/records/items",headers={"X-Acaraku-Request":"1"},data={"name":"uji"})
         assert response.status==401
+        destinations = (
+            (url, "Selamat datang"), (url+"/#dashboard", "Papan Rundown Posko"),
+            (url+"/#proker", "Menu Proker"), (url+"/#timeline", "Timeline Besar"),
+            (rundown_url, "Rundown Detail"), (checklist_url, "Checklist Persiapan"),
+        )
         for width in (320,390,768,1440):
             viewer.set_viewport_size({"width":width,"height":850})
-            for destination, heading in ((url+"/#timeline","Timeline Besar"),(rundown_url,"Rundown Detail"),(checklist_url,"Checklist Persiapan")):
+            for destination, heading in destinations:
                 viewer.goto(destination)
                 expect(viewer.get_by_role("heading",name=heading,exact=True)).to_be_visible()
                 assert viewer.evaluate("document.documentElement.scrollWidth <= innerWidth"), (width,destination)
@@ -258,7 +284,7 @@ def browser_test(url, credentials):
             editor.screenshot(path=directory/"rundown-hp.png")
         page.goto(url+"/#akun")
         page.get_by_role("button", name="Keluar", exact=True).click()
-        expect(page.get_by_role("heading", name="Masuk ke AcaraKu KKN")).to_be_visible()
+        expect(page.get_by_role("heading", name="Selamat datang")).to_be_visible()
         assert page.request.get(url+"/api/me").status==401
         assert not errors, errors
         browser.close()
