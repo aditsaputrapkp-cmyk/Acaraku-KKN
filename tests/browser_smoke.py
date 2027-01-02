@@ -16,6 +16,7 @@ os.chdir(ROOT)
 
 def login(page, url, username, secret, replacement):
     page.set_default_timeout(15000)
+    page.emulate_media(reduced_motion="reduce")
     page.goto(url)
     page.get_by_label("Username", exact=True).fill(username)
     page.get_by_label("Password", exact=True).fill(secret)
@@ -40,12 +41,72 @@ def choose_mobile_option(page, label, choice):
     expect(trigger).to_have_text(choice)
 
 
+def check_proker_reminder(context, url, rundown_url):
+    page = context.new_page()
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.set_default_timeout(15000)
+    page.set_viewport_size({"width": 360, "height": 800})
+    page.emulate_media(reduced_motion="reduce")
+    # Count the tones actually scheduled via Web Audio, including after a reload.
+    page.add_init_script("""
+        window.tones = [];
+        const start = OscillatorNode.prototype.start;
+        OscillatorNode.prototype.start = function (...args) {
+            window.tones.push(this.frequency.value);
+            return start.apply(this, args);
+        };
+    """)
+    reminder = dict(id="pengingat-ui-1", kind="Pengingat", h1=True, label="Persiapan kompor",
+                    detail="Rocket Stove · Besok · Balai Desa", time=int(time.time())+86400,
+                    route=rundown_url.split("#")[1])
+    page.route("**/api/notifications", lambda route: route.fulfill(json={"notifications": [reminder]}))
+    page.goto(url+"/#dashboard")
+    banner = page.locator(".proker-reminder")
+    expect(banner).to_contain_text("H-1 · Persiapan kompor")
+    expect(banner).to_contain_text("Rocket Stove · Besok · Balai Desa")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    if os.environ.get("ACARAKU_TEST_SCREENSHOTS"):
+        directory = Path(os.environ["ACARAKU_TEST_SCREENSHOTS"])
+        directory.mkdir(parents=True, exist_ok=True)
+        page.screenshot(path=directory/"proker-h1.png")
+    bell = page.get_by_role("link", name="Notifikasi")
+    bell.click()
+    expect(page.get_by_text("H-1 Proker", exact=True)).to_be_visible()
+    page.wait_for_function("window.tones.length === 2")
+    if os.environ.get("ACARAKU_TEST_SCREENSHOTS"):
+        page.screenshot(path=directory/"notifikasi-h1.png")
+    assert page.evaluate("window.tones") == [680, 940]
+    page.reload()
+    expect(page.get_by_text("H-1 Proker", exact=True)).to_be_visible()
+    page.get_by_role("link", name="Dashboard", exact=True).click()
+    expect(banner).to_be_visible()
+    assert page.evaluate("window.tones") == []
+    banner.get_by_role("link").click()
+    expect(page).to_have_url(rundown_url)
+    bell.click()
+    expect(page.get_by_role("button", name="Tandai semua dibaca")).to_have_count(0)
+    page.get_by_role("button", name="Coba suara").click()
+    page.wait_for_function("window.tones.length === 2")
+    page.get_by_role("button", name="Suara notifikasi").click()
+    reminder["id"] = "pengingat-ui-2"
+    page.goto(url+"/#dashboard")
+    page.reload()
+    expect(banner).to_be_visible()
+    bell.click()
+    expect(page.get_by_role("button", name="Suara notifikasi")).to_have_attribute("aria-pressed", "false")
+    assert page.evaluate("window.tones") == []
+    assert not errors, errors
+    page.close()
+
+
 def browser_test(url, credentials):
     expect.set_options(timeout=15000)
     with sync_playwright() as p:
         executable = os.environ.get("ACARAKU_CHROMIUM")
         browser = p.chromium.launch(executable_path=executable)
-        page = browser.new_page(viewport={"width": 1440, "height": 1000})
+        admin_context = browser.new_context(viewport={"width": 1440, "height": 1000})
+        page = admin_context.new_page()
         errors = []
         page.on("pageerror", lambda error: errors.append(str(error)))
         login(page, url, "admin.demo", credentials["admin.demo"], credentials["admin.demo"] + "x")
@@ -162,8 +223,10 @@ def browser_test(url, credentials):
         expect(sound).to_have_attribute("aria-pressed", "false")
         sound.click()
         expect(sound).to_have_attribute("aria-pressed", "true")
+        check_proker_reminder(page.context, url, rundown_url)
 
         viewer=browser.new_page(viewport={"width":320,"height":780}, has_touch=True, is_mobile=True)
+        viewer.emulate_media(reduced_motion="reduce")
         viewer.on("pageerror", lambda error: errors.append(str(error)))
         viewer.goto(url)
         viewer.get_by_role("link", name="Lihat Jadwal", exact=True).click()
