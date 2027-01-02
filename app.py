@@ -782,15 +782,26 @@ def create_app(config=None, *, database_connector=None):
                                 detail=f"{change['action']} oleh {change['actor']}", time=change["time"], route=route))
         jakarta = ZoneInfo("Asia/Jakarta")
         today = datetime.fromtimestamp(timestamp, jakarta).date()
-        upcoming = g.db.execute("SELECT id,day,start,name FROM events WHERE day BETWEEN ? AND ? ORDER BY day,start,id",
-                                (today.isoformat(), (today + timedelta(days=1)).isoformat()))
+        tomorrow = (today + timedelta(days=1)).isoformat()
+        upcoming = g.db.execute(
+            """SELECT e.id,e.day,e.start,e.name,p.name AS proker,
+                      COALESCE(NULLIF(TRIM(e.place),''),p.place,'') AS place
+               FROM events e LEFT JOIN prokers p ON p.id=e.proker_id
+               WHERE e.day BETWEEN ? AND ? ORDER BY e.day,e.start,e.id""",
+            (today.isoformat(), tomorrow),
+        )
         reminders = []
         for event in upcoming:
             starts = int((datetime.fromisoformat(event["day"]).replace(tzinfo=jakarta) +
                           timedelta(minutes=event["start"])).timestamp())
             if 0 < starts - timestamp <= 86400:
-                reminders.append(dict(id=f"pengingat-{event['id']}-{starts}", kind="Pengingat", label=event["name"],
-                                      detail="Kegiatan dalam 24 jam", time=starts, route=f"rundown/{event['id']}"))
+                is_tomorrow = event["day"] == tomorrow
+                h1 = is_tomorrow and event["proker"] is not None
+                when = "Besok" if is_tomorrow else "Hari ini"
+                detail = " · ".join(filter(None, (event["proker"], when, event["place"])))
+                reminders.append(dict(id=f"pengingat-{event['id']}-{starts}", kind="Pengingat",
+                                      label=event["name"], h1=h1, detail=detail, time=starts,
+                                      route=f"rundown/{event['id']}"))
         return jsonify(notifications=reminders + results)
 
     @app.get("/api/history")
