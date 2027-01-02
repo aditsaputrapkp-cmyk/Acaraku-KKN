@@ -294,6 +294,16 @@ small { font-size: 12px; }
 .record-link small { display:block; color:var(--tinta-lembut); }
 .notification-row > span:not(.chip) { flex:1; min-width:0; overflow-wrap:anywhere; }
 .notification-row > svg:first-child { color:var(--daun); }
+.notification-row .chip.warning { margin-right:4px; vertical-align:middle; }
+.proker-reminder {
+  display:flex; align-items:center; flex-wrap:wrap; column-gap:18px; padding:4px 16px;
+  margin-bottom:16px; border-radius:14px; border:1px solid #f7c88673;
+  background:var(--kunyit-latar); color:var(--kunyit);
+}
+.proker-reminder a { display:flex; align-items:center; gap:12px; min-height:44px; font-weight:700; }
+.proker-reminder a:first-child { flex:1 1 320px; padding:9px 0; min-width:0; }
+.proker-reminder span { flex:1; min-width:0; overflow-wrap:anywhere; }
+.proker-reminder small { display:block; color:var(--tinta); font-weight:500; margin-top:3px; }
 .event-banner-top { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px; }
 .rundown-meta { gap:7px 14px; }
 .rundown-meta span { display:flex; align-items:flex-start; gap:6px; }
