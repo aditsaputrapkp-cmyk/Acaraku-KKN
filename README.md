@@ -125,7 +125,13 @@ Password di-hash dengan bcrypt. Database menyimpan hash token sesi, sedangkan br
 
 Setelah login, buka lonceng **Notifikasi** untuk melihat perubahan jadwal dan pengingat kegiatan dalam 24 jam. Status baca disimpan di browser yang dipakai. Pilih **Unduh Timeline** atau **Unduh Rundown** untuk menyimpan PDF atau CSV. Unduhan bisa dipakai tanpa login dan mengikuti filter Timeline atau kegiatan yang sedang dibuka.
 
-Suara diputar untuk notifikasi jadwal dan rundown baru serta pengingat yang muncul saat tab AcaraKu aktif. Browser mengizinkan suara setelah pengguna pertama kali berinteraksi dengan halaman. Checklist memakai notifikasi visual. Pengaturan **Suara notifikasi** tersedia di halaman Notifikasi dan disimpan di browser.
+### Pengingat H-1 proker
+
+Semua anggota yang sudah login mendapat pengingat untuk setiap kegiatan yang memiliki **Fokus proker**. Misalnya, untuk proker Rabu pukul 14.00 WIB, pengingat H-1 muncul mulai Selasa pukul 14.00 WIB. Dasbor menampilkan pengingat H-1 yang belum dibaca. Buka lonceng **Notifikasi** untuk melihat semuanya. Ketuk pengingat untuk membuka rundown. Setelah tengah malam, keterangan berubah menjadi **Hari ini** sampai kegiatan dimulai.
+
+Saat tab aktif, AcaraKu memeriksa notifikasi ketika dibuka, setiap 30 detik, dan saat kembali ke tab. Suara aktif secara default. Jika browser menunggu interaksi, ketuk halaman atau pilih **Coba suara** di menu **Notifikasi**. Pengingat H-1 yang belum dibaca juga bisa berbunyi saat login. Beberapa pengingat yang datang bersamaan berbunyi sekali. Browser menyimpan pengingat yang sudah berbunyi per akun agar memuat ulang halaman tidak mengulang bunyi.
+
+Pilih **Suara aktif** untuk membisukan bunyi di browser tersebut. Pengingat visual tetap muncul. Perubahan jadwal dan rundown tetap memiliki bunyi, sedangkan checklist memakai notifikasi visual. Saat tab ditutup, tidak ada bunyi atau notifikasi sistem.
 
 ## Data awal dan keputusan yang masih terbuka
 
