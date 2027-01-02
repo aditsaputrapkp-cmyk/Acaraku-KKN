@@ -271,6 +271,27 @@ class ApplicationTest(unittest.TestCase):
             reminders = [item for item in future.get("/api/notifications").json["notifications"] if item["kind"] == "Pengingat"]
             self.assertIn(f"rundown/{dagusibu['id']}", [item["route"] for item in reminders])
             self.assertTrue(all(0 < item["time"] - reference_time.timestamp() <= 86400 for item in reminders))
+            today = next(item for item in reminders if item["route"] == f"rundown/{dagusibu['id']}")
+            self.assertFalse(today["h1"])
+            self.assertIn("Hari ini", today["detail"])
+
+        def reminders_at(timestamp):
+            with patch("app.now", return_value=timestamp):
+                return {item["route"]: item for item in future.get("/api/notifications").json["notifications"]
+                        if item["kind"] == "Pengingat"}
+
+        start = int(datetime(2027, 1, 13, 16, 15, tzinfo=ZoneInfo("Asia/Jakarta")).timestamp())
+        route = f"rundown/{dagusibu['id']}"
+        self.assertNotIn(route, reminders_at(start - 86401))
+        tomorrow = reminders_at(start - 86400)[route]
+        self.assertTrue(tomorrow["h1"])
+        self.assertIn("DAGUSIBU · Besok", tomorrow["detail"])
+        self.assertEqual(tomorrow["id"], today["id"])
+        self.assertEqual(tomorrow["time"], start)
+        self.assertNotIn(route, reminders_at(start))
+        general = reminders_at(int(datetime(2027, 1, 9, 15, tzinfo=ZoneInfo("Asia/Jakarta")).timestamp()))
+        self.assertTrue(general)
+        self.assertFalse(any(item["h1"] for item in general.values()))
 
 
 if __name__ == "__main__":
