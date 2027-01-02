@@ -23,7 +23,8 @@ const state = {user:null, data:null, accounts:null, history:null, notifications:
 let noticeTimeout;
 let notificationRequest;
 let notificationAudio;
-let notificationSoundPending=false;
+const pendingSounds=new Set();
+let soundedReminders=new Set();
 let notificationSoundEnabled=true;
 try { notificationSoundEnabled=localStorage.getItem('acaraku-notification-sound')!=='off'; }
 catch { /* Sound settings remain usable for this page without browser storage. */ }
@@ -151,18 +152,20 @@ async function api(url, method='GET', payload={}) {
   }
   return result;
 }
+function storedIds(key) {
+  try {
+    const ids=JSON.parse(localStorage.getItem(key));
+    if(Array.isArray(ids)) return new Set(ids);
+  } catch { /* Browser storage is optional. */ }
+  return new Set();
+}
 function setUser(user) {
   if(state.user?.id!==user?.id) {
     state.notifications=null;
     state.notificationError='';
-    state.seenNotifications=new Set();
-    notificationSoundPending=false;
-    if(user) {
-      try {
-        const stored=JSON.parse(localStorage.getItem(`acaraku-notifications-${user.id}`));
-        if(Array.isArray(stored)) state.seenNotifications=new Set(stored);
-      } catch { /* Notifications remain usable without browser storage. */ }
-    }
+    state.seenNotifications=user?storedIds(`acaraku-notifications-${user.id}`):new Set();
+    soundedReminders=user?storedIds(`acaraku-sounded-${user.id}`):new Set();
+    pendingSounds.clear();
   }
   state.user=user;
 }
@@ -176,6 +179,18 @@ function updateNotificationBadge() {
   bell.setAttribute('aria-label',count ? `Notifikasi, ${count} belum dibaca` : 'Notifikasi');
   badge.hidden=!count;
   badge.textContent=count>99 ? '99+' : count;
+  const banner=app.querySelector('[data-reminders]');
+  if(banner) {
+    const upcoming=(state.notifications||[]).filter(item=>item.h1&&!state.seenNotifications.has(item.id));
+    const first=upcoming[0];
+    banner.innerHTML=first?`<aside class="proker-reminder">
+      <a href="#${escape(first.route)}" data-notification-id="${escape(first.id)}">
+        ${icon('Bell',20)}<span><strong>H-1 · ${escape(first.label)}</strong>
+        <small>${escape(first.detail)} · ${escape(stamp(first.time))}</small></span>${icon('ChevronRight',17)}
+      </a>
+      ${upcoming.length>1?`<a href="#notifikasi">Lihat ${upcoming.length} pengingat H-1</a>`:''}
+    </aside>`:'';
+  }
 }
 function markNotificationsRead(ids) {
   for(const id of ids) state.seenNotifications.add(id);
@@ -185,9 +200,16 @@ function markNotificationsRead(ids) {
     localStorage.setItem(`acaraku-notifications-${state.user.id}`,JSON.stringify([...state.seenNotifications]));
   } catch { /* Read status is retained during this session if storage is unavailable. */ }
 }
-function playPendingNotificationSound() {
-  if(!notificationSoundPending||!notificationSoundEnabled||document.hidden||notificationAudio?.state!=='running') return;
-  notificationSoundPending=false;
+function playPendingNotificationSound(preview=false) {
+  if(!state.user||!notificationSoundEnabled||document.hidden||notificationAudio?.state!=='running') return;
+  if(!preview&&!pendingSounds.size) return;
+  const key=`acaraku-sounded-${state.user.id}`;
+  for(const id of storedIds(key)) soundedReminders.add(id);
+  const pending=(state.notifications||[]).filter(item=>pendingSounds.has(item.id)
+    &&!state.seenNotifications.has(item.id)&&!soundedReminders.has(item.id)
+    &&(item.kind!=='Pengingat'||item.time>Date.now()/1000));
+  pendingSounds.clear();
+  if(!preview&&!pending.length) return;
   const start=notificationAudio.currentTime;
   for(const [frequency,delay] of [[680,0],[940,.12]]) {
     const at=start+delay;
@@ -202,16 +224,25 @@ function playPendingNotificationSound() {
     tone.start(at);
     tone.stop(at+.23);
   }
+  // One chime covers reminders arriving together. Reading them is a separate action.
+  const reminders=pending.filter(item=>item.kind==='Pengingat');
+  if(reminders.length) {
+    for(const item of reminders) soundedReminders.add(item.id);
+    soundedReminders=new Set(state.notifications.filter(item=>soundedReminders.has(item.id)).map(item=>item.id));
+    try { localStorage.setItem(key,JSON.stringify([...soundedReminders])); }
+    catch { /* Keep deduplication in memory if storage is unavailable. */ }
+  }
 }
-function unlockNotificationAudio() {
-  if(!state.user||state.user.temporary||!notificationSoundEnabled) return;
+function unlockNotificationAudio(preview=false) {
+  if(!notificationSoundEnabled) return;
   const Context=window.AudioContext||window.webkitAudioContext;
-  if(!Context) return;
+  const unavailable=()=>{if(preview) show('Suara tidak tersedia di browser ini.');};
+  if(!Context) return unavailable();
   try {
     notificationAudio??=new Context();
-    if(notificationAudio.state==='running') playPendingNotificationSound();
-    else void notificationAudio.resume().then(playPendingNotificationSound).catch(()=>{});
-  } catch { /* The notification list still works if audio is unavailable. */ }
+    if(notificationAudio.state==='running') playPendingNotificationSound(preview);
+    else void notificationAudio.resume().then(()=>playPendingNotificationSound(preview)).catch(unavailable);
+  } catch { unavailable(); }
 }
 async function loadNotifications() {
   const user=state.user;
@@ -223,15 +254,16 @@ async function loadNotifications() {
     if(state.user===user) {
       changed=!!state.notificationError||JSON.stringify(state.notifications)!==JSON.stringify(result.notifications);
       if(changed) {
-        if(state.notifications && notificationSoundEnabled) {
-          const previous=new Set(state.notifications.map(item=>item.id));
-          if(result.notifications.some(item=>!previous.has(item.id)&&!state.seenNotifications.has(item.id)
-              && (item.kind==='Pengingat'||item.route==='timeline'||item.route.startsWith('rundown/')))) {
-            notificationSoundPending=true;
-            playPendingNotificationSound();
+        const previous=state.notifications && new Set(state.notifications.map(item=>item.id));
+        state.notifications=result.notifications;
+        for(const item of state.notifications) {
+          if(state.seenNotifications.has(item.id)||soundedReminders.has(item.id)) continue;
+          const fresh=previous&&!previous.has(item.id)&&notificationSoundEnabled;
+          if(item.h1 || (fresh&&(item.kind==='Pengingat'||item.route==='timeline'||item.route.startsWith('rundown/')))) {
+            pendingSounds.add(item.id);
           }
         }
-        state.notifications=result.notifications;
+        playPendingNotificationSound();
       }
       state.notificationError='';
     }
@@ -310,7 +342,9 @@ function shell(content, current) {
       <header class="topbar"><div class="topbar-mobile">${brand()}</div><span class="area-name">${icon('MapPin',17)} Desa Merak Belantung</span>
       <div class="topbar-actions">${installButton(true)}<a class="button secondary top-search" href="#cari" aria-label="Cari jadwal">${icon('Search',17)} <span>Cari jadwal</span></a>
       ${state.user?`<a class="button icon-button top-notifications" href="#notifikasi" data-notification-link aria-label="Notifikasi" ${current==='notifikasi'?'aria-current="page"':''}>${icon('Bell',19)}<span class="notification-badge" hidden aria-hidden="true"></span></a>`:''}</div></header>
-      <main id="main" class="main" tabindex="-1">${backLink(current)}${content}</main>
+      <main id="main" class="main" tabindex="-1">
+        ${state.user&&current==='dashboard'?'<div data-reminders aria-live="polite"></div>':''}
+        ${backLink(current)}${content}</main>
     </div>
     <nav class="mobile-nav" aria-label="Navigasi HP">${navLinks(phoneActive,true)}</nav>
   </div>`;
@@ -617,12 +651,13 @@ function notificationsView() {
       +button('Coba lagi','reload-notifications','secondary','RefreshCw');
   }
   if(!state.notifications) return touchTitle('Notifikasi','',sound)+loading();
-  return touchTitle('Notifikasi','Perubahan jadwal, rundown, dan pengingat kegiatan.',
-    sound+(unreadNotifications()?button('Tandai semua dibaca','read-notifications','secondary','Check'):''))
+  return touchTitle('Notifikasi','Pengingat proker muncul 24 jam sebelum kegiatan. Suara diputar saat tab ini aktif.',
+    sound+(notificationSoundEnabled?button('Coba suara','preview-sound','secondary','Volume2'):'')
+    +(unreadNotifications()?button('Tandai semua dibaca','read-notifications','secondary','Check'):''))
     +`<section class="panel">${htmlList(state.notifications,item=>{
       const unread=!state.seenNotifications.has(item.id);
       return `<a class="record-link notification-row" href="#${escape(item.route)}" data-notification-id="${escape(item.id)}">${icon(item.kind==='Pengingat'?'Clock3':'Bell',18)}
-        <span><strong>${escape(item.label)}</strong><small>${escape(item.detail)} · ${escape(stamp(item.time))}</small></span>
+        <span>${item.h1?chip('H-1 Proker','warning')+' ':''}<strong>${escape(item.label)}</strong><small>${escape(item.detail)} · ${escape(stamp(item.time))}</small></span>
         ${unread?chip('Baru','success'):''}${icon('ChevronRight',17)}</a>`;
     },placeholder('Belum ada notifikasi','','','Bell'))}</section>`;
 }
@@ -880,6 +915,7 @@ async function save(form) {
   submit.textContent='Memproses…';
   try {
     if(kind==='login'||kind==='password') {
+      unlockNotificationAudio();
       const data=await api(kind,'POST',payload);
       setUser(data.user);
       state.data=null;
@@ -971,12 +1007,13 @@ async function handleAction(control) {
     navigate('checklist'+(event?'/'+event:''));
   }
   if(action==='reload-notifications') await loadNotifications();
+  if(action==='preview-sound') unlockNotificationAudio(true);
   if(action==='toggle-notification-sound') {
     notificationSoundEnabled=!notificationSoundEnabled;
-    notificationSoundPending=notificationSoundEnabled;
+    if(!notificationSoundEnabled) pendingSounds.clear();
     try { localStorage.setItem('acaraku-notification-sound',notificationSoundEnabled?'on':'off'); }
     catch { /* The current page still honors the setting. */ }
-    unlockNotificationAudio();
+    unlockNotificationAudio(true);
     render();
     app.querySelector('[data-action="toggle-notification-sound"]')?.focus();
   }
@@ -1024,8 +1061,13 @@ document.addEventListener('invalid',event=>{
   select.parentElement.querySelector('.field-error').textContent='Pilih salah satu opsi.';
   trigger.focus();
 },true);
-document.addEventListener('click',unlockNotificationAudio,true);
-document.addEventListener('keydown',event=>{if(!event.repeat) unlockNotificationAudio();},true);
+function enableAudioOnInteraction(event) {
+  if(!state.user||state.user.temporary||event.repeat) return;
+  if(event.target.closest?.('[data-action="toggle-notification-sound"],[data-action="preview-sound"]')) return;
+  unlockNotificationAudio();
+}
+document.addEventListener('click',enableAudioOnInteraction,true);
+document.addEventListener('keydown',enableAudioOnInteraction,true);
 document.addEventListener('click',event=>{
   const anchor=event.target.closest('a[href^="#"]');
   if(anchor && !event.defaultPrevented && event.button===0 && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
